@@ -17,7 +17,7 @@ Built with [Vite](https://vitejs.dev/) + [vite-plugin-monkey](https://github.com
 - **Source:** `src/main.js`
 - **Canonical install artifacts (committed):** `backloggd-plus.user.js`, `backloggd-plus.meta.js` (also `@downloadURL` / `@updateURL`)
 - **Version source of truth:** `package.json` `version` (userscript header + `SCRIPT_VERSION`)
-- **Docs:** `README.md` (English, canonical) and localized `README.<locale>.md` (`ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl`), `DEVELOPMENT.md`, `CONTRIBUTING.md`, `CHANGELOG.md` (Keep a Changelog + SemVer), `docs/screenshots/`, `docs/platforms/` (Greasy Fork / ScriptCat listing copy)
+- **Docs:** `README.md` (English, canonical) and localized `README.<locale>.md` (`ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl`), `DEVELOPMENT.md`, `CONTRIBUTING.md`, `CHANGELOG.md` (Keep a Changelog + SemVer), `TODO.md` (task backlog + workflow), `docs/screenshots/`, `docs/platforms/` (Greasy Fork / ScriptCat listing copy)
 - **License:** MIT
 
 Edit source under `src/`, then run `npm run build` to refresh the root install files. Do not hand-edit the built `.user.js` / `.meta.js`.
@@ -61,6 +61,7 @@ backloggd-plus/
 ├── CONTRIBUTING.md          # PR guidelines + contributors
 ├── SECURITY.md              # Vulnerability reporting + security model
 ├── CHANGELOG.md
+├── TODO.md                  # Task backlog (planned / in progress / done)
 ├── LICENSE
 ├── AGENTS.md                # This file (cross-tool agent instructions)
 └── CLAUDE.md                # Claude Code entry → imports AGENTS.md
@@ -96,6 +97,19 @@ Keep rate limits polite: cache TTLs, request dedupe (`inflight`), debounce on DO
 - After changing source or metadata, run `npm run build` so root `.user.js` / `.meta.js` stay in sync.
 - Production builds minify JS/CSS (`vite.config.js` → terser); edit `src/` for readable code, not the committed bundle.
 
+## Task workflow (`TODO.md`)
+
+`TODO.md` is the task backlog: the single place for planned, in-progress, and recently completed work. `CHANGELOG.md` is the history of what shipped; `TODO.md` is the queue of what comes next. Read it before starting any feature, fix, or refactor.
+
+1. **Read `TODO.md` first.** Pick the highest-priority unblocked task that matches the request. If the request is not already an entry, add one (use the template in `TODO.md`) before writing code. Describe it in detail — close to a plan, not a one-line reminder: context and current behavior, desired behavior, affected files/modules/DOM hooks/APIs, constraints (cache, i18n, permissions), risks, and references. The entry must stand on its own so a later session can execute it without re-discovering the context.
+2. **Write the plan before touching code.** Fill in the entry's **Plan** field: numbered steps, files/modules to touch, cache / i18n / permission impact, risks, and verification commands. Keep it specific enough to follow without re-reading the original conversation, and update it with anything learned during implementation. For multi-step or risky work, use plan mode and get approval first. No implementation starts without a written plan.
+3. **Move the entry to In progress** and set `**Status:** In progress`. Work one task at a time; keep unrelated refactors out of it.
+4. **Implement in small increments** following § Conventions and § Architecture. Keep the diff inside the task's scope.
+5. **Verify before claiming completion.** `npm run build` and `npm run ci` must pass; check the affected page/feature manually where practical. Never mark a task done on an unverified claim.
+6. **Ship user-visible work** through § Releases (version bump, rebuild, `CHANGELOG.md`, README / platform docs).
+7. **Close the entry.** Tick the **Done when** checklist, log version + date under **Done (unreleased)**, and delete the entry once the release is cut into `CHANGELOG.md`. If blocked, add `**Blocked by:**` with the reason.
+8. **Keep it honest.** Do not silently drop tasks, do not mark done with unmet criteria, and do not promote speculative work out of **Ideas (P3)** without approval.
+
 ## Releases
 
 When shipping a user-visible change:
@@ -105,6 +119,7 @@ When shipping a user-visible change:
 3. Add a Keep a Changelog entry in `CHANGELOG.md`.
 4. Update README version badge / docs if they mention the version or new behavior.
 5. If README user-facing copy changed, update `docs/platforms/greasyfork.md` and `docs/platforms/scriptcat.md` to match.
+6. Close the shipped entries in `TODO.md` (done checklist, version + date, then remove them after the release is recorded here).
 
 Changing `SCRIPT_VERSION` (via `package.json`) also clears the lookup cache on next run (`blp_cache_script_version`).
 
@@ -122,6 +137,8 @@ UI locales: `en`, `ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl` (plus `au
 - Add TypeScript or a frontend framework unless explicitly requested.
 - Imply affiliation with Backloggd in docs or UI copy.
 - Break Backloggd’s native navigation, forms, or list/infinite-scroll behavior.
+- Start implementation without a plan in `TODO.md`, or leave a completed task's checklist unticked.
+- Record a task in `TODO.md` as a vague one-liner; capture the context and a plan sketch so it survives across sessions.
 
 ## Local testing
 
