@@ -137,15 +137,149 @@ function updateHome(node, draft) {
   });
 }
 
+function buildGame() {
+  return makeBoard('game', () => `
+    <div class="blp-sp blp-sp--game">
+      <div class="blp-sp-game__title">
+        <span class="blp-sp-game__cover"></span>
+        <span class="blp-sp-game__name">Half-Life 2</span>
+        <span class="blp-sp-game__icon" data-sample="showSteamDbIcon">DB</span>
+        <span class="blp-sp-chip" data-sample="showGameId">#1234</span>
+        <span class="blp-sp-game__export" data-sample="showExport">CSV</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showSteam" data-game-key="showSteam">
+        <span class="blp-sp-game__key">Steam</span>
+        <span class="blp-sp-game__val" data-sample="showSteamOwned" data-game-key="showSteamOwned">Owned</span>
+        <span class="blp-sp-game__val" data-sample="showSteamWishlist" data-game-key="showSteamWishlist">Wishlist</span>
+        <span class="blp-sp-game__val" data-sample="showSteamTags" data-game-key="showSteamTags">Tags</span>
+        <span class="blp-sp-game__val" data-sample="showSteamCategories" data-game-key="showSteamCategories">Cats</span>
+        <span class="blp-sp-game__price" data-sample="showPriceConvert">9.99</span>
+        <span class="blp-sp-game__val" data-sample="steamCountry">US</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showSteamDbDetails" data-game-key="showSteamDbDetails">
+        <span class="blp-sp-game__key">SteamDB</span><span class="blp-sp-game__val">Engine · API</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showMetacritic" data-game-key="showMetacritic">
+        <span class="blp-sp-game__key">Metacritic</span><span class="blp-sp-game__score blp-sp-game__score--mc">96</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showOpenCritic" data-game-key="showOpenCritic">
+        <span class="blp-sp-game__key">OpenCritic</span><span class="blp-sp-game__score blp-sp-game__score--oc">94</span>
+        <span class="blp-sp-game__val" data-sample="openCriticSource">auto</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showHltb" data-game-key="showHltb">
+        <span class="blp-sp-game__key">HLTB</span><span class="blp-sp-game__val">13h · 20h</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showDeckProton" data-game-key="showDeckProton">
+        <span class="blp-sp-game__key">Deck</span><span class="blp-sp-game__score blp-sp-game__score--deck">Gold</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showSteamPlayers" data-game-key="showSteamPlayers">
+        <span class="blp-sp-game__key">Players</span><span class="blp-sp-game__val">12 480</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showGameStatus" data-game-key="showGameStatus">
+        <span class="blp-sp-game__key">GameStatus</span><span class="blp-sp-game__score blp-sp-game__score--gs">Ready</span>
+      </div>
+      <div class="blp-sp-game__row" data-sample="showLinks" data-game-key="showLinks">
+        <span class="blp-sp-game__key">Links</span>
+        <span class="blp-sp-game__chips" data-sample="customLinksStyle">
+          <span class="blp-sp-game__chip">IGDB</span>
+          <span class="blp-sp-game__chip">PCGW</span>
+          <span class="blp-sp-game__chip">+</span>
+        </span>
+      </div>
+      <div class="blp-sp-game__media">
+        <span class="blp-sp-game__thumb" data-sample="showSteamDbGallery" data-game-key="showSteamDbGallery"></span>
+        <span class="blp-sp-game__thumb" data-sample="showSteamDbGallery" data-game-key="showSteamDbGallery"></span>
+        <span class="blp-sp-game__thumb blp-sp-game__thumb--cover" data-sample="showSteamDbCover" data-game-key="showSteamDbCover"></span>
+        <span class="blp-sp-game__media-label" data-sample="showSimilarGames" data-game-key="showSimilarGames">Similar</span>
+        <span class="blp-sp-game__media-label" data-sample="showGameStats" data-game-key="showGameStats">Stats</span>
+      </div>
+    </div>
+  `);
+}
+
+function buildCards() {
+  return makeBoard('cards', () => `
+    <div class="blp-sp blp-sp--cards">
+      <div class="blp-sp-cards__grid">
+        ${[0, 1, 2]
+          .map(
+            () => `
+          <span class="blp-sp-cards__cover">
+            <span class="blp-sp-cards__badge blp-sp-cards__badge--price" data-sample="showCardBadgePrice" data-card-key="showCardBadgePrice">-75%</span>
+            <span class="blp-sp-cards__badge blp-sp-cards__badge--review" data-sample="showCardBadgeReview" data-card-key="showCardBadgeReview">96%</span>
+            <span class="blp-sp-cards__badge blp-sp-cards__badge--owned" data-sample="showCardBadgeOwned" data-card-key="showCardBadgeOwned">Owned</span>
+            <span class="blp-sp-cards__badge blp-sp-cards__badge--wishlist" data-sample="showCardBadgeWishlist" data-card-key="showCardBadgeWishlist">Wish</span>
+            <span class="blp-sp-cards__badge blp-sp-cards__badge--gs" data-sample="showCardBadgeGameStatus" data-card-key="showCardBadgeGameStatus">Ready</span>
+          </span>`
+          )
+          .join('')}
+      </div>
+      <div class="blp-sp-cards__popover" data-sample="showGameMiniProfile" data-card-key="showGameMiniProfile">
+        <span class="blp-sp-cards__popover-cover"></span>
+        <span class="blp-sp-cards__popover-body">
+          <strong>Half-Life 2</strong>
+          <span data-sample="gameMiniProfileTrigger">Hover</span>
+        </span>
+      </div>
+    </div>
+  `);
+}
+
+function updateGame(node, draft) {
+  node.querySelectorAll('[data-game-key]').forEach((row) => {
+    row.hidden = draft[row.getAttribute('data-game-key')] === false;
+  });
+  const price = node.querySelector('[data-sample="showPriceConvert"]');
+  if (price) price.textContent = `9.99 ${draft.convertCurrency || 'RUB'}`;
+  const country = node.querySelector('[data-sample="steamCountry"]');
+  if (country) country.textContent = draft.steamCountry || 'US';
+  const oc = node.querySelector('[data-sample="openCriticSource"]');
+  if (oc) oc.textContent = draft.openCriticSource === 'api' ? 'API' : 'auto';
+  const chipRow = node.querySelector('[data-sample="customLinksStyle"]');
+  if (chipRow) chipRow.classList.toggle('is-buttons', draft.customLinksStyle === 'button');
+  const chips = node.querySelectorAll('[data-sample="customLinksStyle"] .blp-sp-game__chip');
+  if (chips.length) {
+    const entries = (Array.isArray(draft.linkOrder) ? draft.linkOrder : [])
+      .slice(0, chips.length)
+      .map((id) => {
+        const custom = (draft.customLinks || []).find((link) => link.id === id);
+        return custom ? custom.label || 'Link' : String(id).toUpperCase();
+      });
+    chips.forEach((chip, i) => {
+      chip.hidden = i >= entries.length;
+      if (entries[i]) chip.textContent = entries[i];
+    });
+  }
+}
+
+function updateCards(node, draft) {
+  node.querySelectorAll('[data-card-key]').forEach((el) => {
+    el.hidden = draft[el.getAttribute('data-card-key')] === false;
+  });
+  node.querySelectorAll('.blp-sp-cards__badge').forEach((badge) => {
+    if (draft.showCardBadges === false) badge.hidden = true;
+  });
+  const trigger = node.querySelector('[data-sample="gameMiniProfileTrigger"]');
+  if (trigger) {
+    const value = draft.gameMiniProfileTrigger;
+    trigger.textContent =
+      value === 'contextmenu' ? 'Right-click' : value === 'shiftclick' ? 'Shift+click' : 'Hover';
+  }
+}
+
 /** Builder registry; tabs without an entry render no board. */
 const BUILDERS = {
   general: buildGeneral,
   home: buildHome,
+  game: buildGame,
+  cards: buildCards,
 };
 
 const UPDATERS = {
   general: (board, draft) => updateGeneral(board.node, draft),
   home: (board, draft) => updateHome(board.node, draft),
+  game: (board, draft) => updateGame(board.node, draft),
+  cards: (board, draft) => updateCards(board.node, draft),
 };
 
 /** Create the board for one tab, or null when the tab has none yet. */

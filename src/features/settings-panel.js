@@ -752,7 +752,7 @@ export function buildLinkRowInnerHtml(draft, id) {
 
 /** One draggable link row for the Game tab's Links group. */
 export function buildLinkRowHtml(draft, id) {
-  return `<div class="blp-toggle blp-link-row" data-blp-link-id="${escapeAttr(id)}">${buildLinkRowInnerHtml(draft, id)}</div>`;
+  return `<div class="blp-toggle blp-link-row" data-blp-link-id="${escapeAttr(id)}" data-blp-sample="showLinks">${buildLinkRowInnerHtml(draft, id)}</div>`;
 }
 
 /**

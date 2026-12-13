@@ -806,3 +806,237 @@ html[data-blp-dock-full="1"] .blp-settings__close {
 .blp-settings.is-compact .blp-sp--home {
   grid-template-columns: minmax(0, 1fr);
 }
+
+/* Game board — miniature detail column */
+.blp-sp--game {
+  gap: 4px;
+}
+
+.blp-sp-game__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 4px;
+}
+
+.blp-sp-game__cover {
+  width: 22px;
+  height: 30px;
+  border-radius: 4px;
+  background:
+    linear-gradient(150deg, rgba(var(--blp-accent-rgb, 61, 184, 154), 0.5), rgba(255, 255, 255, 0.08));
+}
+
+.blp-sp-game__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--blp-text);
+}
+
+.blp-sp-game__icon,
+.blp-sp-game__export {
+  padding: 2px 5px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--blp-muted);
+  font-size: 8.5px;
+  font-weight: 700;
+}
+
+.blp-sp-game__row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.028);
+  font-size: 9.5px;
+  min-height: 18px;
+}
+
+.blp-sp-game__key {
+  flex: 0 0 62px;
+  font-weight: 600;
+  color: var(--blp-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blp-sp-game__val {
+  color: var(--blp-muted);
+  white-space: nowrap;
+}
+
+.blp-sp-game__price {
+  margin-left: auto;
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.16);
+  color: var(--blp-accent);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.blp-sp-game__score {
+  padding: 1px 5px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.blp-sp-game__score--mc {
+  background: rgba(255, 196, 0, 0.16);
+  color: #ffd25e;
+}
+
+.blp-sp-game__score--oc {
+  background: rgba(120, 170, 255, 0.16);
+  color: #9cc0ff;
+}
+
+.blp-sp-game__score--deck {
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.16);
+  color: var(--blp-accent);
+}
+
+.blp-sp-game__score--gs {
+  background: rgba(255, 179, 33, 0.14);
+  color: #ffce6a;
+}
+
+.blp-sp-game__chips {
+  display: inline-flex;
+  gap: 3px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.blp-sp-game__chip {
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  font-size: 8.5px;
+  white-space: nowrap;
+  max-width: 52px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blp-sp-game__chips.is-buttons .blp-sp-game__chip {
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.18);
+  color: var(--blp-accent);
+}
+
+.blp-sp-game__media {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 2px;
+}
+
+.blp-sp-game__thumb {
+  width: 26px;
+  height: 16px;
+  border-radius: 3px;
+  background: linear-gradient(120deg, rgba(255, 255, 255, 0.14), rgba(255, 255, 255, 0.04));
+}
+
+.blp-sp-game__thumb--cover {
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.22);
+}
+
+.blp-sp-game__media-label {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 8.5px;
+  white-space: nowrap;
+}
+
+/* Cards board — miniature cover grid + popover */
+.blp-sp--cards {
+  gap: 8px;
+}
+
+.blp-sp-cards__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.blp-sp-cards__cover {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  border-radius: 6px;
+  background:
+    linear-gradient(165deg, rgba(var(--blp-accent-rgb, 61, 184, 154), 0.28), rgba(255, 255, 255, 0.05) 60%);
+  box-shadow: inset 0 0 0 1px var(--blp-settings-hairline);
+  overflow: hidden;
+}
+
+.blp-sp-cards__badge {
+  position: absolute;
+  left: 3px;
+  padding: 1px 4px;
+  border-radius: 4px;
+  background: rgba(8, 12, 16, 0.82);
+  color: #dfe5ea;
+  font-size: 7.5px;
+  font-weight: 700;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.blp-sp-cards__badge:nth-child(1) { top: 3px; }
+.blp-sp-cards__badge:nth-child(2) { top: 17px; }
+.blp-sp-cards__badge:nth-child(3) { bottom: 17px; }
+.blp-sp-cards__badge:nth-child(4) { bottom: 3px; }
+.blp-sp-cards__badge:nth-child(5) { top: 31px; }
+
+.blp-sp-cards__badge--price { color: #9ef0c8; }
+.blp-sp-cards__badge--review { color: #9cc0ff; }
+.blp-sp-cards__badge--owned { color: var(--blp-accent); }
+.blp-sp-cards__badge--wishlist { color: #d6b8ff; }
+.blp-sp-cards__badge--gs { color: #ffce6a; }
+
+.blp-sp-cards__popover {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  background: var(--blp-settings-elevated);
+  box-shadow:
+    0 8px 18px rgba(0, 0, 0, 0.4),
+    inset 0 0 0 1px var(--blp-settings-hairline);
+}
+
+.blp-sp-cards__popover-cover {
+  width: 20px;
+  height: 27px;
+  border-radius: 4px;
+  background: linear-gradient(150deg, rgba(var(--blp-accent-rgb, 61, 184, 154), 0.5), rgba(255, 255, 255, 0.08));
+}
+
+.blp-sp-cards__popover-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-size: 9.5px;
+  color: var(--blp-muted);
+}
+
+.blp-sp-cards__popover-body strong {
+  font-size: 10px;
+  color: var(--blp-text);
+}
+
+.blp-settings.is-compact .blp-sp-cards__grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
