@@ -15,15 +15,17 @@ For contribution guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md). Agent-orien
 ```bash
 npm install
 npm run dev      # Vite serve — open/install the generated "dev:" userscript
+npm test         # Node built-in test runner — pure helpers only
 npm run build    # Production → dist/ + copy to repo root
-npm run ci       # Same checks as GitHub Actions (build + verify artifacts)
+npm run ci       # tests + build + verify committed artifacts (same as GitHub Actions)
 ```
 
 | Script | Purpose |
 |--------|---------|
 | `npm run dev` | Vite + vite-plugin-monkey; installable userscript prefixed with `dev:` |
+| `npm test` | `node --test` over `tests/**/*.test.js` (settings normalization, dock geometry, settings-domain classifier) |
 | `npm run build` | Production bundle → `dist/`, then copy to root install artifacts |
-| `npm run ci` | `build` + verify `dist` ↔ root artifacts (set `CI=true` or pass `--git` for freshness vs HEAD) |
+| `npm run ci` | `npm test` + `build` + verify `dist` ↔ root artifacts (set `CI=true` or pass `--git` for freshness vs HEAD) |
 
 ## Local workflow
 
@@ -57,6 +59,10 @@ storesearch → appdetails
 ```
 
 SPA navigations on Backloggd use Turbo events, `MutationObserver`, and an href poll.
+
+### Settings rail
+
+Settings open in a docked right-hand rail (`src/features/settings-panel.js`) instead of a modal. The panel is driven by a detached draft snapshot (`state.js` → `previewSettings` / `snapshotSettings`); `features/settings-preview.js` (`applyLiveSettings`) pushes it onto the live page, gated by the pure classifier in `features/settings-domains.js` so only the affected subsystems re-render. Dock geometry and the remembered width/tab live in `features/settings-dock.js`; per-tab decorative boards in `features/settings-preview-boards.js`; icons in `features/settings-icons.js`; rail styles in `styles/settings-rail.css`. Site language is the only change that still requires a page reload.
 
 ## Repository layout
 

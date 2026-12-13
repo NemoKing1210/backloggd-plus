@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.7.103-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.8.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 Ein Userscript, das [Backloggd](https://www.backloggd.com) um zusätzliche Spielinformationen, eine reichere Oberfläche und Komfortverbesserungen erweitert – ohne die Seite zu verlassen.
 
@@ -17,7 +17,7 @@ Auch gelistet auf [Greasy Fork](https://greasyfork.org/ru/scripts/587296-backlog
 
 > **Hinweis:** Die Katalogseiten auf Greasy Fork / ScriptCat können hinter diesem Repository zurückliegen – nicht jedes Release schaffe ich sofort dorthin. Entschuldigung. Für den neuesten Build nutze die [GitHub-Raw-Installations-URL](#schnellinstallation) (oder klone das Repo und führe `npm run build` aus). `@updateURL` / `@downloadURL` des Skripts zeigen ebenfalls auf `main` bei GitHub.
 
-> **Status:** früh (`0.7.103`). Backloggd-Anreicherung + Listen-Badges + Steam-/SteamDB-→-Backloggd-Buttons.
+> **Status:** früh (`0.8.0`). Backloggd-Anreicherung + Listen-Badges + Steam-/SteamDB-→-Backloggd-Buttons.
 
 ## Screenshots
 
@@ -112,6 +112,9 @@ Release-Schritte für Maintainer: siehe [DEVELOPMENT.md § Releases](https://git
 
 **Einstellungen** (Navbar **Plus** auf Backloggd / Menü des Userscript-Managers):
 
+- Einstellungen öffnen sich als angedockte Leiste rechts, die die Seite verschiebt statt sie zu verdecken: vertikale Icon-Tabs, Breite 360–760 px (auch per Tastatur), Kompakt- und Vollbildmodus; Breite und letzter Tab werden gemerkt
+- Live-Vorschau: Änderungen werden sofort auf die Seite angewendet. Abbrechen stellt den gespeicherten Stand wieder her, Speichern speichert ohne Neuladen — einzige Ausnahme ist die Seitensprache, sie lädt beim Speichern neu
+- Vorschau-Boards: jeder Tab zeigt eine Miniatur der Backloggd-Oberfläche, die auf den Entwurf reagiert und den Teil hervorhebt, den die überfahrene oder fokussierte Einstellung steuert
 - Tab-Panel: Allgemein · Startseite · Profil · Spieleseite · Spielkarte · Übersetzung · Cache · Debug · Über
 - Einstellungssuche: in das Feld tippen (oder `/` / `Ctrl+K` drücken), um alle Tabs gleichzeitig zu filtern — Treffer in Labels und Hinweisen werden hervorgehoben, Ergebnisse nach Tab gruppiert, `Esc` leert
 - Oberflächensprache (Auto oder feste Locale)

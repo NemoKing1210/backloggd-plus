@@ -74,6 +74,9 @@ Userscript that extends [Backloggd](https://www.backloggd.com) with extra game i
 - Prefers IGDB slug from the page when available
 
 **Settings** (navbar **Plus** on Backloggd / userscript manager menu):
+- Docked right-hand rail that pushes the page instead of covering it: vertical icon tabs, resizable 360–760 px (pointer and keyboard), compact and full-width modes; width and last tab remembered
+- Live preview: every change applies to the page as you edit. Cancel restores the saved state and Save persists without reloading — Site language is the one exception and reloads on save
+- Preview boards: each tab shows a miniature Backloggd UI that reacts to the draft and outlines the control you hover or focus
 
 - Tabbed panel: General · Home page · User profile · Game page · Game card · Translation · Cache · Debug · About
 - Settings search: type in the box (or press `/` / `Ctrl+K`) to filter every tab at once — matches in labels and hints are highlighted, results are grouped by tab, `Esc` clears

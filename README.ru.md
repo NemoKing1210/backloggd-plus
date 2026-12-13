@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.7.103-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.8.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 Юзерскрипт, который расширяет [Backloggd](https://www.backloggd.com) дополнительной информацией об играх, более богатым интерфейсом и улучшениями — не покидая сайт.
 
@@ -17,7 +17,7 @@
 
 > **Примечание:** страницы каталогов на Greasy Fork / ScriptCat могут отставать от этого репозитория — не всегда получается выкладывать каждый релиз сразу. Извините. Для самой новой сборки используйте [raw-URL установки с GitHub](#быстрая-установка) (или клонируйте репозиторий и выполните `npm run build`). `@updateURL` / `@downloadURL` скрипта также указывают на ветку `main` в GitHub.
 
-> **Статус:** ранний (`0.7.103`). Обогащение Backloggd + бейджи в списках + кнопки Steam / SteamDB → Backloggd.
+> **Статус:** ранний (`0.8.0`). Обогащение Backloggd + бейджи в списках + кнопки Steam / SteamDB → Backloggd.
 
 ## Скриншоты
 
@@ -112,6 +112,9 @@ https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plu
 
 **Настройки** (кнопка **Plus** в навбаре Backloggd / меню менеджера юзерскриптов):
 
+- Панель настроек закреплена справа и сдвигает страницу, а не перекрывает её: вертикальные вкладки-иконки, изменение ширины 360–760 px (в том числе с клавиатуры), компактный и полноэкранный режимы; ширина и последняя вкладка запоминаются
+- Живое превью: изменения сразу применяются к странице. «Отмена» возвращает сохранённое состояние, «Сохранить» сохраняет без перезагрузки — исключение только язык сайта, он перезагружает страницу
+- Превью-борды: на каждой вкладке миниатюрный интерфейс Backloggd, который реагирует на черновик и подсвечивает часть, управляемую наведённым или выбранным параметром
 - Панель с вкладками: Общие · Главная страница · Профиль · Страница игры · Карточка игры · Перевод · Кэш · Отладка · О скрипте
 - Поиск по настройкам: введите запрос в поле (или нажмите `/` / `Ctrl+K`), чтобы отфильтровать все вкладки сразу — совпадения в подписях и подсказках подсвечиваются, результаты группируются по вкладкам, `Esc` очищает
 - Язык интерфейса (авто или фиксированная локаль)

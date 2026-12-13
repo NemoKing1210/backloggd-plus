@@ -5,6 +5,20 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.8.0] - 2026-12-14
+
+### Added
+
+- **Docked settings rail**: Settings open in a right-hand rail that pushes the page instead of covering it with a modal. Vertical icon tabs, inline search, a 360–760 px resizer (pointer and keyboard), compact mode for narrow rails and full-width mode on small screens; the chosen width and the last tab are remembered
+- **Live preview**: edits apply to the page as you make them. Cancel restores the saved state; Save persists without reloading, and the footer shows when the draft differs from what is saved
+- **Preview boards**: every tab except About shows a miniature Backloggd UI — navbar, home rows, profile page, game rows, cover badges, translation cards, cache meter, debug hatch — that reacts to the draft and outlines the part controlled by the hovered or focused setting
+- Settings search re-indexes itself after a UI-language change
+
+### Changed
+
+- Settings save no longer reloads the page. Site language is the only exception: the footer says a reload is needed and the button becomes **Save & Reload page**
+- Changing the UI language inside the rail relabels the rail and the injected page UI (game rows, card badges, nav entry, translate buttons, profile chrome) immediately
+
 ## [0.7.103] - 2026-11-15
 
 ### Fixed
