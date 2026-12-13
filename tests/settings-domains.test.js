@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   changedSettingKeys,
   classifySettingsDomains,
+  translationOutputChanged,
 } from '../src/features/settings-domains.js';
 
 test('changedSettingKeys reports top-level changes only', () => {
@@ -35,4 +36,22 @@ test('showOpenCritic belongs to both game and opencritic domains', () => {
 
 test('an unknown key maps to no domain', () => {
   assert.equal(classifySettingsDomains(['notASetting']).size, 0);
+});
+
+test('translationOutputChanged tracks target locale and display mode', () => {
+  const base = { translateTargetLocale: 'de', translateDisplayMode: 'replace' };
+  assert.equal(translationOutputChanged(base, { ...base }), false);
+  assert.equal(
+    translationOutputChanged(base, { ...base, translateTargetLocale: 'ru' }),
+    true
+  );
+  assert.equal(
+    translationOutputChanged(base, { ...base, translateDisplayMode: 'below' }),
+    true
+  );
+  assert.equal(
+    translationOutputChanged(base, { ...base, showTranslate: false }),
+    false
+  );
+  assert.equal(translationOutputChanged(undefined, base), true);
 });

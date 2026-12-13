@@ -31,7 +31,7 @@ function packFor(code) {
 
 function isPlusUi(node) {
   const el = node.nodeType === 1 ? node : node.parentElement;
-  return Boolean(el && el.closest('.blp-settings, .blp-settings-backdrop, .blp-toast'));
+  return Boolean(el && el.closest('.blp-settings-dock, .blp-settings, .blp-settings-backdrop, .blp-toast'));
 }
 
 /**
@@ -405,7 +405,7 @@ function bindExpandFix() {
   document.documentElement.dataset.blpExpandFix = '1';
   document.addEventListener('click', (event) => {
     const hit = event.target?.closest?.(EXPAND_CLICK_SEL);
-    if (!hit || hit.closest('.blp-settings, .blp-translate-btn')) return;
+    if (!hit || hit.closest('.blp-settings-dock, .blp-settings, .blp-translate-btn')) return;
     const toggle = hit.matches('.expand-review-col') ? hit.querySelector('a, button, [data-toggle="collapse"], [data-bs-toggle="collapse"]') || hit : hit;
     const panel = panelForToggle(toggle);
     if (!panel) return;
@@ -434,7 +434,7 @@ function bindExpandFix() {
 function fixTightButtons() {
   document.querySelectorAll('a, button').forEach((el) => {
     if (el.hasAttribute('data-blp-tight')) return;
-    if (el.closest('.blp-settings, .blp-toast')) return;
+    if (el.closest('.blp-settings-dock, .blp-settings, .blp-toast')) return;
     const text = (el.innerText || '').replace(/\s+/g, ' ').trim();
     if (!text) return;
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
@@ -459,7 +459,7 @@ function fixWelcomeWrap() {
   const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_ELEMENT);
   while (walker.nextNode()) {
     const el = walker.currentNode;
-    if (el.closest('.blp-settings, .blp-toast')) continue;
+    if (el.closest('.blp-settings-dock, .blp-settings, .blp-toast')) continue;
     const text = el.textContent || '';
     if (!text.includes('С возвращением') || !text.includes('попробуй случайный')) continue;
     if (text.length > 420) continue;

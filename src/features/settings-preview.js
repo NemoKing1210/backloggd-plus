@@ -7,7 +7,11 @@ import { applyFloatingHeader } from './header.js';
 import { applyHomepageBlockVisibility, applyHomepageFuseVisibility } from './homepage.js';
 import { scheduleProfilePage } from './profile-page.js';
 import { refreshSettingsEntries } from './settings-panel.js';
-import { changedSettingKeys, classifySettingsDomains } from './settings-domains.js';
+import {
+  changedSettingKeys,
+  classifySettingsDomains,
+  translationOutputChanged,
+} from './settings-domains.js';
 import { scanPage } from './spa.js';
 import { clearTranslateResults, syncTranslateUi } from './translate.js';
 import { resetUserMiniProfile, scheduleUserMiniProfiles } from './user-mini-profile.js';
@@ -23,6 +27,7 @@ export const PREVIEW_DEBOUNCE_MS = 120;
 export function applyLiveSettings(draft, previous, { force = false } = {}) {
   const changedKeys = force ? Object.keys(draft || {}) : changedSettingKeys(previous, draft);
   const domains = classifySettingsDomains(changedKeys);
+  const translationStale = translationOutputChanged(previous, draft);
 
   // Mutating the live `settings` binding is what every feature reads. It is
   // restored from a snapshot when the draft is cancelled.
@@ -57,7 +62,10 @@ export function applyLiveSettings(draft, previous, { force = false } = {}) {
     scheduleGameMiniProfiles();
   }
   if (domains.has('profile')) scheduleProfilePage();
-  if (domains.has('translate')) syncTranslateUi();
+  if (domains.has('translate')) {
+    if (translationStale) clearTranslateResults();
+    syncTranslateUi();
+  }
 
   if (changedKeys.length && domains.size === 0) scanPage();
 

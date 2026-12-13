@@ -124,3 +124,18 @@ export function classifySettingsDomains(keys) {
   }
   return domains;
 }
+
+/**
+ * True when the rendered translation output is stale: the target locale or the
+ * display mode changed, so every already-translated node must be discarded.
+ */
+export function translationOutputChanged(previous, next) {
+  const before = previous && typeof previous === 'object' ? previous : {};
+  const after = next && typeof next === 'object' ? next : {};
+  return (
+    JSON.stringify(before.translateTargetLocale) !==
+      JSON.stringify(after.translateTargetLocale) ||
+    JSON.stringify(before.translateDisplayMode) !==
+      JSON.stringify(after.translateDisplayMode)
+  );
+}

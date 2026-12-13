@@ -298,35 +298,35 @@ export function initSettingsSearch(dialog, { activateTab }) {
     flashTimer = window.setTimeout(() => target.classList.remove('is-flash'), FLASH_MS);
   };
 
-  input.addEventListener('input', apply);
-  input.addEventListener('keydown', (e) => {
+  const onInput = () => apply();
+  const onInputKeydown = (e) => {
     if (e.key === 'Enter' || e.key === 'ArrowDown') {
       if (!searching) return;
       e.preventDefault();
       focusFirstResult();
     }
-  });
-  clearBtn?.addEventListener('click', () => {
+  };
+  const onClearClick = () => {
     clearSearch(true);
     input.focus();
-  });
-
-  // A tab click while searching leaves the search and opens that tab (its own handler runs next).
-  tabsEl?.addEventListener(
-    'click',
-    (e) => {
-      if (searching && e.target?.closest?.('[data-blp-tab]')) clearSearch(false);
-    },
-    true
-  );
-
-  body.addEventListener('click', (e) => {
+  };
+  const onTabsClick = (e) => {
+    // A tab click while searching leaves the search and opens that tab (its own handler runs next).
+    if (searching && e.target?.closest?.('[data-blp-tab]')) clearSearch(false);
+  };
+  const onBodyClick = (e) => {
     const btn = e.target?.closest?.('[data-blp-search-tab]');
     if (!btn) return;
     const id = btn.getAttribute('data-blp-search-tab');
     clearSearch(false);
     activateTab(dialog, id);
-  });
+  };
+
+  input.addEventListener('input', onInput);
+  input.addEventListener('keydown', onInputKeydown);
+  clearBtn?.addEventListener('click', onClearClick);
+  tabsEl?.addEventListener('click', onTabsClick, true);
+  body.addEventListener('click', onBodyClick);
 
   const onDocKeydown = (e) => {
     if (e.defaultPrevented) return;
@@ -335,7 +335,7 @@ export function initSettingsSearch(dialog, { activateTab }) {
       (mod && !e.altKey && (e.key === 'k' || e.key === 'K')) ||
       (!mod && !e.altKey && e.key === '/' && !e.target?.closest?.('input, textarea, select, [contenteditable]'));
     if (!isShortcut) return;
-    if (document.querySelector('.blp-confirm-backdrop')) return;
+    if (document.querySelector('.blp-confirm-backdrop, .blp-fix-match-backdrop, .blp-export-backdrop, .blp-viewer')) return;
     e.preventDefault();
     input.focus();
     input.select();
@@ -350,8 +350,21 @@ export function initSettingsSearch(dialog, { activateTab }) {
       input.focus();
       return true;
     },
+    getQuery() {
+      return input.value;
+    },
+    /** Re-apply a query after the panel markup was rebuilt. */
+    setQuery(value) {
+      input.value = value || '';
+      apply();
+    },
     destroy() {
       window.clearTimeout(flashTimer);
+      input.removeEventListener('input', onInput);
+      input.removeEventListener('keydown', onInputKeydown);
+      clearBtn?.removeEventListener('click', onClearClick);
+      tabsEl?.removeEventListener('click', onTabsClick, true);
+      body.removeEventListener('click', onBodyClick);
       document.removeEventListener('keydown', onDocKeydown, true);
     },
   };

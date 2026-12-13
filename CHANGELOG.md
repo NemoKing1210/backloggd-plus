@@ -19,6 +19,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Settings save no longer reloads the page. Site language is the only exception: the footer says a reload is needed and the button becomes **Save & Reload page**
 - Changing the UI language inside the rail relabels the rail and the injected page UI (game rows, card badges, nav entry, translate buttons, profile chrome) immediately
 
+### Fixed
+
+- The rail survives Turbo navigation: it re-attaches with the open draft when Backloggd swaps the page body, and a cached page snapshot can no longer restore a dead rail or leave the page padded with no rail
+- The OpenCritic API key is no longer serialized into the input's `value` attribute; it is assigned as a DOM property after render
+- The content heading and tab badge match the remembered tab when the rail opens
+- Escape goes to Fix match / Export / other open modals instead of closing the rail, and those dialogs now sit above the rail
+- A live UI-language change keeps the active search query, no longer accumulates search listeners, and relabels the close button
+- Changing the translation target language or display mode clears already-rendered translations
+- Site-language translation skips the whole rail, including its resizer label
+
 ## [0.7.103] - 2026-11-15
 
 ### Fixed

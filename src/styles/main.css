@@ -589,7 +589,7 @@ h1 .blp-title-icon-wrap .blp-title-icon.is-ready,
 .blp-export-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100000;
+  z-index: 1000001;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2009,7 +2009,7 @@ img.blp-cover-zoomable:focus-visible {
 .blp-fix-match-backdrop {
   position: fixed;
   inset: 0;
-  z-index: 100000;
+  z-index: 1000001;
   display: flex;
   align-items: center;
   justify-content: center;

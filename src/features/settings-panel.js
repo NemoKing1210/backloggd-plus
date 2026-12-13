@@ -87,6 +87,17 @@ import { PREVIEW_DEBOUNCE_MS, applyLiveSettings } from './settings-preview.js';
 import { changedSettingKeys } from './settings-domains.js';
 import { queueToast, showToast } from './toast.js';
 
+/** The rail currently mounted in the document; survives Turbo body swaps. */
+let liveDock = null;
+
+/** Release the docked-page geometry from `<html>`. */
+function clearDockGeometry(rootEl = document.documentElement) {
+  rootEl.classList.remove('blp-settings-docked', 'blp-settings-resizing');
+  rootEl.removeAttribute('data-blp-dock-full');
+  rootEl.style.removeProperty('--blp-settings-dock');
+  rootEl.style.removeProperty('--blp-settings-panel');
+}
+
 const SETTINGS_TABS = [
   { id: 'general', labelKey: 'sectionGeneral' },
   { id: 'home', labelKey: 'sectionHome' },
@@ -859,7 +870,6 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
   const openCriticKeyInput = `
     <input id="blp-oc-key" type="password" autocomplete="off" spellcheck="false" maxlength="200"
       placeholder="${escapeAttr(t.openCriticApiKeyPlaceholder)}"
-      value="${escapeAttr(draft.openCriticApiKey || '')}"
       ${draft.showOpenCritic && openCriticSource === 'api' ? '' : 'disabled'} />
     <a class="blp-hint-link" href="${escapeAttr(OPENCRITIC_KEY_URL)}" target="_blank" rel="noopener noreferrer">${escapeHtml(t.openCriticApiKeyLink)} ↗</a>
   `;
@@ -1370,7 +1380,18 @@ export function syncDraftFromFields(root, draft) {
 }
 
 export function openSettings(tabId) {
-  if (document.querySelector('.blp-settings-dock')) return;
+  // A Turbo navigation detaches the rail from `<body>` for a moment; re-attach
+  // it instead of opening a second one.
+  if (liveDock) {
+    if (!document.contains(liveDock)) document.body.appendChild(liveDock);
+    return;
+  }
+  const stale = document.querySelector('.blp-settings-dock');
+  if (stale) {
+    // A Turbo snapshot from an older run restores a rail without listeners.
+    stale.remove();
+    clearDockGeometry();
+  }
 
   // Preview drafts are detached snapshots: mutating them never touches GM storage.
   const baseline = snapshotSettings();
@@ -1387,6 +1408,9 @@ export function openSettings(tabId) {
   const dock = document.createElement('div');
   dock.id = 'blp-settings-dock';
   dock.className = 'blp-settings-dock';
+  // Keep Turbo's page snapshot from caching a rail without listeners.
+  dock.setAttribute('data-turbo-temporary', '');
+  liveDock = dock;
   dock.innerHTML = `
     <div class="blp-settings-dock__resizer" role="separator" aria-orientation="vertical" tabindex="0" aria-label="${escapeAttr(t.settingsPanelResize)}"></div>
     <aside class="blp-settings" role="complementary" aria-label="${escapeAttr(t.panelTitle)}">
@@ -1437,15 +1461,16 @@ export function openSettings(tabId) {
     rootEl.classList.remove('blp-settings-docked');
     document.removeEventListener('keydown', onKeydown, true);
     window.removeEventListener('resize', onResize);
+    document.removeEventListener('turbo:render', keepOnTurbo);
+    document.removeEventListener('turbo:load', keepOnTurbo);
     search?.destroy();
     let finished = false;
     const done = () => {
       if (finished) return;
       finished = true;
       dock.remove();
-      rootEl.classList.remove('blp-settings-docked', 'blp-settings-resizing');
-      rootEl.removeAttribute('data-blp-dock-full');
-      rootEl.style.removeProperty('--blp-settings-dock');
+      if (liveDock === dock) liveDock = null;
+      clearDockGeometry(rootEl);
       // Drop any unsaved accent preview.
       applyAccentColor();
       if (opener?.isConnected && typeof opener.focus === 'function') opener.focus();
@@ -1477,6 +1502,19 @@ export function openSettings(tabId) {
     }
   };
   applyGeometry();
+
+  /**
+   * Turbo replaces `<body>` on navigation, which detaches the rail while the
+   * previewed draft and the page padding stay. Re-attach it so the rail and
+   * its unsaved state survive the visit, as the design requires.
+   */
+  function keepOnTurbo() {
+    if (liveDock !== dock) return;
+    if (!document.contains(dock)) document.body.appendChild(dock);
+    applyGeometry();
+  }
+  document.addEventListener('turbo:render', keepOnTurbo);
+  document.addEventListener('turbo:load', keepOnTurbo);
 
   let dragState = null;
   let dragFrame = 0;
@@ -1542,7 +1580,14 @@ export function openSettings(tabId) {
 
   const onKeydown = (e) => {
     if (e.key === 'Escape') {
-      if (document.querySelector('.blp-confirm-backdrop')) return;
+      // Another modal owns Escape while it is open.
+      if (
+        document.querySelector(
+          '.blp-confirm-backdrop, .blp-fix-match-backdrop, .blp-export-backdrop, .blp-viewer'
+        )
+      ) {
+        return;
+      }
       e.preventDefault();
       if (search?.handleEscape()) return;
       cancelDraft();
@@ -1785,6 +1830,11 @@ export function openSettings(tabId) {
       const label = reset.querySelector('span');
       if (label) label.textContent = t.resetSettings;
     }
+    const closeBtn = dock.querySelector('[data-blp-close]');
+    if (closeBtn) {
+      closeBtn.setAttribute('aria-label', t.close);
+      closeBtn.title = t.close;
+    }
   };
 
   /** Footer reflects whether the draft diverges from the saved baseline. */
@@ -1846,6 +1896,12 @@ export function openSettings(tabId) {
     }, PREVIEW_DEBOUNCE_MS);
   };
 
+  /** The OpenCritic key must never be serialized into markup. */
+  const hydrateSecretFields = () => {
+    const keyInput = dock.querySelector('#blp-oc-key');
+    if (keyInput) keyInput.value = draft.openCriticApiKey || '';
+  };
+
   /** Rebuild every panel from the draft (Reset, and layout changes later). */
   const renderPanels = () => {
     const body = dock.querySelector('.blp-settings__body');
@@ -1854,6 +1910,7 @@ export function openSettings(tabId) {
       dialog.querySelector('.blp-settings__tab.is-active')?.getAttribute('data-blp-tab') ||
       activeTab;
     const scrollTop = body.scrollTop;
+    const searchQuery = search?.getQuery?.() || '';
     const focusedId =
       dock.contains(document.activeElement) && document.activeElement.id
         ? document.activeElement.id
@@ -1863,7 +1920,9 @@ export function openSettings(tabId) {
     boards.forEach((board) => board.destroy());
     boards.clear();
     body.innerHTML = buildPanelsHtml(draft, activeId);
+    hydrateSecretFields();
     search = initSettingsSearch(dialog, { activateTab: activateSettingsTab });
+    if (searchQuery) search.setQuery(searchQuery);
     mountBoards();
     activateSettingsTab(dialog, activeId);
     syncAccentPicker();
@@ -2214,6 +2273,8 @@ export function openSettings(tabId) {
   });
 
   document.body.appendChild(dock);
+  hydrateSecretFields();
+  activateSettingsTab(dialog, activeTab);
   document.addEventListener('keydown', onKeydown, true);
   requestAnimationFrame(() => {
     // Paint the rail first, then shift the page on the next frame.
