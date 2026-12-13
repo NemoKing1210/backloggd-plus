@@ -15,6 +15,12 @@ export default {
   cancel: '취소',
   save: '저장',
   saveReload: '저장 후 새로고침',
+  settingsPreview: '미리보기',
+  settingsPreviewHint: '이 미리보기는 변경 사항을 따릅니다.',
+  settingsPreviewing: '변경 사항 미리보기 중',
+  settingsPreviewingHint: '저장하면 유지되고, 취소하면 저장된 설정으로 돌아갑니다.',
+  settingsPanelResize: '설정 패널 너비 조절',
+  settingsReloadNeeded: '사이트 언어는 새로고침 후에 적용됩니다.',
   resetSettings: '초기화',
   resetSettingsConfirmTitle: '설정을 초기화할까요?',
   resetSettingsConfirm:

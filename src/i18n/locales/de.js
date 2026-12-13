@@ -15,6 +15,12 @@ export default {
   cancel: 'Abbrechen',
   save: 'Speichern',
   saveReload: 'Speichern & neu laden',
+  settingsPreview: 'Vorschau',
+  settingsPreviewHint: 'Diese Miniatur folgt deinen Änderungen.',
+  settingsPreviewing: 'Änderungen werden angezeigt',
+  settingsPreviewingHint: 'Speichern behält sie. Abbrechen stellt die gespeicherten Einstellungen wieder her.',
+  settingsPanelResize: 'Einstellungsleiste breiter ziehen',
+  settingsReloadNeeded: 'Die Seitensprache gilt nach dem Neuladen.',
   resetSettings: 'Zurücksetzen',
   resetSettingsConfirmTitle: 'Einstellungen zurücksetzen?',
   resetSettingsConfirm:

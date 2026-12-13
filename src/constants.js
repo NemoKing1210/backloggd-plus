@@ -40,6 +40,9 @@ export const CONTRIBUTORS = [
 ];
 export const SCRIPT_VERSION = pkg.version;
 export const SETTINGS_KEY = 'blp_settings';
+/** Remembered dock width and last active settings tab (not part of backups). */
+export const SETTINGS_DOCK_KEY = 'blp_settings_dock_v1';
+export const SETTINGS_TAB_KEY = 'blp_settings_tab_v1';
 export const CACHE_KEY = 'blp_cache_v1';
 export const CACHE_VERSION_KEY = 'blp_cache_script_version';
 export const STEAM_OVERRIDES_KEY = 'blp_steam_overrides';

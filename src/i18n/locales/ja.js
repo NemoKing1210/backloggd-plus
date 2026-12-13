@@ -15,6 +15,12 @@ export default {
   cancel: 'キャンセル',
   save: '保存',
   saveReload: '保存して再読み込み',
+  settingsPreview: 'プレビュー',
+  settingsPreviewHint: 'この見本は変更に合わせて更新されます。',
+  settingsPreviewing: '変更をプレビュー中',
+  settingsPreviewingHint: '保存すると維持され、キャンセルすると保存済みの設定に戻ります。',
+  settingsPanelResize: '設定パネルの幅を変更',
+  settingsReloadNeeded: 'サイトの言語は再読み込み後に適用されます。',
   resetSettings: 'リセット',
   resetSettingsConfirmTitle: '設定をリセットしますか？',
   resetSettingsConfirm:

@@ -69,6 +69,7 @@ import {
   buildSettingsSearchHtml,
   initSettingsSearch,
 } from './settings-search.js';
+import { iconMarkup } from './settings-icons.js';
 import { PREVIEW_DEBOUNCE_MS, applyLiveSettings } from './settings-preview.js';
 import { changedSettingKeys } from './settings-domains.js';
 import { queueToast, showToast } from './toast.js';
@@ -421,9 +422,22 @@ function previewCacheMeterFromDraft(root, draft) {
   }
 }
 
+const TAB_ICONS = {
+  general: 'general',
+  home: 'home',
+  profile: 'profile',
+  game: 'game',
+  lists: 'cards',
+  translate: 'translate',
+  cache: 'cache',
+  debug: 'debug',
+  about: 'about',
+};
+
 function buildTabsHtml(activeId, draft) {
   const tabs = SETTINGS_TABS.map(({ id, labelKey }) => {
     const active = id === activeId;
+    const label = t[labelKey];
     let badge = '';
     if (id === 'cache') badge = buildCacheTabBadgeHtml();
     else if (id === 'translate') {
@@ -433,13 +447,12 @@ function buildTabsHtml(activeId, draft) {
       <button
         type="button"
         class="blp-settings__tab${active ? ' is-active' : ''}"
-        role="tab"
         id="blp-tab-${escapeAttr(id)}"
         data-blp-tab="${escapeAttr(id)}"
-        aria-selected="${active ? 'true' : 'false'}"
+        aria-current="${active ? 'true' : 'false'}"
         aria-controls="blp-panel-${escapeAttr(id)}"
-        tabindex="${active ? '0' : '-1'}"
-      ><span class="blp-settings__tab-label">${escapeHtml(t[labelKey])}</span>${badge}</button>
+        title="${escapeAttr(label)}"
+      >${iconMarkup(TAB_ICONS[id] || 'general', 18)}<span class="blp-settings__tab-label">${escapeHtml(label)}</span>${badge}</button>
     `;
   }).join('');
   return `<span class="blp-settings__tab-ink" aria-hidden="true"></span>${tabs}`;
@@ -447,7 +460,7 @@ function buildTabsHtml(activeId, draft) {
 
 function panelAttrs(id, activeId) {
   const active = id === activeId;
-  return `class="blp-settings__panel${active ? ' is-active' : ''}" id="blp-panel-${escapeAttr(id)}" role="tabpanel" aria-labelledby="blp-tab-${escapeAttr(id)}"${active ? '' : ' hidden'}`;
+  return `class="blp-settings__panel${active ? ' is-active' : ''}" id="blp-panel-${escapeAttr(id)}" role="region" aria-labelledby="blp-tab-${escapeAttr(id)}"${active ? '' : ' hidden'}`;
 }
 
 function personCardHtml({ name, handle, url, avatarUrl, email }) {
@@ -572,8 +585,8 @@ function syncTabInk(root) {
   const ink = root.querySelector('.blp-settings__tab-ink');
   const active = root.querySelector('.blp-settings__tab.is-active');
   if (!tabs || !ink || !active) return;
-  ink.style.width = `${active.offsetWidth}px`;
-  ink.style.transform = `translateX(${active.offsetLeft}px)`;
+  ink.style.height = `${active.offsetHeight}px`;
+  ink.style.transform = `translateY(${active.offsetTop}px)`;
 }
 
 function setSwitchOn(btn, on) {
@@ -586,17 +599,25 @@ function activateSettingsTab(root, tabId) {
   root.querySelectorAll('[data-blp-tab]').forEach((btn) => {
     const on = btn.getAttribute('data-blp-tab') === tabId;
     btn.classList.toggle('is-active', on);
-    btn.setAttribute('aria-selected', on ? 'true' : 'false');
-    btn.tabIndex = on ? 0 : -1;
+    btn.setAttribute('aria-current', on ? 'true' : 'false');
   });
-  root.querySelectorAll('[role="tabpanel"]').forEach((panel) => {
+  root.querySelectorAll('.blp-settings__panel').forEach((panel) => {
     const on = panel.id === `blp-panel-${tabId}`;
     panel.classList.toggle('is-active', on);
     panel.hidden = !on;
   });
+  const meta = SETTINGS_TABS.find((tab) => tab.id === tabId);
+  const title = root.querySelector('[data-blp-content-title]');
+  if (title && meta) title.textContent = t[meta.labelKey];
+  const badgeHost = root.querySelector('[data-blp-content-badge]');
+  if (badgeHost) {
+    const tabBadge = root.querySelector(
+      `[data-blp-tab="${tabId}"] .blp-settings__tab-badge`
+    );
+    badgeHost.innerHTML = tabBadge ? tabBadge.outerHTML : '';
+  }
   syncTabInk(root);
   root.querySelector('.blp-settings__tabs')?.querySelector('.blp-settings__tab.is-active')?.scrollIntoView({
-    inline: 'nearest',
     block: 'nearest',
     behavior: 'smooth',
   });
@@ -1295,51 +1316,63 @@ export function syncDraftFromFields(root, draft) {
   }
 }
 
-export function openSettings() {
-  if (document.querySelector('.blp-settings-backdrop')) return;
+export function openSettings(tabId) {
+  if (document.querySelector('.blp-settings-dock')) return;
 
   // Preview drafts are detached snapshots: mutating them never touches GM storage.
   const baseline = snapshotSettings();
   let draft = snapshotSettings();
   let lastPreview = snapshotSettings();
 
-  const activeTab = 'general';
-  const backdrop = document.createElement('div');
-  backdrop.className = 'blp-settings-backdrop';
-  backdrop.innerHTML = `
-    <div class="blp-settings" role="dialog" aria-modal="true" aria-label="${escapeAttr(t.panelTitle)}">
-      <div class="blp-settings__head">
-        <div class="blp-settings__head-text">
-          <h2>${escapeHtml(t.panelTitle)} <span class="blp-settings__ver">v${escapeHtml(SCRIPT_VERSION)}</span></h2>
-          <p class="blp-settings__sub">${escapeHtml(t.panelSubtitle)}</p>
+  const activeTab = SETTINGS_TABS.some((tab) => tab.id === tabId) ? tabId : 'general';
+  const opener = document.activeElement;
+  const dock = document.createElement('div');
+  dock.id = 'blp-settings-dock';
+  dock.className = 'blp-settings-dock';
+  dock.innerHTML = `
+    <aside class="blp-settings" role="complementary" aria-label="${escapeAttr(t.panelTitle)}">
+      <header class="blp-settings__header">
+        <div class="blp-settings__brand">
+          <span class="blp-settings__mark" aria-hidden="true">${iconMarkup('general', 18)}</span>
+          <div class="blp-settings__brand-text">
+            <h2>${escapeHtml(t.panelTitle)} <span class="blp-settings__ver">v${escapeHtml(SCRIPT_VERSION)}</span></h2>
+            <p class="blp-settings__sub">${escapeHtml(t.panelSubtitle)}</p>
+          </div>
         </div>
         ${buildSettingsSearchHtml()}
-      </div>
-      <div class="blp-settings__tabs" role="tablist" aria-label="${escapeAttr(t.panelTitle)}">
-        ${buildTabsHtml(activeTab, draft)}
-      </div>
-      <div class="blp-settings__body">
-      ${buildPanelsHtml(draft, activeTab)}
-      </div>
-      <div class="blp-settings__foot">
-        <div class="blp-actions blp-actions--start">
-          <button type="button" data-blp-reset>${escapeHtml(t.resetSettings)}</button>
+        <button type="button" class="blp-settings__close" data-blp-close aria-label="${escapeAttr(t.close)}" title="${escapeAttr(t.close)}">${iconMarkup('close', 18)}</button>
+      </header>
+      <div class="blp-settings__main">
+        <nav class="blp-settings__tabs" aria-label="${escapeAttr(t.panelTitle)}">
+          ${buildTabsHtml(activeTab, draft)}
+        </nav>
+        <div class="blp-settings__content">
+          <div class="blp-settings__content-head">
+            <h3 data-blp-content-title>${escapeHtml(t.sectionGeneral)}</h3>
+            <span class="blp-settings__content-badge" data-blp-content-badge></span>
+          </div>
+          <div class="blp-settings__body">
+          ${buildPanelsHtml(draft, activeTab)}
+          </div>
+          <div class="blp-settings__actions">
+            <span class="blp-settings__dirty" data-blp-dirty-chip aria-live="polite" hidden>
+              <span class="blp-settings__dirty-dot" aria-hidden="true"></span>
+              <span class="blp-settings__dirty-text">${escapeHtml(t.settingsPreviewing)}</span>
+              <span class="blp-settings__dirty-hint">${escapeHtml(t.settingsPreviewingHint)}</span>
+            </span>
+            <button type="button" class="blp-settings__reset" data-blp-reset title="${escapeAttr(t.resetSettings)}">${iconMarkup('reset', 16)}<span>${escapeHtml(t.resetSettings)}</span></button>
+            <button type="button" class="blp-btn" data-blp-cancel>${escapeHtml(t.close)}</button>
+            <button type="button" class="blp-primary" data-blp-save>${escapeHtml(t.save)}</button>
+          </div>
         </div>
-        <div class="blp-actions">
-          <button type="button" data-blp-cancel>${escapeHtml(t.cancel)}</button>
-          <button type="button" class="blp-primary" data-blp-save>${escapeHtml(t.saveReload)}</button>
-        </div>
       </div>
-    </div>
+    </aside>
   `;
 
-  const prevOverflow = document.documentElement.style.overflow;
-  document.documentElement.style.overflow = 'hidden';
-
   const close = () => {
-    if (backdrop.dataset.blpClosing === '1') return;
-    backdrop.dataset.blpClosing = '1';
-    backdrop.classList.remove('is-open');
+    if (dock.dataset.blpClosing === '1') return;
+    dock.dataset.blpClosing = '1';
+    dock.classList.remove('is-open');
     document.removeEventListener('keydown', onKeydown, true);
     window.removeEventListener('resize', onResize);
     search?.destroy();
@@ -1347,15 +1380,15 @@ export function openSettings() {
     const done = () => {
       if (finished) return;
       finished = true;
-      backdrop.remove();
-      document.documentElement.style.overflow = prevOverflow;
+      dock.remove();
       // Drop any unsaved accent preview.
       applyAccentColor();
+      if (opener?.isConnected && typeof opener.focus === 'function') opener.focus();
     };
-    backdrop.addEventListener('transitionend', done, { once: true });
+    dock.addEventListener('transitionend', done, { once: true });
     setTimeout(done, 240);
   };
-  const dialog = backdrop.querySelector('.blp-settings');
+  const dialog = dock.querySelector('.blp-settings');
 
   const onKeydown = (e) => {
     if (e.key === 'Escape') {
@@ -1371,19 +1404,16 @@ export function openSettings() {
   const onResize = () => syncTabInk(dialog);
   window.addEventListener('resize', onResize);
 
-  backdrop.addEventListener('click', (e) => {
-    if (e.target === backdrop) cancelDraft();
-  });
-
-  backdrop.querySelector('[data-blp-cancel]')?.addEventListener('click', cancelDraft);
+  dock.querySelector('[data-blp-cancel]')?.addEventListener('click', cancelDraft);
+  dock.querySelector('[data-blp-close]')?.addEventListener('click', cancelDraft);
 
   const syncAccentPicker = () => {
     const color = normalizeAccentColor(draft.accentColor);
-    const input = backdrop.querySelector('#blp-accent-color');
+    const input = dock.querySelector('#blp-accent-color');
     if (input) input.value = color;
-    const valueEl = backdrop.querySelector('[data-blp-accent-value]');
+    const valueEl = dock.querySelector('[data-blp-accent-value]');
     if (valueEl) valueEl.textContent = color.toUpperCase();
-    backdrop.querySelectorAll('[data-blp-accent]').forEach((swatch) => {
+    dock.querySelectorAll('[data-blp-accent]').forEach((swatch) => {
       const on = swatch.dataset.blpAccent === color;
       swatch.classList.toggle('is-active', on);
       swatch.setAttribute('aria-pressed', on ? 'true' : 'false');
@@ -1396,7 +1426,7 @@ export function openSettings() {
   };
   syncAccentPicker();
 
-  backdrop.addEventListener('click', (e) => {
+  dock.addEventListener('click', (e) => {
     const swatch = e.target?.closest?.('[data-blp-accent]');
     if (swatch) {
       e.preventDefault();
@@ -1409,17 +1439,17 @@ export function openSettings() {
     }
   });
 
-  backdrop.addEventListener('input', (e) => {
+  dock.addEventListener('input', (e) => {
     if (e.target?.id === 'blp-accent-color') {
       draft.accentColor = normalizeAccentColor(e.target.value);
       syncAccentPicker();
     }
     onDraftChange();
   });
-  backdrop.addEventListener('change', (e) => {
+  dock.addEventListener('change', (e) => {
     if (e.target?.id === 'blp-oc-source') syncOpenCriticFields();
     if (e.target?.id === 'blp-translate-locale') {
-      paintTranslateTabBadge(backdrop, e.target.value);
+      paintTranslateTabBadge(dock, e.target.value);
       syncTabInk(dialog);
     }
     onDraftChange();
@@ -1438,8 +1468,8 @@ export function openSettings() {
     const idx = tabs.indexOf(current);
     if (idx < 0) return;
     let next = -1;
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
-    else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+    if (e.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+    else if (e.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
     else if (e.key === 'Home') next = 0;
     else if (e.key === 'End') next = tabs.length - 1;
     if (next < 0) return;
@@ -1456,27 +1486,27 @@ export function openSettings() {
   );
 
   const syncOpenCriticFields = () => {
-    const src = backdrop.querySelector('#blp-oc-source');
-    const key = backdrop.querySelector('#blp-oc-key');
+    const src = dock.querySelector('#blp-oc-source');
+    const key = dock.querySelector('#blp-oc-key');
     if (src) src.disabled = !draft.showOpenCritic;
     if (key) key.disabled = !draft.showOpenCritic || src?.value !== 'api';
   };
-  backdrop.querySelector('#blp-oc-source')?.addEventListener('change', syncOpenCriticFields);
+  dock.querySelector('#blp-oc-source')?.addEventListener('change', syncOpenCriticFields);
 
-  backdrop.addEventListener('click', (e) => {
+  dock.addEventListener('click', (e) => {
     const btn = e.target?.closest?.('[data-blp-toggle]');
-    if (!btn || !backdrop.contains(btn)) return;
+    if (!btn || !dock.contains(btn)) return;
     e.preventDefault();
     const key = btn.getAttribute('data-blp-toggle');
     draft[key] = !draft[key];
     setSwitchOn(btn, draft[key]);
     if (key === 'showPriceConvert') {
-      const sel = backdrop.querySelector('#blp-convert-ccy');
+      const sel = dock.querySelector('#blp-convert-ccy');
       if (sel) sel.disabled = !draft.showPriceConvert;
     }
     if (key === 'showOpenCritic') syncOpenCriticFields();
     if (key === 'showUserMiniProfile' || key === 'showGameMiniProfile') {
-      const sel = backdrop.querySelector(
+      const sel = dock.querySelector(
         key === 'showUserMiniProfile' ? '#blp-user-mp-trigger' : '#blp-game-mp-trigger'
       );
       if (sel) sel.disabled = draft[key] === false;
@@ -1487,14 +1517,14 @@ export function openSettings() {
       key === 'cacheTranslations' ||
       key === 'cacheFx'
     ) {
-      previewCacheMeterFromDraft(backdrop, draft);
+      previewCacheMeterFromDraft(dock, draft);
       syncTabInk(dialog);
     }
     onDraftChange();
   });
 
   // The links list is re-rendered with the panels, so every access resolves it live.
-  const linksList = () => backdrop.querySelector('[data-blp-links-list]');
+  const linksList = () => dock.querySelector('[data-blp-links-list]');
   const linkRows = () => [...(linksList()?.querySelectorAll('[data-blp-link-id]') || [])];
   const syncLinkOrder = () => {
     draft.linkOrder = linkRows().map((row) => row.getAttribute('data-blp-link-id'));
@@ -1513,15 +1543,18 @@ export function openSettings() {
   const updateFooterState = () => {
     const dirty = changedSettingKeys(baseline, draft).length > 0;
     const reload = draft.siteLocale !== baseline.siteLocale;
-    const saveBtn = backdrop.querySelector('[data-blp-save]');
-    const cancelBtn = backdrop.querySelector('[data-blp-cancel]');
+    const saveBtn = dock.querySelector('[data-blp-save]');
+    const cancelBtn = dock.querySelector('[data-blp-cancel]');
     if (saveBtn) {
       saveBtn.textContent = reload ? t.saveReload : t.save;
       saveBtn.disabled = !dirty;
+      saveBtn.title = reload ? t.settingsReloadNeeded : '';
     }
     if (cancelBtn) cancelBtn.textContent = dirty ? t.cancel : t.close;
-    dialog.dataset.blpDirty = dirty ? '1' : '0';
-    dialog.dataset.blpReload = reload ? '1' : '0';
+    const chip = dock.querySelector('[data-blp-dirty-chip]');
+    if (chip) chip.hidden = !dirty;
+    dock.dataset.blpDirty = dirty ? '1' : '0';
+    dock.dataset.blpReload = reload ? '1' : '0';
   };
 
   let previewTimer = 0;
@@ -1536,13 +1569,13 @@ export function openSettings() {
       window.clearTimeout(previewTimer);
       previewTimer = 0;
     }
-    syncDraftFromFields(backdrop, draft);
+    syncDraftFromFields(dock, draft);
     applyDraftPreview();
   };
   /** One entry point for every control change: sync, debounce, preview. */
   const onDraftChange = () => {
-    if (backdrop.dataset.blpClosing === '1') return;
-    syncDraftFromFields(backdrop, draft);
+    if (dock.dataset.blpClosing === '1') return;
+    syncDraftFromFields(dock, draft);
     updateFooterState();
     if (previewTimer) window.clearTimeout(previewTimer);
     previewTimer = window.setTimeout(() => {
@@ -1553,7 +1586,7 @@ export function openSettings() {
 
   /** Rebuild every panel from the draft (Reset, and layout changes later). */
   const renderPanels = () => {
-    const body = backdrop.querySelector('.blp-settings__body');
+    const body = dock.querySelector('.blp-settings__body');
     if (!body) return;
     const activeId =
       dialog.querySelector('.blp-settings__tab.is-active')?.getAttribute('data-blp-tab') ||
@@ -1565,8 +1598,8 @@ export function openSettings() {
     activateSettingsTab(dialog, activeId);
     syncAccentPicker();
     syncLinkAddState();
-    paintCacheMeter(backdrop);
-    paintTranslateTabBadge(backdrop, draft.translateTargetLocale);
+    paintCacheMeter(dock);
+    paintTranslateTabBadge(dock, draft.translateTargetLocale);
     updateFooterState();
   };
 
@@ -1576,7 +1609,7 @@ export function openSettings() {
       window.clearTimeout(previewTimer);
       previewTimer = 0;
     }
-    if (backdrop.dataset.blpClosing === '1') return;
+    if (dock.dataset.blpClosing === '1') return;
     previewSettings(baseline);
     if (changedSettingKeys(lastPreview, baseline).length) {
       applyLiveSettings(baseline, lastPreview, { force: true });
@@ -1635,7 +1668,7 @@ export function openSettings() {
   };
   const dragTick = () => {
     if (!linkDrag) return;
-    const body = backdrop.querySelector('.blp-settings__body');
+    const body = dock.querySelector('.blp-settings__body');
     if (body) {
       const rect = body.getBoundingClientRect();
       const edge = 48;
@@ -1665,7 +1698,7 @@ export function openSettings() {
     onDraftChange();
   };
 
-  backdrop.addEventListener('pointerdown', (e) => {
+  dock.addEventListener('pointerdown', (e) => {
     if (!e.target.closest?.('[data-blp-links-list]')) return;
     const grip = e.target.closest?.('[data-blp-link-grip]');
     const row = grip?.closest('[data-blp-link-id]');
@@ -1680,7 +1713,7 @@ export function openSettings() {
     linkDrag.raf = requestAnimationFrame(dragTick);
   });
 
-  backdrop.addEventListener('keydown', (e) => {
+  dock.addEventListener('keydown', (e) => {
     if (!e.target.closest?.('[data-blp-links-list]')) return;
     const grip = e.target.closest?.('[data-blp-link-grip]');
     if (!grip || (e.key !== 'ArrowUp' && e.key !== 'ArrowDown')) return;
@@ -1710,7 +1743,7 @@ export function openSettings() {
     });
   };
 
-  backdrop.addEventListener('click', (e) => {
+  dock.addEventListener('click', (e) => {
     if (!e.target.closest?.('[data-blp-links-list]')) return;
     const list = linksList();
     const row = e.target.closest?.('[data-blp-link-id]');
@@ -1753,17 +1786,17 @@ export function openSettings() {
     onDraftChange();
   });
 
-  backdrop.addEventListener('click', (e) => {
+  dock.addEventListener('click', (e) => {
     const row = e.target?.closest?.('.blp-toggle:not([data-blp-link-id])');
     if (!row) return;
     if (e.target.closest('.blp-switch, a, select, input, button')) return;
     row.querySelector('.blp-switch')?.click();
   });
 
-  backdrop.addEventListener('click', (e) => {
+  dock.addEventListener('click', (e) => {
     if (!e.target?.closest?.('[data-blp-clear]')) return;
     const count = clearCache();
-    paintCacheMeter(backdrop);
+    paintCacheMeter(dock);
     syncTabInk(dialog);
     showToast(count ? fmt(t.cacheCleared, { count }) : t.cacheEmpty, {
       type: count ? 'success' : 'info',
@@ -1771,17 +1804,17 @@ export function openSettings() {
     });
   });
 
-  backdrop.querySelector('[data-blp-settings-export]')?.addEventListener('click', () => {
+  dock.querySelector('[data-blp-settings-export]')?.addEventListener('click', () => {
     try {
       // Prefer live draft so unsaved panel tweaks are included in the backup.
-      const cc = backdrop.querySelector('#blp-steam-cc')?.value;
-      const hours = Number(backdrop.querySelector('#blp-cache-hours')?.value);
-      const uiLocale = backdrop.querySelector('#blp-ui-locale')?.value;
-      const translateLocaleVal = backdrop.querySelector('#blp-translate-locale')?.value;
-      const translateModeVal = backdrop.querySelector('#blp-translate-mode')?.value;
-      const convertCcy = backdrop.querySelector('#blp-convert-ccy')?.value;
-      const userTriggerVal = backdrop.querySelector('#blp-user-mp-trigger')?.value;
-      const gameTriggerVal = backdrop.querySelector('#blp-game-mp-trigger')?.value;
+      const cc = dock.querySelector('#blp-steam-cc')?.value;
+      const hours = Number(dock.querySelector('#blp-cache-hours')?.value);
+      const uiLocale = dock.querySelector('#blp-ui-locale')?.value;
+      const translateLocaleVal = dock.querySelector('#blp-translate-locale')?.value;
+      const translateModeVal = dock.querySelector('#blp-translate-mode')?.value;
+      const convertCcy = dock.querySelector('#blp-convert-ccy')?.value;
+      const userTriggerVal = dock.querySelector('#blp-user-mp-trigger')?.value;
+      const gameTriggerVal = dock.querySelector('#blp-game-mp-trigger')?.value;
       const snapshot = {
         ...draft,
         links: { ...draft.links },
@@ -1790,7 +1823,7 @@ export function openSettings() {
       if (uiLocale != null) snapshot.uiLocale = uiLocale;
       if (translateLocaleVal != null) snapshot.translateTargetLocale = translateLocaleVal;
       if (translateModeVal != null) snapshot.translateDisplayMode = translateModeVal;
-      const linksStyleVal = backdrop.querySelector('#blp-custom-links-style')?.value;
+      const linksStyleVal = dock.querySelector('#blp-custom-links-style')?.value;
       if (linksStyleVal != null) snapshot.customLinksStyle = normalizeCustomLinksStyle(linksStyleVal);
       if (cc != null) snapshot.steamCountry = cc;
       if (convertCcy != null) snapshot.convertCurrency = convertCcy;
@@ -1811,7 +1844,7 @@ export function openSettings() {
     }
   });
 
-  const importFileInput = backdrop.querySelector('[data-blp-settings-import-file]');
+  const importFileInput = dock.querySelector('[data-blp-settings-import-file]');
   const applyImportedSettings = (parsed) => {
     // Backups never carry the API key; keep the one already saved on this device.
     if (!parsed.settings.openCriticApiKey) {
@@ -1854,7 +1887,7 @@ export function openSettings() {
     }
   };
 
-  backdrop.querySelector('[data-blp-settings-import]')?.addEventListener('click', () => {
+  dock.querySelector('[data-blp-settings-import]')?.addEventListener('click', () => {
     if (!importFileInput) return;
     importFileInput.value = '';
     importFileInput.click();
@@ -1865,7 +1898,7 @@ export function openSettings() {
     void handleSettingsImportFile(file);
   });
 
-  backdrop.querySelector('[data-blp-reset]')?.addEventListener('click', () => {
+  dock.querySelector('[data-blp-reset]')?.addEventListener('click', () => {
     openConfirmDialog({
       title: t.resetSettingsConfirmTitle,
       message: t.resetSettingsConfirm,
@@ -1879,12 +1912,12 @@ export function openSettings() {
     });
   });
 
-  backdrop.querySelector('[data-blp-save]')?.addEventListener('click', () => {
+  dock.querySelector('[data-blp-save]')?.addEventListener('click', () => {
     if (previewTimer) {
       window.clearTimeout(previewTimer);
       previewTimer = 0;
     }
-    syncDraftFromFields(backdrop, draft);
+    syncDraftFromFields(dock, draft);
     const needsReload = draft.siteLocale !== baseline.siteLocale;
     saveSettings(draft);
     reloadRuntimeSettings();
@@ -1900,12 +1933,23 @@ export function openSettings() {
     close();
   });
 
-  document.body.appendChild(backdrop);
+  document.body.appendChild(dock);
   document.addEventListener('keydown', onKeydown, true);
   requestAnimationFrame(() => {
-    backdrop.classList.add('is-open');
+    dock.classList.add('is-open');
     syncTabInk(dialog);
+    // Move focus into the rail without trapping it there.
+    dock.querySelector('.blp-settings__tab.is-active')?.focus({ preventScroll: true });
   });
+}
+
+export function isSettingsOpen() {
+  return Boolean(document.getElementById('blp-settings-dock'));
+}
+
+/** Close the rail through its own cancel path (discards the preview). */
+export function closeSettings() {
+  document.getElementById('blp-settings-dock')?.querySelector('[data-blp-close]')?.click();
 }
 
 export const NAV_BTN_ID = 'blp-nav-settings';

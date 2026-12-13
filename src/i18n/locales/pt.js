@@ -15,6 +15,12 @@ export default {
   cancel: 'Cancelar',
   save: 'Salvar',
   saveReload: 'Salvar e recarregar',
+  settingsPreview: 'Pré-visualização',
+  settingsPreviewHint: 'Esta miniatura acompanha suas alterações.',
+  settingsPreviewing: 'Pré-visualizando alterações',
+  settingsPreviewingHint: 'Salvar mantém. Cancelar restaura as configurações salvas.',
+  settingsPanelResize: 'Redimensionar o painel de configurações',
+  settingsReloadNeeded: 'O idioma do site é aplicado após recarregar.',
   resetSettings: 'Redefinir',
   resetSettingsConfirmTitle: 'Redefinir configurações?',
   resetSettingsConfirm:

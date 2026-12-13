@@ -2,6 +2,7 @@ import {
   GM_registerMenuCommand,
 } from '$';
 import './styles/main.css';
+import './styles/settings-rail.css';
 import './styles/unified-rating.css';
 import './styles/user-mini-profile.css';
 import './styles/game-mini-profile.css';

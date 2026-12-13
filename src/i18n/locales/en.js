@@ -15,6 +15,12 @@ export default {
   cancel: 'Cancel',
   save: 'Save',
   saveReload: 'Save & Reload page',
+  settingsPreview: 'Preview',
+  settingsPreviewHint: 'This miniature follows your changes.',
+  settingsPreviewing: 'Previewing changes',
+  settingsPreviewingHint: 'Save keeps them. Cancel puts the saved settings back.',
+  settingsPanelResize: 'Resize settings panel',
+  settingsReloadNeeded: 'Site language applies after a reload.',
   resetSettings: 'Reset',
   resetSettingsConfirmTitle: 'Reset settings?',
   resetSettingsConfirm:

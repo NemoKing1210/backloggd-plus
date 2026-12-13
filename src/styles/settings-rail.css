@@ -1,0 +1,547 @@
+/* Docked settings rail — overrides the old centered modal shell.
+   Imported after main.css, so equal-specificity rules here win. */
+
+.blp-settings-dock {
+  position: fixed;
+  inset: 0;
+  z-index: 999990;
+  pointer-events: none;
+}
+
+.blp-settings {
+  --blp-settings-surface: #151921;
+  --blp-settings-elevated: #1a202b;
+  --blp-settings-inset: #0f1319;
+  --blp-settings-row: rgba(255, 255, 255, 0.035);
+  --blp-settings-hairline: rgba(255, 255, 255, 0.09);
+  position: absolute;
+  top: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: var(--blp-settings-panel, 480px);
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+  pointer-events: auto;
+  background:
+    radial-gradient(120% 70% at 100% -10%, rgba(var(--blp-accent-rgb, 61, 184, 154), 0.1), transparent 44%),
+    var(--blp-settings-surface);
+  color: var(--blp-text);
+  border-left: 1px solid var(--blp-settings-hairline);
+  border-radius: 0;
+  box-shadow: -18px 0 48px rgba(0, 0, 0, 0.38);
+  font: 14px/1.45 system-ui, sans-serif;
+  transform: translateX(100%);
+  opacity: 1;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.blp-settings-dock.is-open .blp-settings {
+  transform: translateX(0);
+}
+
+/* The page shifts over to make room; the rail overlays the gap. */
+html.blp-settings-docked body {
+  padding-right: var(--blp-settings-dock, 0px);
+  box-sizing: border-box;
+  transition: padding-right 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.blp-settings-docked .blp-toast-host {
+  right: calc(16px + var(--blp-settings-dock, 0px));
+}
+
+/* Header */
+.blp-settings__header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 16px 12px;
+  border-bottom: 1px solid var(--blp-settings-hairline);
+}
+
+.blp-settings__brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
+}
+
+.blp-settings__mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  border-radius: 11px;
+  color: var(--blp-accent);
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.14);
+  box-shadow: inset 0 0 0 1px rgba(var(--blp-accent-rgb, 61, 184, 154), 0.28);
+}
+
+.blp-settings__brand-text {
+  min-width: 0;
+}
+
+.blp-settings__header h2 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blp-settings__sub {
+  margin: 1px 0 0;
+  color: var(--blp-muted);
+  font-size: 11.5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blp-settings__header .blp-search {
+  flex: 1 1 160px;
+  min-width: 120px;
+}
+
+.blp-settings__close {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  flex: 0 0 auto;
+  padding: 0;
+  border: 1px solid var(--blp-settings-hairline);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--blp-muted);
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease,
+    border-color 0.15s ease;
+}
+
+.blp-settings__close:hover {
+  color: var(--blp-text);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.blp-settings__close:focus-visible {
+  outline: 2px solid rgba(var(--blp-accent-rgb, 61, 184, 154), 0.55);
+  outline-offset: 1px;
+}
+
+/* Rail + content columns */
+.blp-settings__main {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+}
+
+.blp-settings .blp-settings__tabs {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: 0 0 208px;
+  gap: 2px;
+  padding: 10px 10px 12px;
+  overflow-x: hidden;
+  overflow-y: auto;
+  border: 0;
+  border-right: 1px solid var(--blp-settings-hairline);
+  background: rgba(0, 0, 0, 0.16);
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+.blp-settings .blp-settings__tabs::-webkit-scrollbar {
+  width: 4px;
+  height: auto;
+}
+
+.blp-settings .blp-settings__tab-ink {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 3px;
+  height: 0;
+  border-radius: 0 2px 2px 0;
+  background: var(--blp-accent);
+  box-shadow: 0 0 12px rgba(var(--blp-accent-rgb, 61, 184, 154), 0.45);
+  pointer-events: none;
+  transition:
+    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, height;
+}
+
+.blp-settings .blp-settings__tab {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 9px;
+  width: 100%;
+  margin: 0;
+  padding: 9px 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--blp-muted);
+  cursor: pointer;
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  text-align: left;
+  white-space: nowrap;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.blp-settings .blp-settings__tab .blp-settings-icon {
+  flex: 0 0 auto;
+  opacity: 0.85;
+}
+
+.blp-settings .blp-settings__tab-label {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.blp-settings .blp-settings__tab:hover {
+  color: var(--blp-text);
+  background: rgba(255, 255, 255, 0.045);
+}
+
+.blp-settings .blp-settings__tab.is-active {
+  color: var(--blp-accent);
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.1);
+}
+
+.blp-settings .blp-settings__tab.is-active .blp-settings-icon {
+  opacity: 1;
+}
+
+.blp-settings .blp-settings__tab:focus-visible {
+  outline: 2px solid rgba(var(--blp-accent-rgb, 61, 184, 154), 0.55);
+  outline-offset: -2px;
+}
+
+/* Compact rail: icons only, labels stay as accessible names. */
+.blp-settings.is-compact .blp-settings__tabs {
+  flex-basis: 64px;
+  padding-inline: 8px;
+}
+
+.blp-settings.is-compact .blp-settings__tab {
+  justify-content: center;
+  padding: 10px 0;
+}
+
+.blp-settings.is-compact .blp-settings__tab-label,
+.blp-settings.is-compact .blp-settings__tab-badge {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.blp-settings.is-compact .blp-settings__tab.is-active {
+  box-shadow: inset 0 0 0 1px rgba(var(--blp-accent-rgb, 61, 184, 154), 0.3);
+}
+
+/* Content column */
+.blp-settings__content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.blp-settings__content-head {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 18px 10px;
+}
+
+.blp-settings__content-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  color: var(--blp-muted);
+}
+
+.blp-settings__content-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.blp-settings.is-searching .blp-settings__content-head {
+  display: none;
+}
+
+.blp-settings .blp-settings__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+  padding: 4px 18px 18px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.18) transparent;
+}
+
+.blp-settings .blp-settings__body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.blp-settings .blp-settings__body::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+/* Cards: each settings group reads as one elevated card. */
+.blp-settings .blp-settings-group {
+  margin-bottom: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--blp-settings-elevated);
+  box-shadow: inset 0 0 0 1px var(--blp-settings-hairline);
+}
+
+.blp-settings .blp-settings-group:last-child {
+  margin-bottom: 0;
+}
+
+.blp-settings .blp-settings-group__head {
+  margin-bottom: 10px;
+}
+
+.blp-settings .blp-settings-group__head h3,
+.blp-settings h3 {
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--blp-text);
+}
+
+.blp-settings .blp-settings__intro {
+  margin-top: 3px;
+  font-size: 12px;
+  line-height: 1.45;
+  color: var(--blp-muted);
+}
+
+/* Preview boards (filled by the preview-board modules). */
+.blp-settings-preview {
+  margin-bottom: 12px;
+  padding: 12px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), transparent 60%),
+    var(--blp-settings-inset);
+  box-shadow: inset 0 0 0 1px var(--blp-settings-hairline);
+}
+
+.blp-settings-preview__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blp-muted);
+}
+
+.blp-settings-preview__hint {
+  margin: 8px 0 0;
+  font-size: 11px;
+  color: var(--blp-muted);
+}
+
+/* Footer */
+.blp-settings__actions {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px 14px;
+  border-top: 1px solid var(--blp-settings-hairline);
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.blp-settings__dirty {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 1 1 170px;
+  min-width: 0;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--blp-accent);
+}
+
+.blp-settings__dirty[hidden] {
+  display: none;
+}
+
+.blp-settings__dirty-hint {
+  display: none;
+  font-weight: 400;
+  color: var(--blp-muted);
+}
+
+.blp-settings__dirty-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--blp-accent);
+  box-shadow: 0 0 0 0 rgba(var(--blp-accent-rgb, 61, 184, 154), 0.5);
+  animation: blp-dirty-pulse 1.8s ease-in-out infinite;
+}
+
+@keyframes blp-dirty-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(var(--blp-accent-rgb, 61, 184, 154), 0.45);
+  }
+  50% {
+    box-shadow: 0 0 0 5px rgba(var(--blp-accent-rgb, 61, 184, 154), 0);
+  }
+}
+
+.blp-settings__reset {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-right: auto;
+  padding: 7px 11px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  color: var(--blp-muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.blp-settings__reset:hover {
+  color: #fecaca;
+  background: rgba(254, 202, 202, 0.08);
+}
+
+.blp-settings__reset:focus-visible {
+  outline: 2px solid rgba(var(--blp-accent-rgb, 61, 184, 154), 0.55);
+  outline-offset: 1px;
+}
+
+.blp-settings__actions .blp-btn,
+.blp-settings__actions button.blp-primary {
+  padding: 8px 14px;
+  border-radius: 9px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.blp-settings__actions button.blp-primary {
+  border: 1px solid rgba(var(--blp-accent-rgb, 61, 184, 154), 0.55);
+  background: var(--blp-accent);
+  color: #06110d;
+  cursor: pointer;
+}
+
+.blp-settings__actions button.blp-primary:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.blp-settings__actions button.blp-primary:disabled {
+  opacity: 0.4;
+  cursor: default;
+}
+
+/* Resizer placeholder — pointer/keyboard wiring arrives with the geometry task. */
+.blp-settings-dock__resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  pointer-events: auto;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.blp-settings-dock__resizer:focus-visible {
+  outline: 2px solid rgba(var(--blp-accent-rgb, 61, 184, 154), 0.55);
+  outline-offset: -2px;
+}
+
+/* Full-viewport mode on narrow windows. */
+html[data-blp-dock-full="1"] .blp-settings {
+  width: 100vw;
+  border-left: 0;
+}
+
+html[data-blp-dock-full="1"] body {
+  padding-right: 0;
+}
+
+@media (max-width: 760px) {
+  .blp-settings .blp-settings__tabs {
+    flex-basis: 64px;
+  }
+
+  .blp-settings .blp-settings__tab-label,
+  .blp-settings .blp-settings__tab-badge {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    clip-path: inset(50%);
+  }
+
+  .blp-settings .blp-settings__tab {
+    justify-content: center;
+    padding-inline: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .blp-settings,
+  html.blp-settings-docked body,
+  .blp-settings .blp-settings__tab-ink {
+    transition: none !important;
+  }
+
+  .blp-settings__dirty-dot {
+    animation: none;
+  }
+}

@@ -2430,123 +2430,6 @@ img.blp-cover-zoomable:focus-visible {
   100% { background-position: -100% 0; }
 }
 
-.blp-settings-backdrop {
-  position: fixed;
-  inset: 0;
-  z-index: 1000000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16px;
-  background: rgba(6, 8, 12, 0.62);
-  backdrop-filter: blur(8px);
-  -webkit-backdrop-filter: blur(8px);
-  opacity: 0;
-  transition: opacity 0.2s ease;
-}
-
-.blp-settings-backdrop.is-open {
-  opacity: 1;
-}
-
-.blp-settings {
-  --blp-settings-surface: #151921;
-  --blp-settings-elevated: #1a202b;
-  --blp-settings-inset: #0f1319;
-  --blp-settings-row: rgba(255, 255, 255, 0.035);
-  width: min(1040px, 100%);
-  max-height: min(90vh, 1440px);
-  display: flex;
-  flex-direction: column;
-  overflow: hidden;
-  background:
-    radial-gradient(120% 80% at 100% -10%, rgba(var(--blp-accent-rgb, 61, 184, 154), 0.12), transparent 42%),
-    var(--blp-settings-surface);
-  color: var(--blp-text);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 16px;
-  box-shadow:
-    0 24px 64px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  font: 14px/1.45 system-ui, sans-serif;
-  transform: translateY(12px) scale(0.985);
-  opacity: 0;
-  transition:
-    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.22s ease;
-}
-
-.blp-settings-backdrop.is-open .blp-settings {
-  transform: translateY(0) scale(1);
-  opacity: 1;
-}
-
-.blp-settings__head {
-  flex: 0 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 20px;
-  padding: 20px 22px 12px;
-}
-
-.blp-settings__head-text {
-  min-width: 0;
-  flex: 1 1 240px;
-}
-
-.blp-settings__tabs {
-  position: relative;
-  display: flex;
-  flex: 0 0 auto;
-  gap: 2px;
-  padding: 0 14px;
-  overflow-x: auto;
-  overflow-y: hidden;
-  overscroll-behavior-x: contain;
-  scroll-behavior: smooth;
-  scroll-padding-inline: 14px;
-  border-bottom: 1px solid var(--blp-border);
-  background: rgba(0, 0, 0, 0.18);
-  scrollbar-width: thin;
-  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
-}
-
-.blp-settings__tabs::-webkit-scrollbar {
-  height: 4px;
-}
-
-.blp-settings__tabs::-webkit-scrollbar-track {
-  background: transparent;
-  margin-inline: 10px;
-}
-
-.blp-settings__tabs::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.16);
-  border-radius: 999px;
-}
-
-.blp-settings__tabs::-webkit-scrollbar-thumb:hover {
-  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.55);
-}
-
-.blp-settings__tab-ink {
-  position: absolute;
-  left: 0;
-  bottom: 0;
-  height: 2px;
-  width: 0;
-  border-radius: 2px 2px 0 0;
-  background: var(--blp-accent);
-  box-shadow: 0 0 12px rgba(var(--blp-accent-rgb, 61, 184, 154), 0.45);
-  pointer-events: none;
-  transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    width 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, width;
-}
-
 .blp-settings__tab {
   flex: 0 0 auto;
   appearance: none;
@@ -2667,18 +2550,6 @@ img.blp-cover-zoomable:focus-visible {
     opacity: 1;
     transform: translateY(0);
   }
-}
-
-.blp-settings__foot {
-  flex: 0 0 auto;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 12px 16px;
-  padding: 12px 18px 14px;
-  border-top: 1px solid var(--blp-border);
-  background: rgba(0, 0, 0, 0.16);
 }
 
 .blp-settings h2 {
@@ -3427,14 +3298,6 @@ img.blp-cover-zoomable:focus-visible {
   margin-top: 0;
 }
 
-.blp-settings__foot .blp-actions {
-  margin-top: 0;
-  margin-left: auto;
-}
-
-.blp-settings__foot .blp-actions--start {
-  margin-left: 0;
-}
 
 .blp-actions button {
   padding: 9px 14px;
@@ -3776,23 +3639,17 @@ img.blp-cover-zoomable:focus-visible {
 }
 
 @media (max-width: 560px) {
-  .blp-settings__foot {
+  .blp-settings__actions {
     flex-direction: column;
     align-items: stretch;
   }
 
-  .blp-settings__foot .blp-actions {
-    margin-left: 0;
-    width: 100%;
-  }
-
-  .blp-settings__foot .blp-actions button {
+  .blp-settings__actions button {
     flex: 1 1 auto;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .blp-settings-backdrop,
   .blp-settings,
   .blp-settings__tab-ink,
   .blp-settings__panel,
@@ -3800,11 +3657,6 @@ img.blp-cover-zoomable:focus-visible {
   .blp-switch__thumb {
     transition: none !important;
     animation: none !important;
-  }
-
-  .blp-settings-backdrop:not(.is-open) .blp-settings,
-  .blp-settings-backdrop .blp-settings {
-    transform: none;
   }
 }
 

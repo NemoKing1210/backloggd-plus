@@ -57,7 +57,10 @@ export function isBlpManagedElement(el) {
   }
   if (
     el.classList?.contains('blp-card-badges') ||
-    el.classList?.contains('blp-settings-backdrop') ||
+    el.classList?.contains('blp-settings-dock') ||
+    el.classList?.contains('blp-settings') ||
+    el.classList?.contains('blp-settings-preview') ||
+    el.classList?.contains('blp-settings-icon') ||
     el.classList?.contains('blp-fix-match-backdrop') ||
     el.classList?.contains('blp-export-backdrop') ||
     el.classList?.contains('blp-export-wrap') ||
@@ -87,7 +90,7 @@ export function isBlpManagedElement(el) {
   }
   return Boolean(
     el.closest?.(
-      `[${ENRICH_ATTR}], [${STEAMDB_ATTR}], [${SIMILAR_ATTR}], [${CARD_ATTR}], .blp-card-badges, .blp-settings-backdrop, .blp-fix-match-backdrop, .blp-export-backdrop, .blp-export-wrap, .blp-export-log-wrap, [data-blp-debug], [data-blp-translate], .blp-translate-btn, .blp-translate-result, .blp-translate-desc-slot, .blp-translate-review-slot, #blp-nav-settings, #blp-profile-menu-settings, #blp-toast-host, .blp-toast-host, #blp-user-mini-profile, .blp-ump, .blp-ump-avatar-spin, #blp-game-mini-profile, .blp-gmp, .blp-profile-tier-chip`
+      `[${ENRICH_ATTR}], [${STEAMDB_ATTR}], [${SIMILAR_ATTR}], [${CARD_ATTR}], .blp-card-badges, .blp-settings-dock, .blp-settings, .blp-settings-preview, .blp-settings-icon, #blp-settings-dock, .blp-fix-match-backdrop, .blp-export-backdrop, .blp-export-wrap, .blp-export-log-wrap, [data-blp-debug], [data-blp-translate], .blp-translate-btn, .blp-translate-result, .blp-translate-desc-slot, .blp-translate-review-slot, #blp-nav-settings, #blp-profile-menu-settings, #blp-toast-host, .blp-toast-host, #blp-user-mini-profile, .blp-ump, .blp-ump-avatar-spin, #blp-game-mini-profile, .blp-gmp, .blp-profile-tier-chip`
     )
   );
 }

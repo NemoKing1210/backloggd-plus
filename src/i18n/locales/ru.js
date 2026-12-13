@@ -15,6 +15,12 @@ export default {
   cancel: 'Отмена',
   save: 'Сохранить',
   saveReload: 'Сохранить и перезагрузить',
+  settingsPreview: 'Предпросмотр',
+  settingsPreviewHint: 'Этот макет повторяет ваши изменения.',
+  settingsPreviewing: 'Предпросмотр изменений',
+  settingsPreviewingHint: '«Сохранить» оставит их. «Отмена» вернёт сохранённые настройки.',
+  settingsPanelResize: 'Изменить ширину панели настроек',
+  settingsReloadNeeded: 'Язык сайта применится после перезагрузки.',
   resetSettings: 'Сбросить',
   resetSettingsConfirmTitle: 'Сбросить настройки?',
   resetSettingsConfirm:

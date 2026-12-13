@@ -15,6 +15,12 @@ export default {
   cancel: 'Annuler',
   save: 'Enregistrer',
   saveReload: 'Enregistrer et recharger',
+  settingsPreview: 'Aperçu',
+  settingsPreviewHint: 'Cette miniature suit vos modifications.',
+  settingsPreviewing: 'Aperçu des modifications',
+  settingsPreviewingHint: 'Enregistrer les conserve. Annuler rétablit les réglages enregistrés.',
+  settingsPanelResize: 'Redimensionner le panneau de réglages',
+  settingsReloadNeeded: 'La langue du site s’applique après rechargement.',
   resetSettings: 'Réinitialiser',
   resetSettingsConfirmTitle: 'Réinitialiser les réglages ?',
   resetSettingsConfirm:

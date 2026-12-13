@@ -15,6 +15,12 @@ export default {
   cancel: 'Cancelar',
   save: 'Guardar',
   saveReload: 'Guardar y recargar',
+  settingsPreview: 'Vista previa',
+  settingsPreviewHint: 'Esta miniatura sigue tus cambios.',
+  settingsPreviewing: 'Previsualizando cambios',
+  settingsPreviewingHint: 'Guardar los conserva. Cancelar restaura los ajustes guardados.',
+  settingsPanelResize: 'Cambiar el ancho del panel de ajustes',
+  settingsReloadNeeded: 'El idioma del sitio se aplica tras recargar.',
   resetSettings: 'Restablecer',
   resetSettingsConfirmTitle: '¿Restablecer ajustes?',
   resetSettingsConfirm:

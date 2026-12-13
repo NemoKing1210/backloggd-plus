@@ -15,6 +15,12 @@ export default {
   cancel: 'Anuluj',
   save: 'Zapisz',
   saveReload: 'Zapisz i przeładuj',
+  settingsPreview: 'Podgląd',
+  settingsPreviewHint: 'Ta miniatura podąża za zmianami.',
+  settingsPreviewing: 'Podgląd zmian',
+  settingsPreviewingHint: 'Zapis zachowa je. Anulowanie przywróci zapisane ustawienia.',
+  settingsPanelResize: 'Zmień szerokość panelu ustawień',
+  settingsReloadNeeded: 'Język strony zastosuje się po przeładowaniu.',
   resetSettings: 'Resetuj',
   resetSettingsConfirmTitle: 'Zresetować ustawienia?',
   resetSettingsConfirm:
