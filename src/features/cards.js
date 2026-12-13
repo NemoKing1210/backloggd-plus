@@ -36,6 +36,7 @@ export function cardBadgeToken() {
     settings.showCardBadgeOwned !== false ? 1 : 0,
     settings.showCardBadgeWishlist !== false ? 1 : 0,
     settings.showCardBadgeGameStatus !== false ? 1 : 0,
+    settings.uiLocale || 'auto',
   ].join('|');
 }
 

@@ -238,14 +238,20 @@ function positionPopover(anchor) {
   const pad = 10;
   const cardW = el.offsetWidth || 312;
   const cardH = el.offsetHeight || 420;
+  // While the settings rail is docked, the visible page ends before it.
+  const dock =
+    parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--blp-settings-dock')
+    ) || 0;
+  const viewportW = Math.max(0, document.documentElement.clientWidth - dock);
   let left = hostRect.right + pad;
   let top = rect.top + rect.height / 2 - cardH / 2;
 
-  if (left + cardW > window.innerWidth - 12) {
+  if (left + cardW > viewportW - 12) {
     left = hostRect.left - cardW - pad;
   }
   if (left < 12) {
-    left = Math.max(12, Math.min(window.innerWidth - cardW - 12, rect.left + rect.width / 2 - cardW / 2));
+    left = Math.max(12, Math.min(viewportW - cardW - 12, rect.left + rect.width / 2 - cardW / 2));
     top = rect.bottom + pad;
     if (top + cardH > window.innerHeight - 12) {
       top = rect.top - cardH - pad;
@@ -737,7 +743,7 @@ function trackPosition(cover, ms = 520) {
 
 /** Drop the card and invalidate pending work — navigations and bfcache restores can leave
  *  an untracked copy of the card in the DOM that nothing would ever close. */
-function resetGameMiniProfile() {
+export function resetGameMiniProfile() {
   paintSeq += 1;
   fetchSeq += 1;
   trackSeq += 1;

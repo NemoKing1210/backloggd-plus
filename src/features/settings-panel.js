@@ -1816,6 +1816,13 @@ export function ensureNavSettingsButton() {
   nav.appendChild(li);
 }
 
+/** Rebuild the settings entry points after the locale or entry placement changed. */
+export function refreshSettingsEntries() {
+  document.getElementById(NAV_BTN_ID)?.remove();
+  document.getElementById(PROFILE_MENU_SETTINGS_ID)?.remove();
+  ensureNavSettingsButton();
+}
+
 export function openFixMatchDialog(slug, currentAppId) {
   if (!slug || document.querySelector('.blp-fix-match-backdrop')) return;
 

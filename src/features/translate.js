@@ -79,6 +79,11 @@ function removeTranslateUi(scope = document) {
   });
 }
 
+/** Drop every rendered translation and restore the original text (live preview). */
+export function clearTranslateResults(scope = document) {
+  removeTranslateUi(scope);
+}
+
 function setButtonLabel(btn, kind) {
   if (!btn) return;
   if (kind === 'loading') {
