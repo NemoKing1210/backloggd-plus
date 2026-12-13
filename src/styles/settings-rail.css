@@ -42,11 +42,15 @@
   transform: translateX(0);
 }
 
-/* The page shifts over to make room; the rail overlays the gap. */
+/* The page shifts over to make room; the rail overlays the gap.
+   The transition lives on body so closing can animate the padding back. */
+html body {
+  transition: padding-right 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
 html.blp-settings-docked body {
   padding-right: var(--blp-settings-dock, 0px);
   box-sizing: border-box;
-  transition: padding-right 280ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 html.blp-settings-docked .blp-toast-host {
@@ -492,6 +496,7 @@ html.blp-settings-docked .blp-toast-host {
   position: absolute;
   top: 0;
   bottom: 0;
+  right: var(--blp-settings-panel, 480px);
   width: 6px;
   pointer-events: auto;
   cursor: col-resize;
@@ -503,6 +508,23 @@ html.blp-settings-docked .blp-toast-host {
   outline-offset: -2px;
 }
 
+html.blp-settings-resizing .blp-settings,
+html.blp-settings-resizing body,
+html.blp-settings-resizing .blp-settings__tab-ink {
+  transition: none !important;
+}
+
+html.blp-settings-resizing,
+html.blp-settings-resizing * {
+  cursor: col-resize !important;
+  user-select: none !important;
+  -webkit-user-select: none !important;
+}
+
+html[data-blp-dock-full="1"] .blp-settings-dock__resizer {
+  display: none;
+}
+
 /* Full-viewport mode on narrow windows. */
 html[data-blp-dock-full="1"] .blp-settings {
   width: 100vw;
@@ -511,6 +533,20 @@ html[data-blp-dock-full="1"] .blp-settings {
 
 html[data-blp-dock-full="1"] body {
   padding-right: 0;
+  overflow-x: hidden;
+}
+
+html[data-blp-dock-full="1"] .blp-settings__tab {
+  min-height: 44px;
+}
+
+html[data-blp-dock-full="1"] .blp-settings__actions button,
+html[data-blp-dock-full="1"] .blp-settings__close {
+  min-height: 44px;
+}
+
+.blp-settings.is-compact .blp-settings-preview__detail {
+  display: none;
 }
 
 @media (max-width: 760px) {

@@ -1,3 +1,4 @@
+import { GM_getValue, GM_setValue } from '$';
 import {
   buildCacheMeterHtml,
   buildCacheTabBadgeHtml,
@@ -29,6 +30,8 @@ import {
   OPENCRITIC_KEY_URL,
   REPO_URL,
   SCRIPT_VERSION,
+  SETTINGS_DOCK_KEY,
+  SETTINGS_TAB_KEY,
   STEAM_COUNTRY_CODES,
 } from '../constants.js';
 import { LOCALE_FLAG_AUTO, LOCALE_FLAGS, LOCALE_NATIVE_NAMES, SUPPORTED_LOCALES, fmt } from '../i18n/index.js';
@@ -70,6 +73,15 @@ import {
   initSettingsSearch,
 } from './settings-search.js';
 import { iconMarkup } from './settings-icons.js';
+import {
+  DOCK_COMPACT,
+  DOCK_DEFAULT,
+  DOCK_MAX,
+  DOCK_MIN,
+  clampDockWidth,
+  dockOffset,
+  isFullDock,
+} from './settings-dock.js';
 import { PREVIEW_DEBOUNCE_MS, applyLiveSettings } from './settings-preview.js';
 import { changedSettingKeys } from './settings-domains.js';
 import { queueToast, showToast } from './toast.js';
@@ -596,6 +608,7 @@ function setSwitchOn(btn, on) {
 
 function activateSettingsTab(root, tabId) {
   if (!SETTINGS_TABS.some((tab) => tab.id === tabId)) return;
+  GM_setValue(SETTINGS_TAB_KEY, tabId);
   root.querySelectorAll('[data-blp-tab]').forEach((btn) => {
     const on = btn.getAttribute('data-blp-tab') === tabId;
     btn.classList.toggle('is-active', on);
@@ -1324,12 +1337,18 @@ export function openSettings(tabId) {
   let draft = snapshotSettings();
   let lastPreview = snapshotSettings();
 
-  const activeTab = SETTINGS_TABS.some((tab) => tab.id === tabId) ? tabId : 'general';
+  const rememberedTab = GM_getValue(SETTINGS_TAB_KEY, '');
+  const activeTab = SETTINGS_TABS.some((tab) => tab.id === tabId)
+    ? tabId
+    : SETTINGS_TABS.some((tab) => tab.id === rememberedTab)
+      ? rememberedTab
+      : 'general';
   const opener = document.activeElement;
   const dock = document.createElement('div');
   dock.id = 'blp-settings-dock';
   dock.className = 'blp-settings-dock';
   dock.innerHTML = `
+    <div class="blp-settings-dock__resizer" role="separator" aria-orientation="vertical" tabindex="0" aria-label="${escapeAttr(t.settingsPanelResize)}"></div>
     <aside class="blp-settings" role="complementary" aria-label="${escapeAttr(t.panelTitle)}">
       <header class="blp-settings__header">
         <div class="blp-settings__brand">
@@ -1373,6 +1392,8 @@ export function openSettings(tabId) {
     if (dock.dataset.blpClosing === '1') return;
     dock.dataset.blpClosing = '1';
     dock.classList.remove('is-open');
+    // Release the page as the rail slides out.
+    rootEl.classList.remove('blp-settings-docked');
     document.removeEventListener('keydown', onKeydown, true);
     window.removeEventListener('resize', onResize);
     search?.destroy();
@@ -1381,6 +1402,9 @@ export function openSettings(tabId) {
       if (finished) return;
       finished = true;
       dock.remove();
+      rootEl.classList.remove('blp-settings-docked', 'blp-settings-resizing');
+      rootEl.removeAttribute('data-blp-dock-full');
+      rootEl.style.removeProperty('--blp-settings-dock');
       // Drop any unsaved accent preview.
       applyAccentColor();
       if (opener?.isConnected && typeof opener.focus === 'function') opener.focus();
@@ -1389,6 +1413,91 @@ export function openSettings(tabId) {
     setTimeout(done, 240);
   };
   const dialog = dock.querySelector('.blp-settings');
+  const resizer = dock.querySelector('.blp-settings-dock__resizer');
+  const rootEl = document.documentElement;
+  const viewportWidth = () => window.innerWidth || rootEl.clientWidth || 0;
+  let wantedWidth = clampDockWidth(GM_getValue(SETTINGS_DOCK_KEY, DOCK_DEFAULT), viewportWidth());
+
+  const effectiveMax = () => clampDockWidth(DOCK_MAX, viewportWidth());
+  const applyGeometry = () => {
+    const viewport = viewportWidth();
+    const width = clampDockWidth(wantedWidth, viewport);
+    const full = isFullDock(viewport);
+    dock.style.setProperty('--blp-settings-panel', `${width}px`);
+    rootEl.style.setProperty('--blp-settings-dock', `${dockOffset(width, viewport)}px`);
+    dialog.classList.toggle('is-compact', !full && width < DOCK_COMPACT);
+    dialog.classList.toggle('is-full', full);
+    rootEl.toggleAttribute('data-blp-dock-full', full);
+    if (resizer) {
+      resizer.setAttribute('aria-valuemin', String(DOCK_MIN));
+      resizer.setAttribute('aria-valuemax', String(effectiveMax()));
+      resizer.setAttribute('aria-valuenow', String(width));
+      resizer.tabIndex = full ? -1 : 0;
+    }
+  };
+  applyGeometry();
+
+  let dragState = null;
+  let dragFrame = 0;
+  let dragClientX = 0;
+  const commitWidth = (width) => {
+    wantedWidth = clampDockWidth(width, viewportWidth());
+    applyGeometry();
+  };
+  const persistWidth = () => GM_setValue(SETTINGS_DOCK_KEY, wantedWidth);
+
+  const queueResize = (clientX) => {
+    dragClientX = clientX;
+    if (dragFrame) return;
+    dragFrame = requestAnimationFrame(() => {
+      dragFrame = 0;
+      if (!dragState) return;
+      commitWidth(dragState.startWidth - (dragClientX - dragState.startX));
+    });
+  };
+
+  resizer?.addEventListener('pointerdown', (e) => {
+    if (isFullDock(viewportWidth())) return;
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    e.preventDefault();
+    resizer.setPointerCapture?.(e.pointerId);
+    dragState = {
+      startX: e.clientX,
+      startWidth: clampDockWidth(wantedWidth, viewportWidth()),
+    };
+    rootEl.classList.add('blp-settings-resizing');
+  });
+  resizer?.addEventListener('pointermove', (e) => {
+    if (dragState) queueResize(e.clientX);
+  });
+  const endDrag = (e) => {
+    if (!dragState) return;
+    dragState = null;
+    if (dragFrame) {
+      cancelAnimationFrame(dragFrame);
+      dragFrame = 0;
+    }
+    rootEl.classList.remove('blp-settings-resizing');
+    resizer.releasePointerCapture?.(e.pointerId);
+    persistWidth();
+    resizer.focus({ preventScroll: true });
+  };
+  resizer?.addEventListener('pointerup', endDrag);
+  resizer?.addEventListener('pointercancel', endDrag);
+  resizer?.addEventListener('keydown', (e) => {
+    if (isFullDock(viewportWidth())) return;
+    const step = e.shiftKey ? 48 : 16;
+    const current = clampDockWidth(wantedWidth, viewportWidth());
+    let next = null;
+    if (e.key === 'ArrowLeft') next = current + step;
+    else if (e.key === 'ArrowRight') next = current - step;
+    else if (e.key === 'Home') next = DOCK_MIN;
+    else if (e.key === 'End') next = effectiveMax();
+    if (next == null) return;
+    e.preventDefault();
+    commitWidth(next);
+    persistWidth();
+  });
 
   const onKeydown = (e) => {
     if (e.key === 'Escape') {
@@ -1401,7 +1510,10 @@ export function openSettings(tabId) {
 
   let search = initSettingsSearch(dialog, { activateTab: activateSettingsTab });
 
-  const onResize = () => syncTabInk(dialog);
+  const onResize = () => {
+    syncTabInk(dialog);
+    applyGeometry();
+  };
   window.addEventListener('resize', onResize);
 
   dock.querySelector('[data-blp-cancel]')?.addEventListener('click', cancelDraft);
@@ -1936,6 +2048,8 @@ export function openSettings(tabId) {
   document.body.appendChild(dock);
   document.addEventListener('keydown', onKeydown, true);
   requestAnimationFrame(() => {
+    // Paint the rail first, then shift the page on the next frame.
+    rootEl.classList.add('blp-settings-docked');
     dock.classList.add('is-open');
     syncTabInk(dialog);
     // Move focus into the rail without trapping it there.
