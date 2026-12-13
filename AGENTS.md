@@ -145,8 +145,9 @@ UI locales: `en`, `ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl` (plus `au
 ```bash
 npm install
 npm run dev      # Vite serve — install the generated server userscript (prefix "dev:")
+npm test         # Node built-in runner — pure helpers only, no new dependencies
 npm run build    # Production bundle → dist/ + copy to repo root
-npm run ci       # build + verify committed artifacts match (same as GitHub Actions)
+npm run ci       # tests + build + verify committed artifacts match (same as GitHub Actions)
 ```
 
 - **Violentmonkey / Tampermonkey / ScriptCat:** install from the Vite open URL during `npm run dev`, or from the built root `backloggd-plus.user.js` after `npm run build`.
