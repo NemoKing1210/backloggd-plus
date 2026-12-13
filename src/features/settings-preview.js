@@ -12,6 +12,9 @@ import { scanPage } from './spa.js';
 import { clearTranslateResults, syncTranslateUi } from './translate.js';
 import { resetUserMiniProfile, scheduleUserMiniProfiles } from './user-mini-profile.js';
 
+/** Rapid edits inside the settings rail collapse into one live apply. */
+export const PREVIEW_DEBOUNCE_MS = 120;
+
 /**
  * Push a draft settings object onto the live page without persisting it.
  * Only the subsystems touched by the changed keys are re-applied, except for a
