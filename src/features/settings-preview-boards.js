@@ -1,3 +1,4 @@
+import { buildCacheMeterHtml } from '../cache.js';
 import { t } from '../state.js';
 import { escapeHtml } from '../utils/html.js';
 
@@ -267,19 +268,170 @@ function updateCards(node, draft) {
   }
 }
 
+function buildProfile() {
+  return makeBoard('profile', () => `
+    <div class="blp-sp blp-sp--profile" data-sample="showProfilePage">
+      <div class="blp-sp-profile__head" data-sample="showProfileHeader" data-profile-key="showProfileHeader">
+        <span class="blp-sp-profile__avatar"></span>
+        <span class="blp-sp-profile__who">
+          <strong>NemoKing</strong>
+          <span class="blp-sp-profile__handle">@NemoKing1210</span>
+        </span>
+        <span class="blp-sp-chip" data-sample="showProfileTierChip" data-profile-key="showProfileTierChip">Tier 3</span>
+      </div>
+      <div class="blp-sp-profile__stats" data-sample="showProfileStats" data-profile-key="showProfileStats">
+        <span><strong>412</strong> played</span>
+        <span><strong>87</strong> reviews</span>
+        <span><strong>23</strong> lists</span>
+      </div>
+      <div class="blp-sp-profile__nav" data-sample="showProfileNav" data-profile-key="showProfileNav">
+        <span class="is-on">Overview</span><span>Favorites</span><span>Reviews</span>
+      </div>
+      <div class="blp-sp-profile__grid" data-sample="showProfileFavorites" data-profile-key="showProfileFavorites">
+        ${[0, 1, 2, 3].map(() => '<span class="blp-sp-profile__cover"></span>').join('')}
+      </div>
+      <div class="blp-sp-ump" data-sample="showUserMiniProfile" data-profile-key="showUserMiniProfile">
+        <span class="blp-sp-ump__avatar"></span>
+        <span class="blp-sp-ump__body">
+          <strong>NemoKing</strong>
+          <span data-sample="userMiniProfileTrigger">Hover</span>
+        </span>
+      </div>
+    </div>
+  `);
+}
+
+function buildTranslate() {
+  return makeBoard('translate', () => `
+    <div class="blp-sp blp-sp--translate" data-sample="showTranslate">
+      <div class="blp-sp-tr__toolbar">
+        <span class="blp-sp-chip" data-sample="translateTargetLocale">EN</span>
+        <span class="blp-sp-tr__mode" data-sample="translateDisplayMode">replace</span>
+        <span class="blp-sp-tr__auto" data-sample="translateReviewsAuto" data-tr-key="translateReviewsAuto">Auto</span>
+      </div>
+      <div class="blp-sp-tr__card" data-sample="translateDescription" data-tr-key="translateDescription">
+        <span class="blp-sp-tr__label">Description</span>
+        <p class="blp-sp-tr__orig">An open-world adventure across Hyrule.</p>
+        <p class="blp-sp-tr__trans">Приключение в открытом мире Хайрула.</p>
+      </div>
+      <div class="blp-sp-tr__card" data-sample="translateReviews" data-tr-key="translateReviews">
+        <span class="blp-sp-tr__label">Review</span>
+        <p class="blp-sp-tr__orig">A landmark of its generation.</p>
+        <p class="blp-sp-tr__trans">Веха своего поколения.</p>
+      </div>
+    </div>
+  `);
+}
+
+function buildCache() {
+  return makeBoard('cache', () => `
+    <div class="blp-sp blp-sp--cache">
+      <div class="blp-sp-cache__meter">${buildCacheMeterHtml()}</div>
+      <div class="blp-sp-cache__hours" data-sample="cacheHours" data-cache-key="cacheHours">
+        <span>Cache for</span><strong>24 h</strong>
+      </div>
+      <div class="blp-sp-cache__sources">
+        ${['cacheGameData', 'cacheUserProfiles', 'cacheTranslations', 'cacheFx']
+          .map(
+            (key) =>
+              `<span class="blp-sp-cache__chip" data-sample="${key}" data-cache-key="${key}">${escapeHtml(t[key])}</span>`
+          )
+          .join('')}
+      </div>
+    </div>
+  `);
+}
+
+function buildDebug() {
+  return makeBoard('debug', () => `
+    <div class="blp-sp blp-sp--debug">
+      <div class="blp-sp-debug__row" data-sample="debugMode" data-debug-key="debugMode">
+        <span class="blp-sp-debug__hatch" aria-hidden="true"></span>
+        <span class="blp-sp-debug__label">Steam · owned · 9.99</span>
+        <span class="blp-sp-debug__badge">Mixed</span>
+      </div>
+    </div>
+  `);
+}
+
+function triggerLabel(value) {
+  if (value === 'contextmenu') return 'Right-click';
+  if (value === 'shiftclick') return 'Shift+click';
+  return 'Hover';
+}
+
+function updateProfile(node, draft) {
+  node.querySelectorAll('[data-profile-key]').forEach((el) => {
+    el.hidden = draft[el.getAttribute('data-profile-key')] === false;
+  });
+  const root = node.querySelector('.blp-sp--profile');
+  if (root) root.classList.toggle('is-off', draft.showProfilePage === false);
+  const trigger = node.querySelector('[data-sample="userMiniProfileTrigger"]');
+  if (trigger) trigger.textContent = triggerLabel(draft.userMiniProfileTrigger);
+}
+
+function updateTranslate(node, draft) {
+  const root = node.querySelector('.blp-sp--translate');
+  if (root) {
+    root.classList.toggle('is-off', draft.showTranslate === false);
+    root.classList.toggle('is-below', draft.translateDisplayMode === 'below');
+  }
+  const chip = node.querySelector('[data-sample="translateTargetLocale"]');
+  if (chip) {
+    const code =
+      draft.translateTargetLocale && draft.translateTargetLocale !== 'auto'
+        ? String(draft.translateTargetLocale).toUpperCase()
+        : 'AUTO';
+    chip.textContent = code;
+    chip.classList.toggle('is-auto', code === 'AUTO');
+  }
+  const mode = node.querySelector('[data-sample="translateDisplayMode"]');
+  if (mode) mode.textContent = draft.translateDisplayMode === 'below' ? 'below' : 'replace';
+  node.querySelectorAll('[data-tr-key]').forEach((el) => {
+    el.hidden = draft[el.getAttribute('data-tr-key')] === false;
+  });
+  const description = node.querySelector('[data-sample="translateDescription"]');
+  if (description) description.classList.toggle('is-off', draft.translateDescription === false);
+  const reviews = node.querySelector('[data-sample="translateReviews"]');
+  if (reviews) reviews.classList.toggle('is-off', draft.translateReviews === false);
+}
+
+function updateCache(node, draft) {
+  const hours = node.querySelector('[data-sample="cacheHours"] strong');
+  if (hours) hours.textContent = `${Number(draft.cacheHours) || 0} h`;
+  node.querySelectorAll('[data-cache-key]').forEach((el) => {
+    const key = el.getAttribute('data-cache-key');
+    if (key === 'cacheHours') return;
+    el.classList.toggle('is-off', draft[key] === false);
+  });
+}
+
+function updateDebug(node, draft) {
+  const root = node.querySelector('.blp-sp--debug');
+  if (root) root.classList.toggle('is-on', draft.debugMode === true);
+}
+
 /** Builder registry; tabs without an entry render no board. */
 const BUILDERS = {
   general: buildGeneral,
   home: buildHome,
+  profile: buildProfile,
   game: buildGame,
   cards: buildCards,
+  translate: buildTranslate,
+  cache: buildCache,
+  debug: buildDebug,
 };
 
 const UPDATERS = {
   general: (board, draft) => updateGeneral(board.node, draft),
   home: (board, draft) => updateHome(board.node, draft),
+  profile: (board, draft) => updateProfile(board.node, draft),
   game: (board, draft) => updateGame(board.node, draft),
   cards: (board, draft) => updateCards(board.node, draft),
+  translate: (board, draft) => updateTranslate(board.node, draft),
+  cache: (board, draft) => updateCache(board.node, draft),
+  debug: (board, draft) => updateDebug(board.node, draft),
 };
 
 /** Create the board for one tab, or null when the tab has none yet. */

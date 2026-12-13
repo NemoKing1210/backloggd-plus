@@ -676,12 +676,15 @@ export function buildCacheMeterHtml(stats) {
 
 export function paintCacheMeter(root) {
   const stats = getCacheUsageStats();
-  const current = root?.querySelector?.('[data-blp-cache-meter]');
-  if (current) {
-    const wrap = document.createElement('div');
-    wrap.innerHTML = buildCacheMeterHtml(stats).trim();
-    const next = wrap.firstElementChild;
-    if (next) current.replaceWith(next);
+  const current = root?.querySelectorAll?.('[data-blp-cache-meter]');
+  if (current?.length) {
+    const html = buildCacheMeterHtml(stats).trim();
+    current.forEach((meter) => {
+      const wrap = document.createElement('div');
+      wrap.innerHTML = html;
+      const next = wrap.firstElementChild;
+      if (next) meter.replaceWith(next);
+    });
   }
   paintCacheTabBadge(root, stats);
 }
