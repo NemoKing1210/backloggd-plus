@@ -33,7 +33,31 @@ _No tasks in progress._
 
 ## Next (P1)
 
-_No planned tasks._
+### [P1] Docked settings rail with live preview
+
+- **Area:** Settings · **Type:** Feature
+- **Status:** In progress
+- **Why:** Settings live in a centered modal behind a scrim and every save reloads the page, so users cannot see what a visual setting does until after the reload. The sibling `youtube-plus` project already proves a right-hand dock with live preview is a better editing experience.
+- **Context:** `src/features/settings-panel.js` builds a modal (`openSettings`) with horizontal tabs, a backdrop, a scroll lock and a `Save & Reload page` footer. Most features read the live `settings` binding at render time: `src/features/spa.js` (`scanPage`) re-applies homepage/header attributes, `enrichGamePage()` rerenders rows when its token changes, `scheduleCardBadges()` is token-aware, and the mini-profile/profile/translate schedulers reapply on call. `src/features/site-locale.js` cannot un-translate a page, so site language stays a reload exception. Full design: `docs/superpowers/specs/2026-12-13-settings-dock-design.md`; plan: `docs/superpowers/plans/2026-12-13-settings-dock.md`.
+- **Plan:**
+  1. Add pure `settings-dock.js` geometry and `settings-domains.js` change classifier with Node built-in tests.
+  2. Extract `normalizeSettings`, add `previewSettings` / `snapshotSettings` so a draft can drive the live page without persisting.
+  3. Extend the game/card tokens with non-secret render keys; export translate/mini-profile reset helpers; clamp mini profiles to the visible page.
+  4. Add `applyLiveSettings` (domain-gated) and make the panel draft-driven with debounced preview, Cancel restore and Save-without-reload.
+  5. Replace the modal shell with a right dock: vertical icon tabs, inline search, resizer, compact/full modes, remembered width/tab, collapsible cards.
+  6. Add per-tab decorative Backloggd preview boards with hover/focus highlighting, new strings in all ten locales, docs and a minor release.
+- **Done when:**
+  - [ ] Dock pushes the page, never covers it, and stays usable at narrow widths
+  - [ ] Every live-capable setting previews immediately; Cancel restores; Save persists without reload
+  - [ ] Preview boards react to the draft and highlight hovered controls
+  - [ ] Site language, OpenCritic key, cache and host-page toggles communicate their delayed effect
+  - [ ] UI language relabels the rail and injected page UI live
+  - [ ] Search, link editor, cache meter, backup and About still work
+  - [ ] New strings exist in all ten locales
+  - [ ] `npm test`, `npm run build` and `npm run ci` pass
+  - [ ] `CHANGELOG.md`, READMEs, platform docs and screenshots updated; version bumped
+- **Blocked by:** —
+- **Notes:** `youtube-plus` is the interaction reference (`src/features/settings/panel.js`, `src/styles/settings.css`) but this port keeps Backloggd's content builders instead of adopting its declarative renderer.
 
 ## Backlog (P2)
 
