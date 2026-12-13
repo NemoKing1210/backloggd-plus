@@ -1650,8 +1650,9 @@ export function openSettings(tabId) {
     if (e.target?.closest?.('[data-blp-sample]')) setSample(null);
   });
 
-  dock.querySelector('[data-blp-cancel]')?.addEventListener('click', cancelDraft);
-  dock.querySelector('[data-blp-close]')?.addEventListener('click', cancelDraft);
+  // cancelDraft is declared below; wrap so the binding is read on click.
+  dock.querySelector('[data-blp-cancel]')?.addEventListener('click', () => cancelDraft());
+  dock.querySelector('[data-blp-close]')?.addEventListener('click', () => cancelDraft());
 
   const syncAccentPicker = () => {
     const color = normalizeAccentColor(draft.accentColor);
