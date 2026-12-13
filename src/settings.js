@@ -16,6 +16,10 @@ import {
 import { SUPPORTED_LOCALES } from './i18n/index.js';
 import { normalizeHexColor } from './utils/color.js';
 import { normalizeLinkOrder, sanitizeCustomLinks } from './utils/custom-links.js';
+import {
+  migrateProfilePageSettings,
+  normalizeSettings,
+} from './utils/settings-normalize.js';
 
 /** Envelope marker for exported JSON backups. */
 export const SETTINGS_EXPORT_KIND = 'backloggd-plus-settings';
@@ -47,70 +51,20 @@ const BOOL_SETTING_KEYS = Object.keys(DEFAULT_SETTINGS).filter(
 /** Handled by dedicated sanitizers (not simple scalars). */
 const LINK_LIST_KEYS = ['customLinks', 'linkOrder'];
 
-/** Keys that used to ride on showUserMiniProfile before the Profile settings tab. */
-const PROFILE_PAGE_SETTING_KEYS = [
-  'showProfilePage',
-  'showProfileHeader',
-  'showProfileTierChip',
-  'showProfileStats',
-  'showProfileNav',
-  'showProfileFavorites',
-];
-
-function migrateProfilePageSettings(raw, merged) {
-  // Old combined toggle: mini-profile off meant no profile-page chrome either.
-  if (!('showProfilePage' in raw) && raw.showUserMiniProfile === false) {
-    for (const key of PROFILE_PAGE_SETTING_KEYS) {
-      merged[key] = false;
-    }
-  }
-  return merged;
-}
-
-/** Normalize the quick-link list + order fields of a settings object in place. */
-function normalizeLinkLists(cfg) {
-  cfg.customLinks = sanitizeCustomLinks(cfg.customLinks);
-  cfg.linkOrder = normalizeLinkOrder(cfg.linkOrder, cfg.customLinks);
-  return cfg;
-}
-
-function cloneDefaults() {
-  return normalizeLinkLists({
-    ...DEFAULT_SETTINGS,
-    links: { ...DEFAULT_SETTINGS.links },
-  });
-}
-
 export function loadSettings() {
   try {
-    const raw = GM_getValue(SETTINGS_KEY, null);
-    if (!raw || typeof raw !== 'object') {
-      return cloneDefaults();
-    }
-    const merged = {
-      ...DEFAULT_SETTINGS,
-      ...raw,
-      links: { ...DEFAULT_SETTINGS.links, ...(raw.links || {}) },
-    };
-    normalizeLinkLists(merged);
-    return migrateProfilePageSettings(raw, merged);
+    return normalizeSettings(GM_getValue(SETTINGS_KEY, null));
   } catch (_) {
-    return cloneDefaults();
+    return normalizeSettings(null);
   }
 }
 
 export function saveSettings(next) {
-  const merged = {
-    ...DEFAULT_SETTINGS,
-    ...next,
-    links: { ...DEFAULT_SETTINGS.links, ...(next.links || {}) },
-  };
-  normalizeLinkLists(merged);
-  GM_setValue(SETTINGS_KEY, merged);
+  GM_setValue(SETTINGS_KEY, normalizeSettings(next));
 }
 
 export function resetSettings() {
-  saveSettings(cloneDefaults());
+  saveSettings(normalizeSettings(null));
 }
 
 export function isLinkEnabled(key, cfg) {
@@ -221,7 +175,7 @@ function sanitizeLinks(rawLinks, defaults) {
  * Extra keys are dropped; missing keys keep defaults; bad values fall back per-field.
  */
 export function sanitizeSettings(raw) {
-  const base = cloneDefaults();
+  const base = normalizeSettings(null);
   if (!raw || typeof raw !== 'object' || Array.isArray(raw)) {
     return { settings: base, appliedKeys: [], ignoredKeys: [] };
   }
