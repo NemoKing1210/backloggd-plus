@@ -397,6 +397,19 @@ html.blp-settings-docked .blp-toast-host {
   background: rgba(0, 0, 0, 0.18);
 }
 
+.blp-settings__reload-hint {
+  flex: 1 1 100%;
+  display: flex;
+  gap: 6px;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #ffce6a;
+}
+
+.blp-settings__reload-hint[hidden] {
+  display: none;
+}
+
 .blp-settings__dirty {
   display: inline-flex;
   align-items: center;

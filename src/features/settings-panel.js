@@ -1414,6 +1414,7 @@ export function openSettings(tabId) {
           ${buildPanelsHtml(draft, activeTab)}
           </div>
           <div class="blp-settings__actions">
+            <span class="blp-settings__reload-hint" data-blp-reload-hint hidden>${escapeHtml(t.settingsReloadNeeded)}</span>
             <span class="blp-settings__dirty" data-blp-dirty-chip aria-live="polite" hidden>
               <span class="blp-settings__dirty-dot" aria-hidden="true"></span>
               <span class="blp-settings__dirty-text">${escapeHtml(t.settingsPreviewing)}</span>
@@ -1739,6 +1740,53 @@ export function openSettings(tabId) {
   };
   syncLinkAddState();
 
+  /**
+   * Re-label the shell parts that live outside the rebuildable body (brand,
+   * search, tab strip, footer copy). A UI-locale change cannot be undone in
+   * place, so these labels must be regenerated from the new `t`.
+   */
+  const relabelShell = () => {
+    dock.querySelector('.blp-settings')?.setAttribute('aria-label', t.panelTitle);
+    dock
+      .querySelector('.blp-settings-dock__resizer')
+      ?.setAttribute('aria-label', t.settingsPanelResize);
+    const h2 = dock.querySelector('.blp-settings__brand-text h2');
+    if (h2) {
+      h2.innerHTML = `${escapeHtml(t.panelTitle)} <span class="blp-settings__ver">v${escapeHtml(SCRIPT_VERSION)}</span>`;
+    }
+    const sub = dock.querySelector('.blp-settings__sub');
+    if (sub) sub.textContent = t.panelSubtitle;
+    const searchInput = dock.querySelector('[data-blp-search]');
+    if (searchInput) {
+      searchInput.placeholder = t.settingsSearchPlaceholder;
+      searchInput.setAttribute('aria-label', t.settingsSearchLabel);
+      searchInput.title = t.settingsSearchShortcut;
+    }
+    const searchClear = dock.querySelector('[data-blp-search-clear]');
+    if (searchClear) {
+      searchClear.setAttribute('aria-label', t.settingsSearchClear);
+      searchClear.title = t.settingsSearchClear;
+    }
+    const nav = dock.querySelector('.blp-settings__tabs');
+    if (nav) {
+      const activeId =
+        dock.querySelector('.blp-settings__tab.is-active')?.getAttribute('data-blp-tab') ||
+        activeTab;
+      nav.setAttribute('aria-label', t.panelTitle);
+      nav.innerHTML = buildTabsHtml(activeId, draft);
+    }
+    const dirtyText = dock.querySelector('.blp-settings__dirty-text');
+    if (dirtyText) dirtyText.textContent = t.settingsPreviewing;
+    const dirtyHint = dock.querySelector('.blp-settings__dirty-hint');
+    if (dirtyHint) dirtyHint.textContent = t.settingsPreviewingHint;
+    const reset = dock.querySelector('[data-blp-reset]');
+    if (reset) {
+      reset.title = t.resetSettings;
+      const label = reset.querySelector('span');
+      if (label) label.textContent = t.resetSettings;
+    }
+  };
+
   /** Footer reflects whether the draft diverges from the saved baseline. */
   const updateFooterState = () => {
     const dirty = changedSettingKeys(baseline, draft).length > 0;
@@ -1750,6 +1798,11 @@ export function openSettings(tabId) {
       saveBtn.disabled = !dirty;
       saveBtn.title = reload ? t.settingsReloadNeeded : '';
     }
+    const reloadHint = dock.querySelector('[data-blp-reload-hint]');
+    if (reloadHint) {
+      reloadHint.textContent = t.settingsReloadNeeded;
+      reloadHint.hidden = !reload;
+    }
     if (cancelBtn) cancelBtn.textContent = dirty ? t.cancel : t.close;
     const chip = dock.querySelector('[data-blp-dirty-chip]');
     if (chip) chip.hidden = !dirty;
@@ -1759,8 +1812,16 @@ export function openSettings(tabId) {
 
   let previewTimer = 0;
   const applyDraftPreview = () => {
+    const uiLocaleChanged = lastPreview.uiLocale !== draft.uiLocale;
     applyLiveSettings(draft, lastPreview);
     lastPreview = snapshotSettings();
+    if (uiLocaleChanged) {
+      // Every panel string came from the old locale: rebuild the shell labels,
+      // then the panels and the search index from the new `t`.
+      relabelShell();
+      renderPanels();
+      return;
+    }
     updateFooterState();
     boards.forEach((board) => board.update(draft));
   };
@@ -1792,6 +1853,11 @@ export function openSettings(tabId) {
     const activeId =
       dialog.querySelector('.blp-settings__tab.is-active')?.getAttribute('data-blp-tab') ||
       activeTab;
+    const scrollTop = body.scrollTop;
+    const focusedId =
+      dock.contains(document.activeElement) && document.activeElement.id
+        ? document.activeElement.id
+        : '';
     search?.destroy();
     search = null;
     boards.forEach((board) => board.destroy());
@@ -1805,6 +1871,10 @@ export function openSettings(tabId) {
     paintCacheMeter(dock);
     paintTranslateTabBadge(dock, draft.translateTargetLocale);
     updateFooterState();
+    body.scrollTop = scrollTop;
+    if (focusedId) {
+      dock.querySelector(`#${CSS.escape(focusedId)}`)?.focus({ preventScroll: true });
+    }
   };
 
   /** Cancel discards the draft and restores anything the preview already applied. */
@@ -2123,6 +2193,12 @@ export function openSettings(tabId) {
     }
     syncDraftFromFields(dock, draft);
     const needsReload = draft.siteLocale !== baseline.siteLocale;
+    // Apply whatever the debounce had not pushed yet, so a fast Save does not
+    // leave the page in the previous UI locale after the rail closes.
+    if (!needsReload && changedSettingKeys(lastPreview, draft).length) {
+      applyLiveSettings(draft, lastPreview);
+      lastPreview = snapshotSettings();
+    }
     saveSettings(draft);
     reloadRuntimeSettings();
     pruneDisabledCacheCategories();
