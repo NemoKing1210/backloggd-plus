@@ -581,3 +581,228 @@ html[data-blp-dock-full="1"] .blp-settings__close {
     animation: none;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Preview boards — decorative miniatures, drawn with spans and CSS only.
+   --------------------------------------------------------------------------- */
+
+.blp-settings-preview {
+  pointer-events: none;
+  user-select: none;
+}
+
+.blp-settings-preview [hidden] {
+  display: none !important;
+}
+
+.blp-sp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 11px;
+  line-height: 1.3;
+  color: var(--blp-muted);
+}
+
+.blp-sp [data-sample].is-sample {
+  outline: 1px solid rgba(var(--blp-accent-rgb, 61, 184, 154), 0.85);
+  outline-offset: 2px;
+  border-radius: 7px;
+  background-color: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.1);
+}
+
+/* General — miniature navbar + page head */
+.blp-sp-nav {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 8px;
+  border-radius: 9px;
+  background: var(--blp-settings-elevated);
+  box-shadow: inset 0 0 0 1px var(--blp-settings-hairline);
+}
+
+.blp-sp-nav.is-floating {
+  box-shadow:
+    0 8px 16px rgba(0, 0, 0, 0.45),
+    inset 0 0 0 1px var(--blp-settings-hairline);
+}
+
+.blp-sp-nav__wordmark {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--blp-text);
+}
+
+.blp-sp-nav__spacer {
+  flex: 1 1 auto;
+}
+
+.blp-sp-nav__btn {
+  padding: 3px 7px;
+  border-radius: 6px;
+  font-size: 9.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.blp-sp-nav__btn--accent {
+  background: var(--blp-accent);
+  color: #06110d;
+}
+
+.blp-sp-nav__gear {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--blp-muted);
+  font-size: 10px;
+}
+
+.blp-sp-general__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 2px 2px 0;
+}
+
+.blp-sp-general__title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--blp-text);
+}
+
+.blp-sp-chip {
+  padding: 2px 6px;
+  border-radius: 999px;
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.14);
+  color: var(--blp-accent);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.blp-sp-chip.is-auto {
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--blp-muted);
+}
+
+.blp-sp-general__text {
+  margin: 0;
+  padding: 0 2px;
+  font-size: 10.5px;
+  color: var(--blp-muted);
+}
+
+.blp-sp-general__text.is-translated {
+  color: var(--blp-text);
+  text-decoration: underline dotted rgba(var(--blp-accent-rgb, 61, 184, 154), 0.8);
+  text-underline-offset: 3px;
+}
+
+.blp-sp-menu {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 8px;
+  border-radius: 7px;
+  background: var(--blp-settings-elevated);
+  box-shadow: inset 0 0 0 1px var(--blp-settings-hairline);
+  font-size: 10px;
+}
+
+.blp-sp-menu__dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  background: rgba(var(--blp-accent-rgb, 61, 184, 154), 0.4);
+}
+
+/* Home — miniature page blocks */
+.blp-sp--home {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.blp-sp-home__row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 6px;
+  border-radius: 8px;
+  background: var(--blp-settings-elevated);
+  box-shadow: inset 0 0 0 1px var(--blp-settings-hairline);
+}
+
+.blp-sp-home__bar {
+  height: 14px;
+  border-radius: 4px;
+  background:
+    linear-gradient(90deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.03));
+}
+
+.blp-sp-home__row:nth-child(3n + 2) .blp-sp-home__bar {
+  height: 20px;
+}
+
+.blp-sp-home__label {
+  font-size: 9.5px;
+  color: var(--blp-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.blp-sp-home__landing {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 9px;
+  background:
+    radial-gradient(120% 100% at 0% 0%, rgba(var(--blp-accent-rgb, 61, 184, 154), 0.12), transparent 55%),
+    var(--blp-settings-elevated);
+  box-shadow: inset 0 0 0 1px var(--blp-settings-hairline);
+}
+
+.blp-sp-home__landing-title {
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--blp-text);
+}
+
+.blp-sp-home__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.blp-sp-home__chip {
+  padding: 3px 6px;
+  border-radius: 6px;
+  background: rgba(255, 255, 255, 0.05);
+  font-size: 9px;
+  white-space: nowrap;
+}
+
+/* Compact rail: boards keep the shapes, drop the small print. */
+.blp-settings.is-compact .blp-sp-home__label,
+.blp-settings.is-compact .blp-sp-general__text,
+.blp-settings.is-compact .blp-sp-nav__wordmark {
+  display: none;
+}
+
+.blp-settings.is-compact .blp-sp--home {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -73,6 +73,7 @@ import {
   initSettingsSearch,
 } from './settings-search.js';
 import { iconMarkup } from './settings-icons.js';
+import { BOARD_TABS, createPreviewBoard } from './settings-preview-boards.js';
 import {
   DOCK_COMPACT,
   DOCK_DEFAULT,
@@ -115,7 +116,7 @@ function toggleHtml(key, on, hintKey) {
     ? `<span class="blp-toggle__hint">${escapeHtml(t[hintKey])}</span>`
     : '';
   return `
-    <div class="blp-toggle">
+    <div class="blp-toggle" data-blp-sample="${escapeAttr(key)}">
       <span class="blp-toggle__text">
         <span class="blp-toggle__label">${escapeHtml(t[key])}</span>
         ${hint}
@@ -148,9 +149,26 @@ function groupHtml(titleKey, hintKey, ...content) {
   `;
 }
 
-function fieldHtml(id, label, controlHtml, hint) {
+/** Field ids that drive a preview board sample. */
+const FIELD_SAMPLE_KEYS = {
+  'blp-ui-locale': 'uiLocale',
+  'blp-site-locale': 'siteLocale',
+  'blp-steam-cc': 'steamCountry',
+  'blp-convert-ccy': 'convertCurrency',
+  'blp-oc-source': 'openCriticSource',
+  'blp-oc-key': 'openCriticApiKey',
+  'blp-translate-locale': 'translateTargetLocale',
+  'blp-translate-mode': 'translateDisplayMode',
+  'blp-user-mp-trigger': 'userMiniProfileTrigger',
+  'blp-game-mp-trigger': 'gameMiniProfileTrigger',
+  'blp-custom-links-style': 'customLinksStyle',
+  'blp-cache-hours': 'cacheHours',
+};
+
+function fieldHtml(id, label, controlHtml, hint, sampleKey) {
+  const sample = sampleKey || FIELD_SAMPLE_KEYS[id];
   return `
-    <div class="blp-field">
+    <div class="blp-field"${sample ? ` data-blp-sample="${escapeAttr(sample)}"` : ''}>
       <label for="${escapeAttr(id)}">${escapeHtml(label)}</label>
       ${controlHtml}
       ${hint ? `<p class="blp-hint">${escapeHtml(hint)}</p>` : ''}
@@ -473,6 +491,20 @@ function buildTabsHtml(activeId, draft) {
 function panelAttrs(id, activeId) {
   const active = id === activeId;
   return `class="blp-settings__panel${active ? ' is-active' : ''}" id="blp-panel-${escapeAttr(id)}" role="region" aria-labelledby="blp-tab-${escapeAttr(id)}"${active ? '' : ' hidden'}`;
+}
+
+/** Panel id → board id where the two differ. */
+const BOARD_TAB_FOR_PANEL = { lists: 'cards' };
+
+/** Mount point replaced by the tab's preview board after the panels render. */
+function previewHostHtml(tabId) {
+  const boardId = BOARD_TAB_FOR_PANEL[tabId] || tabId;
+  if (!isBoardTab(boardId)) return '';
+  return `<div class="blp-settings-preview" data-blp-preview="${escapeAttr(boardId)}"></div>`;
+}
+
+function isBoardTab(tabId) {
+  return BOARD_TABS.includes(tabId);
 }
 
 function personCardHtml({ name, handle, url, avatarUrl, email }) {
@@ -849,6 +881,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
 
   return `
       <div ${panelAttrs('general', activeTab)}>
+      ${previewHostHtml('general')}
       ${groupHtml(
         'generalGroupLanguage',
         'generalGroupLanguageHint',
@@ -875,7 +908,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
         'generalGroupAccentHint',
         `<div class="blp-settings-list blp-settings-list--stack">
           <div class="blp-accent-picker">
-            <div class="blp-accent-picker__swatches" role="group" aria-label="${escapeAttr(t.generalGroupAccent)}">
+            <div class="blp-accent-picker__swatches" data-blp-sample="accentColor" role="group" aria-label="${escapeAttr(t.generalGroupAccent)}">
               ${ACCENT_PRESETS.map((color) => `
                 <button
                   type="button"
@@ -886,7 +919,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
                   title="${escapeAttr(color)}"
                 ></button>`).join('')}
             </div>
-            <div class="blp-accent-picker__custom">
+            <div class="blp-accent-picker__custom" data-blp-sample="accentColor">
               <input
                 type="color"
                 id="blp-accent-color"
@@ -930,6 +963,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
       )}
       </div>
       <div ${panelAttrs('home', activeTab)}>
+      ${previewHostHtml('home')}
       ${groupHtml(
         'homeGroupPersonal',
         'homeGroupPersonalHint',
@@ -964,6 +998,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
       )}
       </div>
       <div ${panelAttrs('profile', activeTab)}>
+      ${previewHostHtml('profile')}
       ${groupHtml(
         'profileGroupHover',
         'profileGroupHoverHint',
@@ -1031,6 +1066,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
       )}
       </div>
       <div ${panelAttrs('game', activeTab)}>
+      ${previewHostHtml('game')}
       ${groupHtml(
         'gameGroupSteam',
         null,
@@ -1102,6 +1138,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
       )}
       </div>
       <div ${panelAttrs('lists', activeTab)}>
+      ${previewHostHtml('lists')}
       ${groupHtml(
         'sectionLists',
         'sectionListsHint',
@@ -1151,6 +1188,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
       )}
       </div>
       <div ${panelAttrs('translate', activeTab)}>
+      ${previewHostHtml('translate')}
       ${groupHtml(
         'sectionTranslate',
         null,
@@ -1183,6 +1221,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
       )}
       </div>
       <div ${panelAttrs('cache', activeTab)}>
+      ${previewHostHtml('cache')}
       ${groupHtml(
         'sectionCache',
         'sectionCacheHint',
@@ -1232,6 +1271,7 @@ export function buildPanelsHtml(draft, activeTab = 'general') {
       )}
       </div>
       <div ${panelAttrs('debug', activeTab)}>
+      ${previewHostHtml('debug')}
       ${groupHtml(
         'sectionDebug',
         null,
@@ -1516,6 +1556,54 @@ export function openSettings(tabId) {
   };
   window.addEventListener('resize', onResize);
 
+  const boards = new Map();
+  const mountBoards = () => {
+    dock.querySelectorAll('[data-blp-preview]').forEach((host) => {
+      const tabId = host.getAttribute('data-blp-preview');
+      if (!tabId || boards.has(tabId)) return;
+      const board = createPreviewBoard(tabId);
+      if (!board) {
+        host.remove();
+        return;
+      }
+      host.replaceWith(board.node);
+      boards.set(tabId, board);
+      board.update(draft);
+    });
+  };
+  mountBoards();
+
+  const activeBoard = () => {
+    const tabId = dialog
+      .querySelector('.blp-settings__tab.is-active')
+      ?.getAttribute('data-blp-tab');
+    return boards.get(BOARD_TAB_FOR_PANEL[tabId] || tabId) || null;
+  };
+  const setSample = (id) => {
+    const board = activeBoard();
+    boards.forEach((other) => {
+      if (other !== board) other.sample(null);
+    });
+    board?.sample(id);
+  };
+  dialog.addEventListener('pointerover', (e) => {
+    const row = e.target?.closest?.('[data-blp-sample]');
+    if (!row || row.contains(e.relatedTarget)) return;
+    setSample(row.getAttribute('data-blp-sample'));
+  });
+  dialog.addEventListener('pointerout', (e) => {
+    const row = e.target?.closest?.('[data-blp-sample]');
+    if (!row || row.contains(e.relatedTarget)) return;
+    setSample(null);
+  });
+  dialog.addEventListener('focusin', (e) => {
+    const row = e.target?.closest?.('[data-blp-sample]');
+    if (row) setSample(row.getAttribute('data-blp-sample'));
+  });
+  dialog.addEventListener('focusout', (e) => {
+    if (e.target?.closest?.('[data-blp-sample]')) setSample(null);
+  });
+
   dock.querySelector('[data-blp-cancel]')?.addEventListener('click', cancelDraft);
   dock.querySelector('[data-blp-close]')?.addEventListener('click', cancelDraft);
 
@@ -1674,6 +1762,7 @@ export function openSettings(tabId) {
     applyLiveSettings(draft, lastPreview);
     lastPreview = snapshotSettings();
     updateFooterState();
+    boards.forEach((board) => board.update(draft));
   };
   /** Push the pending draft to the page right now (used before Save/Cancel). */
   const flushPreview = () => {
@@ -1705,8 +1794,11 @@ export function openSettings(tabId) {
       activeTab;
     search?.destroy();
     search = null;
+    boards.forEach((board) => board.destroy());
+    boards.clear();
     body.innerHTML = buildPanelsHtml(draft, activeId);
     search = initSettingsSearch(dialog, { activateTab: activateSettingsTab });
+    mountBoards();
     activateSettingsTab(dialog, activeId);
     syncAccentPicker();
     syncLinkAddState();
