@@ -30,10 +30,21 @@ export function rewriteImage(src, { rawBase = RAW_BASE, assetBase = `${BASE_PATH
   return src;
 }
 
+/** GitHub's heading-anchor shape: lowercase, punctuation dropped, spaces to dashes. */
+function anchorSlug(text) {
+  return text
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N}\s_-]/gu, '')
+    .trim()
+    .replace(/\s+/g, '-');
+}
+
 /**
  * Turn one localized README into documentation HTML plus a two-level table of
  * contents. Heading ids are the canonical English ids from README_SECTIONS,
- * identical in every locale; the TOC labels keep the localized text.
+ * identical in every locale; the TOC labels keep the localized text, and
+ * in-page links written against localized GitHub anchors are redirected to
+ * those canonical ids.
  */
 export function parseDocs(markdown, options = {}) {
   const {
@@ -44,11 +55,22 @@ export function parseDocs(markdown, options = {}) {
   } = options;
 
   const md = new MarkdownIt({ html: true, linkify: false, typographer: false });
+  const anchors = new Map();
 
   md.renderer.rules.link_open = (tokens, idx, opts, env, self) => {
     const token = tokens[idx];
     const href = token.attrGet('href');
-    if (href) token.attrSet('href', rewriteHref(href, { blobBase }));
+    if (href && href.startsWith('#')) {
+      let target = null;
+      try {
+        target = anchors.get(decodeURIComponent(href.slice(1)));
+      } catch {
+        target = anchors.get(href.slice(1));
+      }
+      if (target) token.attrSet('href', `#${target}`);
+    } else if (href) {
+      token.attrSet('href', rewriteHref(href, { blobBase }));
+    }
     return self.renderToken(tokens, idx, opts);
   };
 
@@ -96,6 +118,8 @@ export function parseDocs(markdown, options = {}) {
 
     token.attrSet('id', entry.id);
     token.attrJoin('class', 'docs-heading');
+    anchors.set(anchorSlug(text), entry.id);
+    anchors.set(anchorSlug(entry.en), entry.id);
 
     if (entry.level === 2) {
       current = { id: entry.id, text, level: 2, children: [] };

@@ -584,6 +584,7 @@ body.lightbox-open { overflow: hidden; }
 }
 @media (max-width: 560px) {
   .site-header__actions { flex: 1 0 100%; order: 4; justify-content: space-between; }
+  .lang ul { left: 0; right: auto; }
   .hero__chip { display: none; }
 }
 

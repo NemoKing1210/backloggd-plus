@@ -89,6 +89,18 @@ test('images and relative links point at the site and the repository', () => {
   assert.equal(rewriteHref('#quick-install'), '#quick-install');
 });
 
+test('in-page links resolve to a rendered heading id in every locale', () => {
+  for (const code of CODES) {
+    const { html } = parseDocs(readme(code), options(code));
+    const ids = new Set([...html.matchAll(/id="([^"]+)"/g)].map((match) => match[1]));
+    const anchors = [...html.matchAll(/href="#([^"]+)"/g)].map((match) => decodeURIComponent(match[1]));
+    assert.ok(anchors.length >= 2, `${code}: README keeps its in-page links`);
+    for (const anchor of anchors) {
+      assert.ok(ids.has(anchor), `${code}: #${anchor} has no matching heading id`);
+    }
+  }
+});
+
 test('a changed heading fails with the locale and the expected heading', () => {
   const markdown = readme('en').replace('## Features', '### Features');
   assert.throws(
