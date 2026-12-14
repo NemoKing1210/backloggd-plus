@@ -154,7 +154,7 @@ export default defineConfig(({ mode }) => {
           updateURL: artifactUrl,
           downloadURL: artifactUrl,
           license: 'MIT',
-          icon: 'https://www.backloggd.com/favicon.ico',
+          icon: `${RAW_BASE}/site/src/assets/favicon.svg`,
           match: [
             'https://www.backloggd.com/*',
             'https://backloggd.com/*',

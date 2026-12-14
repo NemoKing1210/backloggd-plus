@@ -9,16 +9,16 @@ const changelog = readFileSync(new URL('../../CHANGELOG.md', import.meta.url), '
 test('the changelog parser keeps the newest six releases', () => {
   const releases = parseChangelog(changelog);
   assert.equal(releases.length, 6);
-  assert.equal(releases[0].version, '0.10.0');
+  assert.equal(releases[0].version, '0.10.1');
   assert.equal(releases[0].date, '2026-12-14');
   assert.equal(releases[0].latest, true);
   assert.equal(releases.filter((release) => release.latest).length, 1);
-  assert.equal(releases[1].version, '0.9.1');
+  assert.equal(releases[1].version, '0.10.0');
   assert.deepEqual(
-    releases[0].groups.map((group) => group.title),
+    releases[1].groups.map((group) => group.title),
     ['Added', 'Changed'],
   );
-  assert.ok(releases[0].groups[0].items[0].startsWith('**Project website**'));
+  assert.ok(releases[1].groups[0].items[0].startsWith('**Project website**'));
   assert.ok(
     releases.every(
       (release) => release.version !== 'Unreleased' && /^\d{4}-\d{2}-\d{2}$/.test(release.date),
