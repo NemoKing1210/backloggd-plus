@@ -468,6 +468,52 @@ body.lightbox-open { overflow: hidden; }
   .docs-toc__head { padding: 10px 16px; }
 }
 
+/* Updates page — release notes from CHANGELOG.md */
+.updates-page { max-width: 860px; padding-top: 48px; padding-bottom: 64px; }
+.updates-page__head { margin-bottom: 28px; }
+.updates-page__head h1 { margin: 0 0 6px; font-size: clamp(1.7rem, 3.4vw, 2.3rem); color: #fff; font-weight: 500; }
+.updates-page__hint { margin: 0; color: var(--muted); max-width: 62ch; }
+.updates-page__list { display: flex; flex-direction: column; gap: 14px; }
+.updates-release {
+  position: relative; padding: 18px 22px 20px;
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+}
+.updates-release--latest {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+  background: linear-gradient(160deg, color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface) 60%);
+}
+.updates-release--latest::before {
+  content: ""; position: absolute; left: -1px; top: 18px; bottom: 18px;
+  width: 3px; border-radius: 999px; background: var(--accent);
+}
+.updates-release__head { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+.updates-release__ver {
+  margin: 0; font-size: 1.08rem; font-weight: 700;
+  font-variant-numeric: tabular-nums; color: #fff;
+}
+.updates-release__date { color: var(--muted); font-size: 0.85rem; }
+.updates-release__group {
+  margin: 14px 0 6px; font-size: 0.78rem; font-weight: 500;
+  text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent);
+}
+.updates-release__items { display: flex; flex-direction: column; gap: 7px; margin: 0; padding: 0; list-style: none; }
+.updates-release__item { position: relative; padding-left: 18px; font-size: 0.95rem; line-height: 1.55; }
+.updates-release__item::before {
+  content: ""; position: absolute; left: 2px; top: 0.62em;
+  width: 6px; height: 6px; border-radius: 999px;
+  background: color-mix(in srgb, var(--accent) 70%, var(--border));
+}
+.updates-release__item code {
+  background: var(--field); border: 1px solid var(--border); border-radius: 3px;
+  padding: 1px 5px; font-size: 0.88em;
+}
+.updates-page__link { display: inline-flex; margin-top: 24px; font-weight: 500; text-decoration: none; color: var(--link); }
+.updates-page__link:hover { text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .updates-release { padding: 16px 16px 18px; }
+  .updates-release__item { font-size: 0.9rem; }
+}
+
 /* More Plus scripts */
 .family__panel {
   background: var(--surface); border: 1px solid var(--border);

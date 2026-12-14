@@ -244,6 +244,33 @@ test('every locale renders a docs page from its README', () => {
   }
 });
 
+test('every locale renders the newest six changelog releases', () => {
+  const changelog = read(join(siteRoot, '..', 'CHANGELOG.md'));
+  const versions = [
+    ...changelog.matchAll(/^## \[([^\]]+)\] - (\d{4}-\d{2}-\d{2})/gm),
+  ].slice(0, 6);
+  assert.equal(versions.length, 6);
+  for (const code of CODES) {
+    const html = read(join(out, code, 'updates', 'index.html'));
+    const copy = localeJson(code);
+    assert.ok(html.includes(`<h1>${copy.updates.title}</h1>`), `${code}: updates title`);
+    assert.ok(decodeEntities(html).includes(copy.updates.hint), `${code}: hint`);
+    assert.equal(
+      (html.match(/updates-release--latest/g) || []).length,
+      1,
+      `${code}: one latest release`,
+    );
+    for (const [, version, date] of versions) {
+      assert.ok(html.includes(`v${version}`), `${code}: version ${version}`);
+      assert.ok(html.includes(`data-date="${date}"`), `${code}: date ${date}`);
+    }
+    assert.ok(
+      html.includes('https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md'),
+      `${code}: changelog link`,
+    );
+  }
+});
+
 test('the stylesheet wraps long translations and collapses the nav', () => {
   const css = read(join(out, 'assets', 'styles.css'));
   assert.ok(css.includes('overflow-wrap: break-word'));

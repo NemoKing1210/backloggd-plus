@@ -1,0 +1,36 @@
+---
+layout: layouts/base.njk
+pageType: updates
+pagination:
+  data: site.locales
+  size: 1
+  alias: locale
+permalink: "/{{ locale }}/updates/index.html"
+---
+{% set t = locales[locale] %}
+{% set page = updates[locale] %}
+<div class="container updates-page">
+  <header class="updates-page__head">
+    <h1>{{ page.title }}</h1>
+    <p class="updates-page__hint">{{ page.hint }}</p>
+  </header>
+  <div class="updates-page__list">
+    {% for release in page.releases %}
+    <section class="updates-release{% if release.latest %} updates-release--latest{% endif %}">
+      <header class="updates-release__head">
+        <h2 class="updates-release__ver">v{{ release.version }}</h2>
+        <time class="updates-release__date" datetime="{{ release.date }}" data-date="{{ release.date }}">{{ release.date }}</time>
+      </header>
+      {% for group in release.groups %}
+      <h3 class="updates-release__group">{{ group.title }}</h3>
+      <ul class="updates-release__items">
+        {% for item in group.items %}
+        <li class="updates-release__item">{{ item | safe }}</li>
+        {% endfor %}
+      </ul>
+      {% endfor %}
+    </section>
+    {% endfor %}
+  </div>
+  <a class="updates-page__link" href="{{ site.changelogUrl }}">{{ page.changelog }} →</a>
+</div>
