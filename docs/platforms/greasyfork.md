@@ -4,6 +4,8 @@ Userscript that extends [Backloggd](https://www.backloggd.com) with extra game i
 
 > **Note:** This catalog page may lag behind GitHub. For the newest build, prefer the [GitHub raw install URL](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js). The script’s `@updateURL` / `@downloadURL` also point at GitHub `main`.
 
+> **Which build?** This listing publishes the readable, unminified `backloggd-plus.user.js`. The GitHub release also ships a compact [`backloggd-plus.user.min.js`](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.min.js) mirror for local installs only. Both share `@name`, `@namespace` and `@version`, so installing one replaces the other.
+
 > **Status:** early. Backloggd enrichment + list badges + Steam / SteamDB → Backloggd buttons.
 
 **Links**

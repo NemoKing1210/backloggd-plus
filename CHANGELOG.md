@@ -5,6 +5,18 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.1] - 2026-12-14
+
+### Added
+
+- **Minified mirror**: `backloggd-plus.user.min.js` keeps the compact Terser build for local installs. It carries its own `@updateURL` / `@downloadURL` and the same `@name` / `@namespace` / `@version` as the readable build, so installing one replaces the other. Never upload it to Greasy Fork
+
+### Changed
+
+- The default `backloggd-plus.user.js` build is now readable — bundled but not minified — so Greasy Fork's readable-code rule is satisfied. The plugin's single inline-CSS string is split into rule-sized chunks so no generated line looks minified; the CSS bytes are unchanged
+- `npm run build` now runs two Vite passes (readable, then `--mode min`) and copies all three artifacts to the repository root; CI uploads the minified mirror too
+- `verify:artifacts` now checks the pair: readable longest line < 5000 chars, under the 2 MB Greasy Fork limit, minified longest line > 5000 chars and smaller file, matching `@name` / `@namespace` / `@version`, and per-file update/download URLs
+
 ## [0.9.0] - 2026-12-14
 
 ### Added

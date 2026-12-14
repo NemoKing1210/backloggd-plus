@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 [Backloggd](https://www.backloggd.com) を拡張するユーザースクリプトです。追加のゲーム情報、よりリッチな UI、QoL の改善を、サイトを離れずに提供します。
 
@@ -17,7 +17,7 @@
 
 > **注意:** Greasy Fork / ScriptCat のカタログページはこのリポジトリより遅れることがあります。すべてのリリースをすぐに反映できるわけではありません。申し訳ありません。最新版は [GitHub の raw インストール URL](#クイックインストール) を優先してください（またはリポジトリをクローンして `npm run build` を実行）。スクリプトの `@updateURL` / `@downloadURL` も GitHub の `main` を指しています。
 
-> **ステータス:** 早期（`0.9.0`）。Backloggd の情報拡充 + リストのバッジ + Steam / SteamDB → Backloggd ボタン。
+> **ステータス:** 早期（`0.9.1`）。Backloggd の情報拡充 + リストのバッジ + Steam / SteamDB → Backloggd ボタン。
 
 ## スクリーンショット
 
@@ -46,6 +46,8 @@ https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plu
 [![Install](https://img.shields.io/badge/⬇_Install-GitHub_raw-1a1d24?style=for-the-badge&labelColor=7c5cff)](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js)
 [![Install on Greasy Fork](https://img.shields.io/badge/⬇_Install-Greasy_Fork-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![Install on ScriptCat](https://img.shields.io/badge/⬇_Install-ScriptCat-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
+
+> **どちらをインストール？** 上の GitHub インストール URL は、読みやすい未圧縮のスクリプトを配信します。ローカル用にコンパクトな [`backloggd-plus.user.min.js`](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.min.js) ミラーも公開しています。どちらも `@name`、`@namespace`、`@version` が同じため、一方をインストールするともう一方が置き換わります。Greasy Fork には読みやすい方を使ってください。
 
 ### URL からインストール（マネージャーのダッシュボード）
 

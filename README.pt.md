@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 Um userscript que amplia o [Backloggd](https://www.backloggd.com) com informações extras de jogos, uma interface mais rica e melhorias de qualidade de vida — sem sair do site.
 
@@ -17,7 +17,7 @@ Também listado no [Greasy Fork](https://greasyfork.org/ru/scripts/587296-backlo
 
 > **Nota:** as páginas de catálogo no Greasy Fork / ScriptCat podem ficar atrás deste repositório — nem sempre consigo publicar cada versão lá na hora. Desculpe. Para a compilação mais recente, prefira a [URL de instalação raw do GitHub](#instalação-rápida) (ou clone o repositório e rode `npm run build`). O `@updateURL` / `@downloadURL` do script também apontam para a `main` no GitHub.
 
-> **Status:** inicial (`0.9.0`). Enriquecimento do Backloggd + badges nas listas + botões Steam / SteamDB → Backloggd.
+> **Status:** inicial (`0.9.1`). Enriquecimento do Backloggd + badges nas listas + botões Steam / SteamDB → Backloggd.
 
 ## Capturas de tela
 
@@ -46,6 +46,8 @@ https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plu
 [![Install](https://img.shields.io/badge/⬇_Install-GitHub_raw-1a1d24?style=for-the-badge&labelColor=7c5cff)](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js)
 [![Install on Greasy Fork](https://img.shields.io/badge/⬇_Install-Greasy_Fork-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![Install on ScriptCat](https://img.shields.io/badge/⬇_Install-ScriptCat-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
+
+> **Qual build usar?** A URL de instalação do GitHub acima entrega o script legível, sem minificação. Também publicamos um espelho compacto [`backloggd-plus.user.min.js`](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.min.js) para instalações locais. Ambos compartilham `@name`, `@namespace` e `@version`, então instalar um substitui o outro — use o build legível no Greasy Fork.
 
 ### Instalar por URL (painel do gerenciador)
 

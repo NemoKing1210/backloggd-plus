@@ -16,7 +16,7 @@ For contribution guidelines, see [CONTRIBUTING.md](CONTRIBUTING.md). Agent-orien
 npm install
 npm run dev      # Vite serve — open/install the generated "dev:" userscript
 npm test         # Node built-in test runner — pure helpers only
-npm run build    # Production → dist/ + copy to repo root
+npm run build    # Readable + minified bundles → dist/ + copy to repo root
 npm run ci       # tests + build + verify committed artifacts (same as GitHub Actions)
 ```
 
@@ -24,22 +24,34 @@ npm run ci       # tests + build + verify committed artifacts (same as GitHub Ac
 |--------|---------|
 | `npm run dev` | Vite + vite-plugin-monkey; installable userscript prefixed with `dev:` |
 | `npm test` | `node --test` over `tests/**/*.test.js` (settings normalization, dock geometry, settings-domain classifier) |
-| `npm run build` | Production bundle → `dist/`, then copy to root install artifacts |
+| `npm run build` | Readable bundle + minified mirror → `dist/`, then copy all install artifacts to the repo root |
 | `npm run ci` | `npm test` + `build` + verify `dist` ↔ root artifacts (set `CI=true` or pass `--git` for freshness vs HEAD) |
+
+### Build artifacts
+
+`npm run build` runs Vite twice and copies three files to the repository root:
+
+| Pass | Output | Minified | Purpose |
+|------|--------|----------|---------|
+| `vite build` | `backloggd-plus.user.js` | No | Readable, bundled script for Greasy Fork / ScriptCat and the GitHub raw install URL |
+| `vite build --mode min` | `backloggd-plus.user.min.js` | Yes (Terser) | Compact mirror for local installs; not published on Greasy Fork |
+| first pass only | `backloggd-plus.meta.js` | — | Metadata mirror for update checks |
+
+Greasy Fork allows bundling but rejects minified code, so the default artifact keeps whitespace and identifier names. Its only generated long line — vite-plugin-monkey's single inline-CSS string — is split into rule-sized chunks by a small build plugin; the CSS bytes are unchanged. The min pass writes its own `@updateURL` / `@downloadURL` and emits no `.meta.js`, so both full builds keep identical `@name` / `@namespace` / `@version` and installing one replaces the other.
 
 ## Local workflow
 
 1. Edit source under [`src/`](src/) (entry: [`src/main.js`](src/main.js)).
 2. Userscript metadata (`@match`, `@connect`, localized `@name` / `@description`, …) lives in [`vite.config.js`](vite.config.js) — not in the built files.
 3. Version is `package.json` → header `@version` and in-script `SCRIPT_VERSION`.
-4. After changes that should ship, run `npm run build` and commit the regenerated root `backloggd-plus.user.js` / `backloggd-plus.meta.js`.
+4. After changes that should ship, run `npm run build` and commit the regenerated root `backloggd-plus.user.js` / `backloggd-plus.user.min.js` / `backloggd-plus.meta.js`.
 5. Pull requests run [CI](.github/workflows/ci.yml), which fails if those files are out of date.
 
 ### Notes
 
 - **`npm run dev`:** install the served userscript once in your manager; HMR applies while the server runs.
-- **Built file:** after `npm run build`, you can install the root `backloggd-plus.user.js` (Violentmonkey **Track local file** works on that artifact).
-- Do **not** hand-edit committed `.user.js` / `.meta.js`.
+- **Built files:** after `npm run build`, you can install the root `backloggd-plus.user.js` (readable) or `backloggd-plus.user.min.js` (compact); Violentmonkey **Track local file** works on either. Both carry the same `@name` / `@namespace` / `@version`, so installing one replaces the other.
+- Do **not** hand-edit committed `.user.js` / `.user.min.js` / `.meta.js`.
 - Do **not** commit localhost `@updateURL` / `@downloadURL` values.
 
 ### Configuration
@@ -86,8 +98,9 @@ backloggd-plus/
 ├── docs/screenshots/        # README preview images
 ├── package.json             # Version + npm scripts
 ├── vite.config.js           # Vite + vite-plugin-monkey metadata
-├── backloggd-plus.user.js   # Built installable userscript (committed)
-├── backloggd-plus.meta.js   # Built metadata companion (committed)
+├── backloggd-plus.user.js       # Built readable userscript (committed)
+├── backloggd-plus.user.min.js   # Built minified mirror (committed)
+├── backloggd-plus.meta.js       # Built metadata companion (committed)
 ├── README.md
 ├── DEVELOPMENT.md
 ├── CONTRIBUTING.md
@@ -98,8 +111,9 @@ backloggd-plus/
 | File | Purpose |
 |------|---------|
 | `src/` | Source of truth for script logic (modules) |
-| `backloggd-plus.user.js` | Full script served at `@downloadURL` / `@updateURL` (build output) |
-| `backloggd-plus.meta.js` | Lightweight metadata mirror; managers may fetch it for update checks |
+| `backloggd-plus.user.js` | Readable full script served at `@downloadURL` / `@updateURL`; the file to publish on Greasy Fork / ScriptCat (build output) |
+| `backloggd-plus.user.min.js` | Minified mirror with its own `@downloadURL` / `@updateURL`; for local installs only — never upload it to Greasy Fork |
+| `backloggd-plus.meta.js` | Lightweight metadata mirror for the readable build; managers may fetch it for update checks |
 
 ## Script metadata
 
@@ -109,7 +123,7 @@ Key `// ==UserScript==` fields used by managers (declared in `vite.config.js`):
 |-------|-------|
 | `@namespace` | `https://github.com/NemoKing1210/backloggd-plus` |
 | `@version` | Semantic version (must be bumped on every release) |
-| `@updateURL` / `@downloadURL` | Raw GitHub URL of `backloggd-plus.user.js` |
+| `@updateURL` / `@downloadURL` | Raw GitHub URL of the artifact itself: `backloggd-plus.user.js` or `backloggd-plus.user.min.js` |
 | `@homepageURL` | This repository |
 | `@supportURL` | GitHub Issues |
 | `@license` | MIT |
@@ -133,7 +147,7 @@ Localized `@name` and `@description` tags are provided for en, ru, zh-CN, es, pt
 ## Releases
 
 1. Bump `version` in [`package.json`](package.json) (single source of truth for `@version` and `SCRIPT_VERSION`).
-2. Run `npm run build` to regenerate root `backloggd-plus.user.js` / `.meta.js`.
+2. Run `npm run build` to regenerate root `backloggd-plus.user.js` / `.user.min.js` / `.meta.js`.
 3. Add a Keep a Changelog entry in [`CHANGELOG.md`](CHANGELOG.md).
 4. Update the README version badge / docs if they mention the version or new behavior.
 5. Push to `main` (or create a GitHub Release).

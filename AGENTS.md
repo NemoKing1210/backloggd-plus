@@ -15,12 +15,12 @@ Catalog mirrors may lag behind `main`; GitHub raw / `@updateURL` is the source o
 Built with [Vite](https://vitejs.dev/) + [vite-plugin-monkey](https://github.com/lisonge/vite-plugin-monkey).
 
 - **Source:** `src/main.js`
-- **Canonical install artifacts (committed):** `backloggd-plus.user.js`, `backloggd-plus.meta.js` (also `@downloadURL` / `@updateURL`)
+- **Canonical install artifacts (committed):** `backloggd-plus.user.js` (readable — the file to publish on Greasy Fork / ScriptCat), `backloggd-plus.user.min.js` (minified mirror for local installs, never uploaded to Greasy Fork), `backloggd-plus.meta.js` (metadata mirror for the readable build; also `@downloadURL` / `@updateURL`)
 - **Version source of truth:** `package.json` `version` (userscript header + `SCRIPT_VERSION`)
 - **Docs:** `README.md` (English, canonical) and localized `README.<locale>.md` (`ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl`), `DEVELOPMENT.md`, `CONTRIBUTING.md`, `CHANGELOG.md` (Keep a Changelog + SemVer), `TODO.md` (task backlog + workflow), `docs/screenshots/`, `docs/platforms/` (Greasy Fork / ScriptCat listing copy)
 - **License:** MIT
 
-Edit source under `src/`, then run `npm run build` to refresh the root install files. Do not hand-edit the built `.user.js` / `.meta.js`.
+Edit source under `src/`, then run `npm run build` to refresh the root install files. Do not hand-edit the built `.user.js` / `.user.min.js` / `.meta.js`.
 
 When user-facing README content changes (features, screenshots, status, supported pages, install/update notes, contributors, affiliation), keep `docs/platforms/greasyfork.md` and `docs/platforms/scriptcat.md` in sync — those files are the paste-ready Additional info for the catalog listings — and update the localized `README.<locale>.md` files too. Prefer absolute GitHub/`raw.githubusercontent.com` URLs in README and platform docs so images and links work outside the repo.
 
@@ -51,8 +51,9 @@ backloggd-plus/
 │   ├── workflows/ci.yml     # Build + verify committed artifacts
 │   └── dependabot.yml
 ├── dist/                    # Vite output (gitignored)
-├── backloggd-plus.user.js   # Built installable userscript
-├── backloggd-plus.meta.js   # Built metadata-only mirror for update checks
+├── backloggd-plus.user.js       # Built readable userscript (committed, Greasy Fork)
+├── backloggd-plus.user.min.js   # Built minified mirror (committed, local installs)
+├── backloggd-plus.meta.js       # Built metadata-only mirror for update checks
 ├── package.json
 ├── vite.config.js
 ├── README.md                # User-facing install + features (English)
@@ -94,8 +95,9 @@ Keep rate limits polite: cache TTLs, request dedupe (`inflight`), debounce on DO
 - Do not expand `@connect` or `@grant` beyond what is needed (declare in `vite.config.js` `userscript`; grants also auto-detected from `$` imports).
 - Userscript metadata lives in `vite.config.js` — not hand-written in built files.
 - Do not commit localhost `@updateURL` / `@downloadURL` values.
-- After changing source or metadata, run `npm run build` so root `.user.js` / `.meta.js` stay in sync.
-- Production builds minify JS/CSS (`vite.config.js` → terser); edit `src/` for readable code, not the committed bundle.
+- After changing source or metadata, run `npm run build` so root `.user.js` / `.user.min.js` / `.meta.js` stay in sync.
+- `npm run build` runs Vite twice: the default pass is bundled but **not minified** (Greasy Fork rejects minified code), and `--mode min` produces `backloggd-plus.user.min.js` with Terser. The readable pass also splits the plugin's single inline-CSS string into rule-sized chunks so no generated line looks minified; the min pass leaves it alone. Edit `src/` for readable code, not the committed bundles.
+- `backloggd-plus.user.js` is the file for Greasy Fork / ScriptCat. Never upload `.user.min.js` there: both builds share `@name` / `@namespace` / `@version`, so installing one replaces the other.
 
 ## Task workflow (`TODO.md`)
 
@@ -115,7 +117,7 @@ Keep rate limits polite: cache TTLs, request dedupe (`inflight`), debounce on DO
 When shipping a user-visible change:
 
 1. Bump `version` in `package.json` (single source of truth for `@version` and `SCRIPT_VERSION`).
-2. Run `npm run build` to regenerate `backloggd-plus.user.js` and `backloggd-plus.meta.js`.
+2. Run `npm run build` to regenerate `backloggd-plus.user.js`, `backloggd-plus.user.min.js`, and `backloggd-plus.meta.js`.
 3. Add a Keep a Changelog entry in `CHANGELOG.md`.
 4. Update README version badge / docs if they mention the version or new behavior.
 5. If README user-facing copy changed, update `docs/platforms/greasyfork.md` and `docs/platforms/scriptcat.md` to match.
@@ -133,7 +135,8 @@ UI locales: `en`, `ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl` (plus `au
 
 ## Do not
 
-- Hand-edit committed `backloggd-plus.user.js` / `backloggd-plus.meta.js` (always rebuild).
+- Hand-edit committed `backloggd-plus.user.js` / `backloggd-plus.user.min.js` / `backloggd-plus.meta.js` (always rebuild).
+- Publish `backloggd-plus.user.min.js` on Greasy Fork, or minify the readable artifact by hand (Greasy Fork requires readable code).
 - Add TypeScript or a frontend framework unless explicitly requested.
 - Imply affiliation with Backloggd in docs or UI copy.
 - Break Backloggd’s native navigation, forms, or list/infinite-scroll behavior.
@@ -146,10 +149,10 @@ UI locales: `en`, `ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl` (plus `au
 npm install
 npm run dev      # Vite serve — install the generated server userscript (prefix "dev:")
 npm test         # Node built-in runner — pure helpers only, no new dependencies
-npm run build    # Production bundle → dist/ + copy to repo root
+npm run build    # Readable + minified bundles → dist/ + copy to repo root
 npm run ci       # tests + build + verify committed artifacts match (same as GitHub Actions)
 ```
 
-- **Violentmonkey / Tampermonkey / ScriptCat:** install from the Vite open URL during `npm run dev`, or from the built root `backloggd-plus.user.js` after `npm run build`.
+- **Violentmonkey / Tampermonkey / ScriptCat:** install from the Vite open URL during `npm run dev`, or from the built root `backloggd-plus.user.js` (readable) / `backloggd-plus.user.min.js` (compact) after `npm run build`.
 - Do not commit temporary localhost `@updateURL` / `@downloadURL` values.
-- CI (`.github/workflows/ci.yml`) runs `npm ci` → `npm run ci` on pushes/PRs to `main` (`CI=true` enables the git freshness check). If it fails, rebuild and commit the root `.user.js` / `.meta.js`. Locally, `npm run ci` checks `dist` ↔ root; pass `--git` to `verify:artifacts` (or set `CI=true`) to also require a clean working tree vs HEAD.
+- CI (`.github/workflows/ci.yml`) runs `npm ci` → `npm run ci` on pushes/PRs to `main` (`CI=true` enables the git freshness check). If it fails, rebuild and commit the root `.user.js` / `.user.min.js` / `.meta.js`. Locally, `npm run ci` checks `dist` ↔ root; pass `--git` to `verify:artifacts` (or set `CI=true`) to also require a clean working tree vs HEAD. `verify:artifacts` also rejects a readable build with any line ≥ 5000 chars (minification), a readable build over Greasy Fork's 2 MB limit, a min build that is not smaller, mismatched `@name` / `@namespace` / `@version`, and per-file `@updateURL` / `@downloadURL`.

@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 一个扩展 [Backloggd](https://www.backloggd.com) 的用户脚本：添加额外的游戏信息、更丰富的界面和体验改进——无需离开网站。
 
@@ -17,7 +17,7 @@
 
 > **注意：** Greasy Fork / ScriptCat 上的目录页面可能落后于本仓库——并非每次发布都能立刻同步过去，抱歉。要获取最新版本，请优先使用 [GitHub raw 安装地址](#快速安装)（或克隆仓库后运行 `npm run build`）。脚本的 `@updateURL` / `@downloadURL` 也指向 GitHub 的 `main` 分支。
 
-> **状态：** 早期（`0.9.0`）。Backloggd 信息增强 + 列表徽章 + Steam / SteamDB → Backloggd 按钮。
+> **状态：** 早期（`0.9.1`）。Backloggd 信息增强 + 列表徽章 + Steam / SteamDB → Backloggd 按钮。
 
 ## 截图
 
@@ -46,6 +46,8 @@ https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plu
 [![Install](https://img.shields.io/badge/⬇_Install-GitHub_raw-1a1d24?style=for-the-badge&labelColor=7c5cff)](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js)
 [![Install on Greasy Fork](https://img.shields.io/badge/⬇_Install-Greasy_Fork-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![Install on ScriptCat](https://img.shields.io/badge/⬇_Install-ScriptCat-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
+
+> **选择哪个版本？** 上面的 GitHub 安装地址提供可读、未压缩的脚本。另有一个精简的 [`backloggd-plus.user.min.js`](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.min.js) 镜像供本地安装。两者共享 `@name`、`@namespace` 和 `@version`，因此安装其中一个会替换另一个——Greasy Fork 请使用可读版本。
 
 ### 通过 URL 安装（管理器面板）
 

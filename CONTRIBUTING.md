@@ -19,7 +19,7 @@ Thanks for your interest in improving Backloggd Plus.
 ## Pull requests
 
 1. Fork the repo and create a branch from `main`.
-2. Edit source under `src/` (and `vite.config.js` for userscript metadata). Do **not** hand-edit root `backloggd-plus.user.js` / `.meta.js`.
+2. Edit source under `src/` (and `vite.config.js` for userscript metadata). Do **not** hand-edit root `backloggd-plus.user.js` / `backloggd-plus.user.min.js` / `.meta.js`.
 3. Run `npm run build` so committed install artifacts stay in sync.
 4. Run `npm run ci` locally when practical (same checks as GitHub Actions).
 5. Keep PRs focused: one concern per PR when possible.
@@ -27,7 +27,7 @@ Thanks for your interest in improving Backloggd Plus.
 
 ### What CI checks
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `npm ci` → `npm run ci`. It fails if `dist/` and the root `.user.js` / `.meta.js` are out of sync.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `npm ci` → `npm run ci`. It fails if `dist/` and the root `.user.js` / `.user.min.js` / `.meta.js` are out of sync. It also checks that the readable build is not minified and stays under Greasy Fork's 2 MB limit, that the minified mirror is smaller, and that both headers share `@name` / `@namespace` / `@version` with per-file update URLs.
 
 ## Conventions
 

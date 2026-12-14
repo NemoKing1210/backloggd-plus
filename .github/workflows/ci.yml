@@ -43,6 +43,7 @@ jobs:
           name: backloggd-plus-${{ github.sha }}
           path: |
             dist/backloggd-plus.user.js
+            dist/backloggd-plus.user.min.js
             dist/backloggd-plus.meta.js
           if-no-files-found: ignore
           retention-days: 14
