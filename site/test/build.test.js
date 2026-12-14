@@ -107,6 +107,52 @@ test('the feature bento has seven tappable cards and one wide card', () => {
   }
 });
 
+test('the screenshot gallery is a lightbox with captions over the images', () => {
+  const files = [
+    ['settings-panel.png', 1060, 1020],
+    ['game-page-steam.png', 880, 670],
+    ['game-page-stats.png', 880, 930],
+    ['settings-search.png', 1060, 1020],
+    ['quick-links.png', 880, 125],
+  ];
+  for (const [file, width, height] of files) {
+    assert.ok(
+      existsSync(join(out, 'assets', 'screenshots', file)),
+      `${file} copied into the build`,
+    );
+  }
+  for (const code of CODES) {
+    const html = read(join(out, code, 'index.html'));
+    const copy = localeJson(code);
+    for (const [file, width, height] of files) {
+      const src = `/backloggd-plus/assets/screenshots/${file}`;
+      assert.ok(html.includes(`data-lightbox-src="${src}"`), `${code}: ${file} opens`);
+      assert.ok(html.includes(`src="${src}"`), `${code}: ${file} image`);
+      assert.ok(html.includes(`width="${width}"`), `${code}: ${file} width`);
+      assert.ok(html.includes(`height="${height}"`), `${code}: ${file} height`);
+      assert.ok(html.includes('class="shot__frame"'), `${code}: framed tile`);
+    }
+    assert.equal((html.match(/class="shot__frame"/g) || []).length, 5, `${code}: five tiles`);
+    for (const item of Object.values(copy.landing.shots)) {
+      if (typeof item !== 'object') continue;
+      assert.ok(decodeEntities(html).includes(item.caption), `${code}: caption`);
+      assert.ok(html.includes(item.alt), `${code}: alt`);
+      assert.ok(decodeEntities(html).includes(item.tag), `${code}: tag`);
+    }
+    assert.ok(html.includes('data-lightbox hidden'), `${code}: hidden lightbox`);
+    assert.ok(html.includes('data-lightbox-image'), `${code}: lightbox image`);
+    assert.ok(
+      html.includes(`data-lightbox-close aria-label="${copy.landing.shots.close}"`),
+      `${code}: labeled close`,
+    );
+    assert.ok(
+      decodeEntities(html).includes(copy.landing.shots.hint),
+      `${code}: hint`,
+    );
+    assert.ok(html.includes('loading="lazy"'), `${code}: lazy images`);
+  }
+});
+
 test('the stylesheet wraps long translations and collapses the nav', () => {
   const css = read(join(out, 'assets', 'styles.css'));
   assert.ok(css.includes('overflow-wrap: break-word'));

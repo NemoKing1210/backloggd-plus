@@ -54,3 +54,42 @@ permalink: "/{{ locale }}/index.html"
     </div>
   </div>
 </section>
+
+<section id="screenshots" class="section section--muted">
+  <div class="container">
+    <h2>{{ t.landing.shots.title }}</h2>
+    <p class="section__lead">{{ t.landing.shots.lead }}</p>
+    <div class="shots">
+      {% set images = [
+        { key: 'settingsPanel', cls: 'settings-panel', src: 'settings-panel.png', w: 1060, h: 1020 },
+        { key: 'gamePageSteam', cls: 'game-page-steam', src: 'game-page-steam.png', w: 880, h: 670 },
+        { key: 'gamePageStats', cls: 'game-page-stats', src: 'game-page-stats.png', w: 880, h: 930 },
+        { key: 'settingsSearch', cls: 'settings-search', src: 'settings-search.png', w: 1060, h: 1020 },
+        { key: 'quickLinks', cls: 'quick-links', src: 'quick-links.png', w: 880, h: 125 }
+      ] %}
+      {% for image in images %}
+      {% set copy = t.landing.shots[image.key] %}
+      {% set src = ('/assets/screenshots/' ~ image.src) | url %}
+      <figure class="shot shot--{{ image.cls }}">
+        <a class="shot__frame" href="{{ src }}" data-lightbox-src="{{ src }}" data-lightbox-caption="{{ copy.caption }}">
+          <img src="{{ src }}" width="{{ image.w }}" height="{{ image.h }}" alt="{{ copy.alt }}" loading="lazy">
+          <figcaption class="shot__caption">
+            <span class="shot__tag">{{ copy.tag }}</span>
+            <span class="shot__text">{{ copy.caption }}</span>
+            <span class="shot__zoom" aria-hidden="true">{{ icon('expand') }}</span>
+          </figcaption>
+        </a>
+      </figure>
+      {% endfor %}
+    </div>
+    <p class="shots__hint">{{ t.landing.shots.hint }}</p>
+  </div>
+</section>
+
+<div class="lightbox" data-lightbox hidden>
+  <button class="lightbox__close" type="button" data-lightbox-close aria-label="{{ t.landing.shots.close }}">{{ icon('close') }}</button>
+  <figure class="lightbox__figure">
+    <img data-lightbox-image src="" alt="">
+    <figcaption class="lightbox__caption" data-lightbox-text></figcaption>
+  </figure>
+</div>
