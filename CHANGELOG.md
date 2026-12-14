@@ -5,6 +5,26 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.9.0] - 2026-12-14
+
+### Added
+
+- **Pinned preview boards**: the decorative board at the top of each settings tab now sticks to the top of the scrolling panel while the list moves under it, and every board has a chevron that collapses it to a slim bar. The collapsed state is remembered per board, so a long tab can keep its miniature or hide it for more room
+- **Page spotlight**: hovering or focusing a setting highlights the real page block it controls. When that setting currently hides the block, the block is temporarily revealed through the live-preview pipeline and restored when the pointer or focus leaves; a draft edit made during the peek always wins over the restore. Covered settings include home-page blocks, game rows and their sub-parts, cover badges, profile chrome, translation buttons, links, and the Plus button
+- Card badge processing is capped to six covers during a spotlight peek, and automatic review translation stays off during a reveal
+
+## [0.8.3] - 2026-12-14
+
+### Changed
+
+- The Cache and Debug tabs no longer show a decorative preview board: neither has a page-level block to preview. About, Cache and Debug are now the only tabs without a board; the other six keep theirs
+
+## [0.8.2] - 2026-12-14
+
+### Changed
+
+- The settings rail opens 720 px wide by default (was 480 px). A width the user picks with the resizer is still remembered; on smaller windows the rail keeps yielding to the 760 px page minimum
+
 ## [0.8.1] - 2026-12-14
 
 ### Fixed

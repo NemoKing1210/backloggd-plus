@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.8.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 一个扩展 [Backloggd](https://www.backloggd.com) 的用户脚本：添加额外的游戏信息、更丰富的界面和体验改进——无需离开网站。
 
@@ -17,7 +17,7 @@
 
 > **注意：** Greasy Fork / ScriptCat 上的目录页面可能落后于本仓库——并非每次发布都能立刻同步过去，抱歉。要获取最新版本，请优先使用 [GitHub raw 安装地址](#快速安装)（或克隆仓库后运行 `npm run build`）。脚本的 `@updateURL` / `@downloadURL` 也指向 GitHub 的 `main` 分支。
 
-> **状态：** 早期（`0.8.1`）。Backloggd 信息增强 + 列表徽章 + Steam / SteamDB → Backloggd 按钮。
+> **状态：** 早期（`0.9.0`）。Backloggd 信息增强 + 列表徽章 + Steam / SteamDB → Backloggd 按钮。
 
 ## 截图
 
@@ -114,7 +114,8 @@ https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plu
 
 - 设置以右侧停靠面板打开，推开页面而不是遮住它：竖向图标选项卡、可调宽度 360–760 px（也支持键盘）、紧凑与全宽模式；宽度和上次的选项卡会被记住
 - 实时预览：修改会立即应用到页面。「取消」恢复已保存状态，「保存」无需刷新页面即可生效——唯一例外是站点语言，保存后会刷新页面
-- 预览面板：每个选项卡都有一幅 Backloggd 界面缩略图，随草稿变化，并高亮当前悬停或聚焦设置所控制的区域
+- 预览面板：固定在滚动面板顶部并可折叠，长选项卡中也能保持迷你界面可见；除“缓存”和“调试”外，每个选项卡都有一幅 Backloggd 界面缩略图，随草稿变化，并高亮当前悬停或聚焦设置所控制的区域
+- 页面高亮：悬停或聚焦某项设置时，会高亮页面上它真正控制的区块；若该设置会隐藏区块，则临时显示该区块，移开指针后恢复原状
 - 选项卡面板：通用 · 主页 · 资料 · 游戏页 · 游戏卡片 · 翻译 · 缓存 · 调试 · 关于
 - 设置搜索：在框中输入（或按 `/` / `Ctrl+K`）一次筛选所有选项卡——标签和提示中的匹配项会高亮，结果按选项卡分组，`Esc` 清除
 - 界面语言（自动或固定区域）

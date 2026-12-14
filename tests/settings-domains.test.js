@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   changedSettingKeys,
   classifySettingsDomains,
+  normalizeCollapsedTabs,
   translationOutputChanged,
 } from '../src/features/settings-domains.js';
 
@@ -54,4 +55,13 @@ test('translationOutputChanged tracks target locale and display mode', () => {
     false
   );
   assert.equal(translationOutputChanged(undefined, base), true);
+});
+
+test('normalizeCollapsedTabs keeps known board ids only', () => {
+  assert.deepEqual(
+    normalizeCollapsedTabs(['game', 'cache', 'game', 42, 'cards'], ['game', 'cards', 'home']),
+    ['game', 'cards']
+  );
+  assert.deepEqual(normalizeCollapsedTabs('nope', ['game']), []);
+  assert.deepEqual(normalizeCollapsedTabs(null, ['game']), []);
 });

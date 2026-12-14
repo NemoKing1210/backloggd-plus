@@ -1,18 +1,11 @@
-import { buildCacheMeterHtml } from '../cache.js';
 import { t } from '../state.js';
-import { escapeHtml } from '../utils/html.js';
+import { escapeAttr, escapeHtml } from '../utils/html.js';
+import { loadPreviewCollapsed, savePreviewCollapsed } from '../settings.js';
+import { normalizeCollapsedTabs } from './settings-domains.js';
+import { iconMarkup } from './settings-icons.js';
 
-/** Tabs that get a decorative preview board (About intentionally has none). */
-export const BOARD_TABS = [
-  'general',
-  'home',
-  'profile',
-  'game',
-  'cards',
-  'translate',
-  'cache',
-  'debug',
-];
+/** Tabs that get a decorative preview board (About, Cache and Debug have none). */
+export const BOARD_TABS = ['general', 'home', 'profile', 'game', 'cards', 'translate'];
 
 const HOME_ROW_KEYS = [
   'showHomeWidgets',
@@ -37,8 +30,18 @@ const HOME_LANDING_KEYS = [
   'showHomeShowcase',
 ];
 
+/** Collapsed board ids; loaded once per page, persisted on every toggle. */
+let collapsedTabs = null;
+function collapsedSet() {
+  if (!collapsedTabs) {
+    collapsedTabs = new Set(normalizeCollapsedTabs(loadPreviewCollapsed(), BOARD_TABS));
+  }
+  return collapsedTabs;
+}
+
 /**
- * A board is decorative (`aria-hidden`) and never receives pointer events.
+ * A board is decorative (`aria-hidden` stage) and never receives pointer events
+ * except on its bar, which carries the collapse toggle.
  * `update(draft)` redraws it from the draft; `sample(id)` outlines the part
  * controlled by the row currently hovered or focused.
  */
@@ -46,12 +49,44 @@ function makeBoard(tabId, build) {
   const node = document.createElement('section');
   node.className = 'blp-settings-preview';
   node.dataset.blpPreview = tabId;
-  node.setAttribute('aria-hidden', 'true');
+  const collapsed = collapsedSet().has(tabId);
+  const label = collapsed ? t.settingsPreviewExpand : t.settingsPreviewCollapse;
+  const stageId = `blp-preview-stage-${tabId}`;
   node.innerHTML = `
-    <span class="blp-settings-preview__label">${escapeHtml(t.settingsPreview)}</span>
-    ${build()}
-    <p class="blp-settings-preview__hint">${escapeHtml(t.settingsPreviewHint)}</p>
+    <div class="blp-settings-preview__bar">
+      <span class="blp-settings-preview__label">${escapeHtml(t.settingsPreview)}</span>
+      <button
+        type="button"
+        class="blp-settings-preview__toggle"
+        data-blp-preview-toggle
+        aria-expanded="${collapsed ? 'false' : 'true'}"
+        aria-controls="${escapeAttr(stageId)}"
+        aria-label="${escapeAttr(label)}"
+        title="${escapeAttr(label)}"
+      >${iconMarkup('chevron', 16)}</button>
+    </div>
+    <div class="blp-settings-preview__stage" id="${escapeAttr(stageId)}" aria-hidden="true">
+      ${build()}
+    </div>
+    <p class="blp-settings-preview__hint" aria-hidden="true">
+      ${escapeHtml(t.settingsPreviewHint)}
+      <span class="blp-settings-preview__spot-hint">${escapeHtml(t.settingsPreviewSpotlightHint)}</span>
+    </p>
   `;
+  node.classList.toggle('is-collapsed', collapsed);
+  const toggle = node.querySelector('[data-blp-preview-toggle]');
+  toggle?.addEventListener('click', () => {
+    const nextCollapsed = !node.classList.contains('is-collapsed');
+    node.classList.toggle('is-collapsed', nextCollapsed);
+    const set = collapsedSet();
+    if (nextCollapsed) set.add(tabId);
+    else set.delete(tabId);
+    savePreviewCollapsed([...set]);
+    toggle.setAttribute('aria-expanded', String(!nextCollapsed));
+    const nextLabel = nextCollapsed ? t.settingsPreviewExpand : t.settingsPreviewCollapse;
+    toggle.setAttribute('aria-label', nextLabel);
+    toggle.title = nextLabel;
+  });
   const board = {
     node,
     update() {},
@@ -323,37 +358,6 @@ function buildTranslate() {
   `);
 }
 
-function buildCache() {
-  return makeBoard('cache', () => `
-    <div class="blp-sp blp-sp--cache">
-      <div class="blp-sp-cache__meter">${buildCacheMeterHtml()}</div>
-      <div class="blp-sp-cache__hours" data-sample="cacheHours" data-cache-key="cacheHours">
-        <span>Cache for</span><strong>24 h</strong>
-      </div>
-      <div class="blp-sp-cache__sources">
-        ${['cacheGameData', 'cacheUserProfiles', 'cacheTranslations', 'cacheFx']
-          .map(
-            (key) =>
-              `<span class="blp-sp-cache__chip" data-sample="${key}" data-cache-key="${key}">${escapeHtml(t[key])}</span>`
-          )
-          .join('')}
-      </div>
-    </div>
-  `);
-}
-
-function buildDebug() {
-  return makeBoard('debug', () => `
-    <div class="blp-sp blp-sp--debug">
-      <div class="blp-sp-debug__row" data-sample="debugMode" data-debug-key="debugMode">
-        <span class="blp-sp-debug__hatch" aria-hidden="true"></span>
-        <span class="blp-sp-debug__label">Steam · owned · 9.99</span>
-        <span class="blp-sp-debug__badge">Mixed</span>
-      </div>
-    </div>
-  `);
-}
-
 function triggerLabel(value) {
   if (value === 'contextmenu') return 'Right-click';
   if (value === 'shiftclick') return 'Shift+click';
@@ -396,21 +400,6 @@ function updateTranslate(node, draft) {
   if (reviews) reviews.classList.toggle('is-off', draft.translateReviews === false);
 }
 
-function updateCache(node, draft) {
-  const hours = node.querySelector('[data-sample="cacheHours"] strong');
-  if (hours) hours.textContent = `${Number(draft.cacheHours) || 0} h`;
-  node.querySelectorAll('[data-cache-key]').forEach((el) => {
-    const key = el.getAttribute('data-cache-key');
-    if (key === 'cacheHours') return;
-    el.classList.toggle('is-off', draft[key] === false);
-  });
-}
-
-function updateDebug(node, draft) {
-  const root = node.querySelector('.blp-sp--debug');
-  if (root) root.classList.toggle('is-on', draft.debugMode === true);
-}
-
 /** Builder registry; tabs without an entry render no board. */
 const BUILDERS = {
   general: buildGeneral,
@@ -419,8 +408,6 @@ const BUILDERS = {
   game: buildGame,
   cards: buildCards,
   translate: buildTranslate,
-  cache: buildCache,
-  debug: buildDebug,
 };
 
 const UPDATERS = {
@@ -430,8 +417,6 @@ const UPDATERS = {
   game: (board, draft) => updateGame(board.node, draft),
   cards: (board, draft) => updateCards(board.node, draft),
   translate: (board, draft) => updateTranslate(board.node, draft),
-  cache: (board, draft) => updateCache(board.node, draft),
-  debug: (board, draft) => updateDebug(board.node, draft),
 };
 
 /** Create the board for one tab, or null when the tab has none yet. */

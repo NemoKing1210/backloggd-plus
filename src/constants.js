@@ -43,6 +43,7 @@ export const SETTINGS_KEY = 'blp_settings';
 /** Remembered dock width and last active settings tab (not part of backups). */
 export const SETTINGS_DOCK_KEY = 'blp_settings_dock_v1';
 export const SETTINGS_TAB_KEY = 'blp_settings_tab_v1';
+export const SETTINGS_PREVIEW_COLLAPSED_KEY = 'blp_settings_preview_collapsed_v1';
 export const CACHE_KEY = 'blp_cache_v1';
 export const CACHE_VERSION_KEY = 'blp_cache_script_version';
 export const STEAM_OVERRIDES_KEY = 'blp_steam_overrides';
@@ -102,6 +103,8 @@ export const GAME_PRELOAD_ROOT_MARGIN = '160px 0px';
 export const CACHE_HOURS_MAX = 168;
 /** Soft advisory budget for the settings meter (GM storage has no fixed quota). */
 export const CACHE_SOFT_LIMIT_BYTES = 5 * 1024 * 1024;
+/** Covers whose badges may fan out during one settings spotlight peek. */
+export const SPOTLIGHT_TARGET_CAP = 6;
 export const STEAM_SEARCH_URL = 'https://store.steampowered.com/api/storesearch/';
 export const STEAM_DETAILS_URL = 'https://store.steampowered.com/api/appdetails';
 export const STEAM_REVIEWS_URL = 'https://store.steampowered.com/appreviews';
@@ -299,3 +302,102 @@ export const DEFAULT_SETTINGS = {
   /** Display order of built-in keys + custom ids; missing entries are appended. */
   linkOrder: [],
 };
+
+/**
+ * Home page blocks that can be hidden from Settings → Home page.
+ * `token` is written to `html[data-blp-home-hidden]` (space-separated) and
+ * matched by the rules in styles/main.css; `selectors` point the settings
+ * spotlight at the same blocks on the live page.
+ */
+export const HOME_BLOCK_SETTINGS = [
+  {
+    key: 'showHomeWidgets',
+    token: 'widgets',
+    selectors: [
+      'main > .container > .row:has(.widget-slot-edit)',
+      'main > .container > .row:has(#widget-preview)',
+    ],
+  },
+  {
+    key: 'showHomePopularFriends',
+    token: 'popular-friends',
+    selectors: ['main > .container > .row:has(#popular-games-friends)'],
+  },
+  {
+    key: 'showHomeFriendsActivity',
+    token: 'friends-activity',
+    selectors: ['main > .container > .row:has(#friends-activity)'],
+  },
+  {
+    key: 'showHomeTrending',
+    token: 'trending',
+    selectors: ['main > .container > .row:has(#trending-games)'],
+  },
+  {
+    key: 'showHomeNews',
+    token: 'news',
+    selectors: ['main > .container > .row:has(.news-article-v2)'],
+  },
+  {
+    key: 'showHomeFriendReviews',
+    token: 'friend-reviews',
+    selectors: ['main > .container > .row:has(a[href^="/reviews/friends"])'],
+  },
+  {
+    key: 'showHomePopularReviews',
+    token: 'popular-reviews',
+    selectors: ['main > .container > .row:has(a[href^="/reviews/trending"])'],
+  },
+  {
+    key: 'showHomeFriendLists',
+    token: 'friend-lists',
+    selectors: ['main > .container > .row:has(a[href^="/lists/friends"])'],
+  },
+  {
+    key: 'showHomePopularLists',
+    token: 'popular-lists',
+    selectors: [
+      'main > .container > .row:has(.home-page-lists):not(:has(a[href^="/lists/friends"]))',
+    ],
+  },
+  {
+    key: 'showHomeComingSoon',
+    token: 'coming-soon',
+    selectors: ['main > .container > .row:has(#coming-soon) > .col-12.col-md-4:nth-child(1)'],
+  },
+  {
+    key: 'showHomeRecentlyAnticipated',
+    token: 'anticipated',
+    selectors: ['main > .container > .row:has(#coming-soon) > .col-12.col-md-4:nth-child(2)'],
+  },
+  {
+    key: 'showHomeSleeperHits',
+    token: 'sleeper',
+    selectors: ['main > .container > .row:has(#coming-soon) > .col-12.col-md-4:nth-child(3)'],
+  },
+  {
+    key: 'showHomePromoBanner',
+    token: 'promo',
+    selectors: ['main > .container > a.d-contents:has(.alert)'],
+  },
+  {
+    key: 'showHomeHero',
+    token: 'hero',
+    selectors: ['main > .container > #landing-welcome-banner'],
+  },
+  {
+    key: 'showHomeCoverMarquee',
+    token: 'marquee',
+    selectors: ['main > .container > #stats-game-banner'],
+  },
+  {
+    key: 'showHomeAbout',
+    token: 'about',
+    selectors: ['main > .container > #landing-about'],
+  },
+  {
+    key: 'showHomeShowcase',
+    token: 'showcase',
+    selectors: ['main > .container > .landing-feature-showcase'],
+  },
+];

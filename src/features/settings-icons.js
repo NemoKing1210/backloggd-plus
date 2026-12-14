@@ -27,6 +27,7 @@ const PATHS = {
   reset:
     '<path d="M4 10a8 8 0 1 1 2.3 7.1"/><path d="M4 4v6h6"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7"/>',
+  chevron: '<path d="m6 9 6 6 6-6"/>',
 };
 
 /** Markup string for template literals. */

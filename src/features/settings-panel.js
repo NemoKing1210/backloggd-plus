@@ -85,6 +85,7 @@ import {
 } from './settings-dock.js';
 import { PREVIEW_DEBOUNCE_MS, applyLiveSettings } from './settings-preview.js';
 import { changedSettingKeys } from './settings-domains.js';
+import { endSpotlight, markDraftApplied, spotlightSetting } from './settings-spotlight.js';
 import { queueToast, showToast } from './toast.js';
 
 /** The rail currently mounted in the document; survives Turbo body swaps. */
@@ -651,6 +652,7 @@ function setSwitchOn(btn, on) {
 
 function activateSettingsTab(root, tabId) {
   if (!SETTINGS_TABS.some((tab) => tab.id === tabId)) return;
+  endSpotlight();
   GM_setValue(SETTINGS_TAB_KEY, tabId);
   root.querySelectorAll('[data-blp-tab]').forEach((btn) => {
     const on = btn.getAttribute('data-blp-tab') === tabId;
@@ -1455,6 +1457,7 @@ export function openSettings(tabId) {
 
   const close = () => {
     if (dock.dataset.blpClosing === '1') return;
+    endSpotlight();
     dock.dataset.blpClosing = '1';
     dock.classList.remove('is-open');
     // Release the page as the rail slides out.
@@ -1494,6 +1497,7 @@ export function openSettings(tabId) {
     dialog.classList.toggle('is-compact', !full && width < DOCK_COMPACT);
     dialog.classList.toggle('is-full', full);
     rootEl.toggleAttribute('data-blp-dock-full', full);
+    if (full) endSpotlight();
     if (resizer) {
       resizer.setAttribute('aria-valuemin', String(DOCK_MIN));
       resizer.setAttribute('aria-valuemax', String(effectiveMax()));
@@ -1510,6 +1514,7 @@ export function openSettings(tabId) {
    */
   function keepOnTurbo() {
     if (liveDock !== dock) return;
+    endSpotlight();
     if (!document.contains(dock)) document.body.appendChild(dock);
     applyGeometry();
   }
@@ -1632,22 +1637,45 @@ export function openSettings(tabId) {
     });
     board?.sample(id);
   };
+  /** Row → registry key (and link id) for the real-page spotlight. */
+  const setSpotlight = (row) => {
+    if (!row) {
+      endSpotlight();
+      return;
+    }
+    const key =
+      row.getAttribute('data-blp-setting') || row.getAttribute('data-blp-sample') || '';
+    if (!key) {
+      endSpotlight();
+      return;
+    }
+    spotlightSetting(key, { linkId: row.getAttribute('data-blp-link-id') || '' });
+  };
+  const spotlightRow = (node) => node?.closest?.('[data-blp-sample], [data-blp-setting]') || null;
   dialog.addEventListener('pointerover', (e) => {
     const row = e.target?.closest?.('[data-blp-sample]');
     if (!row || row.contains(e.relatedTarget)) return;
     setSample(row.getAttribute('data-blp-sample'));
+    setSpotlight(spotlightRow(e.target));
   });
   dialog.addEventListener('pointerout', (e) => {
     const row = e.target?.closest?.('[data-blp-sample]');
     if (!row || row.contains(e.relatedTarget)) return;
     setSample(null);
+    setSpotlight(null);
   });
   dialog.addEventListener('focusin', (e) => {
     const row = e.target?.closest?.('[data-blp-sample]');
-    if (row) setSample(row.getAttribute('data-blp-sample'));
+    if (row) {
+      setSample(row.getAttribute('data-blp-sample'));
+      setSpotlight(spotlightRow(e.target));
+    }
   });
   dialog.addEventListener('focusout', (e) => {
-    if (e.target?.closest?.('[data-blp-sample]')) setSample(null);
+    if (e.target?.closest?.('[data-blp-sample]')) {
+      setSample(null);
+      setSpotlight(null);
+    }
   });
 
   // cancelDraft is declared below; wrap so the binding is read on click.
@@ -1863,6 +1891,8 @@ export function openSettings(tabId) {
 
   let previewTimer = 0;
   const applyDraftPreview = () => {
+    endSpotlight();
+    markDraftApplied();
     const uiLocaleChanged = lastPreview.uiLocale !== draft.uiLocale;
     applyLiveSettings(draft, lastPreview);
     lastPreview = snapshotSettings();
@@ -1888,6 +1918,10 @@ export function openSettings(tabId) {
   /** One entry point for every control change: sync, debounce, preview. */
   const onDraftChange = () => {
     if (dock.dataset.blpClosing === '1') return;
+    // End the peek first (restores the pre-reveal snapshot), then let the
+    // pending draft become the truth it must not be restored over.
+    endSpotlight();
+    markDraftApplied();
     syncDraftFromFields(dock, draft);
     updateFooterState();
     if (previewTimer) window.clearTimeout(previewTimer);
@@ -1905,6 +1939,7 @@ export function openSettings(tabId) {
 
   /** Rebuild every panel from the draft (Reset, and layout changes later). */
   const renderPanels = () => {
+    endSpotlight();
     const body = dock.querySelector('.blp-settings__body');
     if (!body) return;
     const activeId =
@@ -1944,6 +1979,7 @@ export function openSettings(tabId) {
       previewTimer = 0;
     }
     if (dock.dataset.blpClosing === '1') return;
+    endSpotlight();
     previewSettings(baseline);
     if (changedSettingKeys(lastPreview, baseline).length) {
       applyLiveSettings(baseline, lastPreview, { force: true });
@@ -2247,6 +2283,7 @@ export function openSettings(tabId) {
   });
 
   dock.querySelector('[data-blp-save]')?.addEventListener('click', () => {
+    endSpotlight();
     if (previewTimer) {
       window.clearTimeout(previewTimer);
       previewTimer = 0;

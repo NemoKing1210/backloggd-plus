@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.8.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 Un userscript qui enrichit [Backloggd](https://www.backloggd.com) avec des informations de jeu supplémentaires, une interface plus riche et des améliorations de confort — sans quitter le site.
 
@@ -17,7 +17,7 @@ Compatible avec [Tampermonkey](https://www.tampermonkey.net/), [Violentmonkey](h
 
 > **Remarque :** les pages des catalogues Greasy Fork / ScriptCat peuvent être en retard sur ce dépôt — je n'arrive pas toujours à y publier chaque version tout de suite. Désolé. Pour la version la plus récente, préférez l'[URL d'installation raw GitHub](#installation-rapide) (ou clonez le dépôt et lancez `npm run build`). Les `@updateURL` / `@downloadURL` du script pointent aussi vers `main` sur GitHub.
 
-> **Statut :** début (`0.8.1`). Enrichissement Backloggd + badges de listes + boutons Steam / SteamDB → Backloggd.
+> **Statut :** début (`0.9.0`). Enrichissement Backloggd + badges de listes + boutons Steam / SteamDB → Backloggd.
 
 ## Captures d'écran
 
@@ -114,7 +114,8 @@ Le script contient les métadonnées `@updateURL` et `@downloadURL` pointant ver
 
 - Panneau de réglages ancré à droite qui pousse la page au lieu de la recouvrir : onglets verticaux avec icônes, largeur réglable de 360 à 760 px (aussi au clavier), modes compact et pleine largeur ; la largeur et le dernier onglet sont mémorisés
 - Aperçu en direct : chaque modification s'applique à la page pendant l'édition. Annuler restaure l'état enregistré et Enregistrer persiste sans recharger ; la langue du site est la seule exception et recharge à l'enregistrement
-- Tableaux d'aperçu : chaque onglet affiche une miniature de l'interface Backloggd qui réagit au brouillon et souligne la partie contrôlée par le réglage survolé ou sélectionné
+- Tableaux d'aperçu : épinglés en haut du panneau défilant et repliables, pour que la miniature reste visible dans les onglets longs ; chaque onglet sauf Cache et Débogage affiche une miniature de l'interface Backloggd qui réagit au brouillon et souligne la partie contrôlée par le réglage survolé ou sélectionné
+- Mise en évidence sur la page : survoler ou sélectionner un réglage met en évidence le bloc réel qu'il contrôle ; si le réglage le masque, il apparaît le temps de l'aperçu puis retrouve son état au départ du curseur
 - Panneau à onglets : Général · Page d’accueil · Profil · Page jeu · Fiche jeu · Traduction · Cache · Débogage · À propos
 - Recherche dans les réglages : tapez dans le champ (ou appuyez sur `/` / `Ctrl+K`) pour filtrer tous les onglets d'un coup — les correspondances dans les libellés et aides sont surlignées, les résultats sont regroupés par onglet, `Esc` efface
 - Langue de l'interface (auto ou locale fixe)

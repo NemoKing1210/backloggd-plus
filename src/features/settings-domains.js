@@ -139,3 +139,20 @@ export function translationOutputChanged(previous, next) {
       JSON.stringify(after.translateDisplayMode)
   );
 }
+
+/**
+ * Keep the stored collapsed-board list usable: strings only, known ids only,
+ * deduped, original order preserved.
+ */
+export function normalizeCollapsedTabs(raw, known) {
+  const allowed = new Set(Array.isArray(known) ? known : []);
+  if (!Array.isArray(raw)) return [];
+  const seen = new Set();
+  const out = [];
+  for (const id of raw) {
+    if (typeof id !== 'string' || !allowed.has(id) || seen.has(id)) continue;
+    seen.add(id);
+    out.push(id);
+  }
+  return out;
+}

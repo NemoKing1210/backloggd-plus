@@ -12,6 +12,7 @@ import {
   CARD_STATE_ATTR,
   CARD_TITLE_ATTR,
   GAMESTATUS_SITE_BASE,
+  SPOTLIGHT_TARGET_CAP,
 } from '../constants.js';
 import { fmt } from '../i18n/index.js';
 import { settings, t } from '../state.js';
@@ -329,6 +330,10 @@ export function collectCardCovers() {
   return covers;
 }
 
+/** Cover badges processed during the current settings spotlight peek. */
+let spotlightRun = '';
+let spotlightProcessed = 0;
+
 export function scheduleCardBadges(force = false) {
   if (!settings.showCardBadges || !anyCardBadgeTypeEnabled()) {
     clearAllCardBadges();
@@ -345,6 +350,19 @@ export function scheduleCardBadges(force = false) {
           if (!entry.isIntersecting) continue;
           const cover = entry.target;
           cardObserver.unobserve(cover);
+          // A reveal fans out network work; keep it to a handful of covers.
+          const run = document.documentElement.getAttribute('data-blp-spotlight') || '';
+          if (run) {
+            if (run !== spotlightRun) {
+              spotlightRun = run;
+              spotlightProcessed = 0;
+            }
+            if (spotlightProcessed >= SPOTLIGHT_TARGET_CAP) continue;
+            spotlightProcessed += 1;
+          } else {
+            spotlightRun = '';
+            spotlightProcessed = 0;
+          }
           enrichGameCard(cover);
         }
       },

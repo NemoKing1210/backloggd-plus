@@ -10,7 +10,7 @@ export const DOCK_MIN = 360;
 /** Widest rail. */
 export const DOCK_MAX = 760;
 /** Width used before the user has dragged the rail. */
-export const DOCK_DEFAULT = 480;
+export const DOCK_DEFAULT = 720;
 /** Below this width the tab labels drop and the rail shows icons only. */
 export const DOCK_COMPACT = 460;
 /** Free strip kept between the page and the rail. */

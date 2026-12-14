@@ -1,33 +1,11 @@
+import { HOME_BLOCK_SETTINGS } from '../constants.js';
 import { settings } from '../state.js';
 
 const HIDE_ATTR = 'data-blp-hide-homepage-fuse';
 const HOME_ATTR = 'data-blp-home';
 const HOME_HIDDEN_ATTR = 'data-blp-home-hidden';
 
-/**
- * Home page blocks that can be hidden from Settings → Home page.
- * `token` is written to `html[data-blp-home-hidden]` (space-separated) and
- * matched by the rules in styles/main.css.
- */
-export const HOME_BLOCK_SETTINGS = [
-  { key: 'showHomeWidgets', token: 'widgets' },
-  { key: 'showHomePopularFriends', token: 'popular-friends' },
-  { key: 'showHomeFriendsActivity', token: 'friends-activity' },
-  { key: 'showHomeTrending', token: 'trending' },
-  { key: 'showHomeNews', token: 'news' },
-  { key: 'showHomeFriendReviews', token: 'friend-reviews' },
-  { key: 'showHomePopularReviews', token: 'popular-reviews' },
-  { key: 'showHomeFriendLists', token: 'friend-lists' },
-  { key: 'showHomePopularLists', token: 'popular-lists' },
-  { key: 'showHomeComingSoon', token: 'coming-soon' },
-  { key: 'showHomeRecentlyAnticipated', token: 'anticipated' },
-  { key: 'showHomeSleeperHits', token: 'sleeper' },
-  { key: 'showHomePromoBanner', token: 'promo' },
-  { key: 'showHomeHero', token: 'hero' },
-  { key: 'showHomeCoverMarquee', token: 'marquee' },
-  { key: 'showHomeAbout', token: 'about' },
-  { key: 'showHomeShowcase', token: 'showcase' },
-];
+export { HOME_BLOCK_SETTINGS };
 
 /** Backloggd's home page is only served at `/` (there is no `/home` route). */
 export function isHomePage() {

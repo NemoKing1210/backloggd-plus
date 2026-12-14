@@ -62,7 +62,9 @@ SPA navigations on Backloggd use Turbo events, `MutationObserver`, and an href p
 
 ### Settings rail
 
-Settings open in a docked right-hand rail (`src/features/settings-panel.js`) instead of a modal. The panel is driven by a detached draft snapshot (`state.js` → `previewSettings` / `snapshotSettings`); `features/settings-preview.js` (`applyLiveSettings`) pushes it onto the live page, gated by the pure classifier in `features/settings-domains.js` so only the affected subsystems re-render. Dock geometry and the remembered width/tab live in `features/settings-dock.js`; per-tab decorative boards in `features/settings-preview-boards.js`; icons in `features/settings-icons.js`; rail styles in `styles/settings-rail.css`. Site language is the only change that still requires a page reload.
+Settings open in a docked right-hand rail (`src/features/settings-panel.js`) instead of a modal. The panel is driven by a detached draft snapshot (`state.js` → `previewSettings` / `snapshotSettings`); `features/settings-preview.js` (`applyLiveSettings`) pushes it onto the live page, gated by the pure classifier in `features/settings-domains.js` so only the affected subsystems re-render. Dock geometry and the remembered width/tab live in `features/settings-dock.js`; per-tab decorative boards in `features/settings-preview-boards.js` (pinned and collapsible, with the collapsed list persisted in GM storage); icons in `features/settings-icons.js`; rail styles in `styles/settings-rail.css`.
+
+Hovering or focusing a setting also spotlights the matching page block: the pure registry in `features/settings-spotlight-targets.js` maps each key to page-scoped selectors plus the reveal override, and `features/settings-spotlight.js` highlights a visible target or temporarily forces a hidden one on through the same live-preview pipeline, restoring the captured snapshot on leave unless a draft edit superseded it. Site language is the only change that still requires a page reload.
 
 ## Repository layout
 

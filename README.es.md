@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.8.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 Un userscript que amplía [Backloggd](https://www.backloggd.com) con información extra de juegos, una interfaz más rica y mejoras de calidad de vida, sin salir del sitio.
 
@@ -17,7 +17,7 @@ También está publicado en [Greasy Fork](https://greasyfork.org/ru/scripts/5872
 
 > **Nota:** las páginas de catálogo de Greasy Fork / ScriptCat pueden ir por detrás de este repositorio: no siempre consigo publicar cada versión allí al momento. Disculpa las molestias. Para la compilación más reciente usa la [URL de instalación raw de GitHub](#instalación-rápida) (o clona el repo y ejecuta `npm run build`). Las etiquetas `@updateURL` / `@downloadURL` del script también apuntan a `main` en GitHub.
 
-> **Estado:** temprano (`0.8.1`). Enriquecimiento de Backloggd + insignias en listas + botones Steam / SteamDB → Backloggd.
+> **Estado:** temprano (`0.9.0`). Enriquecimiento de Backloggd + insignias en listas + botones Steam / SteamDB → Backloggd.
 
 ## Capturas
 
@@ -114,7 +114,8 @@ Pasos de publicación para mantenedores: consulta [DEVELOPMENT.md § Releases](h
 
 - Panel de ajustes acoplado a la derecha que empuja la página en lugar de taparla: pestañas verticales con iconos, ancho ajustable de 360–760 px (también con teclado), modos compacto y a pantalla completa; se recuerdan el ancho y la última pestaña
 - Vista previa en vivo: cada cambio se aplica a la página mientras editas. Cancelar restaura lo guardado y Guardar persiste sin recargar; el idioma del sitio es la única excepción y recarga al guardar
-- Tableros de vista previa: cada pestaña muestra una miniatura de la interfaz de Backloggd que reacciona al borrador y resalta la parte controlada por el ajuste que enfocas o sobre el que pasas el cursor
+- Tableros de vista previa: fijados arriba del panel desplazable y plegables, para que la miniatura siga visible en pestañas largas; todas las pestañas excepto Caché y Depuración muestran una miniatura de la interfaz de Backloggd que reacciona al borrador y resalta la parte controlada por el ajuste que enfocas o sobre el que pasas el cursor
+- Resaltado en la página: al pasar el cursor o enfocar un ajuste se resalta el bloque real que controla; si ese ajuste lo oculta, se muestra durante la vista previa y se restaura al alejarte
 - Panel con pestañas: General · Página de inicio · Perfil · Página del juego · Tarjeta de juego · Traducción · Caché · Depuración · Acerca de
 - Búsqueda de ajustes: escribe en el campo (o pulsa `/` / `Ctrl+K`) para filtrar todas las pestañas a la vez; las coincidencias en etiquetas y ayudas se resaltan, los resultados se agrupan por pestaña y `Esc` limpia la búsqueda
 - Idioma de la interfaz (automático o una configuración regional fija)

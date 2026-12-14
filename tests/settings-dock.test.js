@@ -9,9 +9,14 @@ import {
   isFullDock,
 } from '../src/features/settings-dock.js';
 
-test('clampDockWidth falls back to the default width', () => {
-  assert.equal(clampDockWidth(null, 1920), DOCK_DEFAULT);
-  assert.equal(clampDockWidth('nope', 1920), DOCK_DEFAULT);
+test('clampDockWidth falls back to the 720px default width', () => {
+  assert.equal(DOCK_DEFAULT, 720);
+  assert.equal(clampDockWidth(null, 1920), 720);
+  assert.equal(clampDockWidth('nope', 1920), 720);
+});
+
+test('the default width still yields to the page minimum on smaller screens', () => {
+  assert.equal(clampDockWidth(null, 1280), 504); // 1280 - 760 - 16
 });
 
 test('clampDockWidth keeps the rail inside its bounds', () => {

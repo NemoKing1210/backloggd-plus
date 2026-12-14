@@ -7,7 +7,7 @@
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.8.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.9.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 [Backloggd](https://www.backloggd.com) を拡張するユーザースクリプトです。追加のゲーム情報、よりリッチな UI、QoL の改善を、サイトを離れずに提供します。
 
@@ -17,7 +17,7 @@
 
 > **注意:** Greasy Fork / ScriptCat のカタログページはこのリポジトリより遅れることがあります。すべてのリリースをすぐに反映できるわけではありません。申し訳ありません。最新版は [GitHub の raw インストール URL](#クイックインストール) を優先してください（またはリポジトリをクローンして `npm run build` を実行）。スクリプトの `@updateURL` / `@downloadURL` も GitHub の `main` を指しています。
 
-> **ステータス:** 早期（`0.8.1`）。Backloggd の情報拡充 + リストのバッジ + Steam / SteamDB → Backloggd ボタン。
+> **ステータス:** 早期（`0.9.0`）。Backloggd の情報拡充 + リストのバッジ + Steam / SteamDB → Backloggd ボタン。
 
 ## スクリーンショット
 
@@ -114,7 +114,8 @@ https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plu
 
 - 設定は右側にドッキングするパネルで開き、ページを覆わずに押し出します。縦向きのアイコンタブ、360～760 px の幅調整（キーボード対応）、コンパクト／全幅モード、幅と最後のタブを記憶
 - ライブプレビュー：編集と同時に変更がページへ反映されます。「キャンセル」で保存済みの状態に戻り、「保存」は再読み込みなしで保存します。例外はサイト言語のみで、保存時に再読み込みします
-- プレビューボード：各タブに Backloggd 画面のミニチュアが表示され、下書きに反応し、ホバー／フォーカス中の設定が制御する部分を強調します
+- プレビューボード：スクロールするパネルの上部に固定され、折りたためるため、長いタブでもミニチュアが見えたままになります。キャッシュとデバッグを除く各タブに Backloggd 画面のミニチュアが表示され、下書きに反応し、ホバー／フォーカス中の設定が制御する部分を強調します
+- ページ内ハイライト：設定にホバーまたはフォーカスすると、実際に制御しているブロックが強調されます。その設定でブロックが隠れている場合は一時的に表示し、離れると元に戻ります
 - タブ付きパネル: 一般 · ホームページ · プロフィール · ゲームページ · ゲームカード · 翻訳 · キャッシュ · デバッグ · このスクリプトについて
 - 設定検索: ボックスに入力（または `/` / `Ctrl+K`）するとすべてのタブを一度に絞り込み。ラベルとヒントの一致箇所がハイライトされ、結果はタブごとにグループ化。`Esc` でクリア
 - UI 言語（自動または固定ロケール）

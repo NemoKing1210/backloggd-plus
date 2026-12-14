@@ -11,6 +11,7 @@ import {
   OPENCRITIC_SOURCES,
   SCRIPT_VERSION,
   SETTINGS_KEY,
+  SETTINGS_PREVIEW_COLLAPSED_KEY,
   STEAM_COUNTRY_CODES,
 } from './constants.js';
 import { SUPPORTED_LOCALES } from './i18n/index.js';
@@ -65,6 +66,27 @@ export function saveSettings(next) {
 
 export function resetSettings() {
   saveSettings(normalizeSettings(null));
+}
+
+/** Collapsed preview boards — UI state, deliberately outside the settings backup. */
+export function loadPreviewCollapsed() {
+  try {
+    const raw = GM_getValue(SETTINGS_PREVIEW_COLLAPSED_KEY, []);
+    return Array.isArray(raw) ? raw.filter((id) => typeof id === 'string') : [];
+  } catch (_) {
+    return [];
+  }
+}
+
+export function savePreviewCollapsed(tabs) {
+  const next = Array.isArray(tabs)
+    ? [...new Set(tabs.filter((id) => typeof id === 'string'))]
+    : [];
+  try {
+    GM_setValue(SETTINGS_PREVIEW_COLLAPSED_KEY, next);
+  } catch (_) {
+    /* storage unavailable */
+  }
 }
 
 export function isLinkEnabled(key, cfg) {
