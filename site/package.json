@@ -9,6 +9,7 @@
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.0.0",
+    "chokidar": "^3.6.0",
     "markdown-it": "^14.1.0"
   }
 }

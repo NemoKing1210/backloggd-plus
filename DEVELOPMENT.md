@@ -56,6 +56,7 @@ npm test         # node --test over site/test/**/*.test.js
 - **README markers:** `<!-- blp:readme -->` … `<!-- /blp:readme -->` wraps the language switcher and badge wall that the site renders itself. Keep the markers, and keep the `##` / `###` heading order — `site/lib/sections.js` is the canonical list, and the docs generator throws, naming the locale and expected heading, when a README heading changes.
 - **Pages setting:** repository → Settings → Pages → Source: **GitHub Actions**. The `pages.yml` workflow builds `site/` and deploys it.
 - **Release sync:** bump `package.json`, add the `CHANGELOG.md` entry, rebuild the userscript and the site. The updates page reads the changelog directly, so it needs no edit.
+- **Lockfile:** `chokidar` is a direct devDependency on purpose — nunjucks declares it as an optional peer, and without the explicit entry npm writes `extraneous` lockfile entries that make `npm ci` fail on Linux with a darwin-only `fsevents` error. `site/test/lockfile.test.js` guards this.
 
 ## Local workflow
 
