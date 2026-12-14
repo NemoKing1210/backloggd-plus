@@ -10,7 +10,7 @@
 // @name:ko            Backloggd Plus
 // @name:pl            Backloggd Plus
 // @namespace          https://github.com/NemoKing1210/backloggd-plus
-// @version            0.9.1
+// @version            0.10.0
 // @author             NemoKing1210
 // @description        Extends Backloggd and adds a Backloggd button on Steam game pages
 // @description:ru     Расширяет Backloggd и добавляет кнопку Backloggd на страницах игр Steam
@@ -186,7 +186,7 @@
 ].join(""));
 	var package_default = {
 		name: "backloggd-plus",
-		version: "0.9.1",
+		version: "0.10.0",
 		"private": true,
 		type: "module",
 		description: "Userscript that extends Backloggd with extra game information, richer UI, and QoL features",

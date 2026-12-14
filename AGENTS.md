@@ -18,6 +18,7 @@ Built with [Vite](https://vitejs.dev/) + [vite-plugin-monkey](https://github.com
 - **Canonical install artifacts (committed):** `backloggd-plus.user.js` (readable — the file to publish on Greasy Fork / ScriptCat), `backloggd-plus.user.min.js` (minified mirror for local installs, never uploaded to Greasy Fork), `backloggd-plus.meta.js` (metadata mirror for the readable build; also `@downloadURL` / `@updateURL`)
 - **Version source of truth:** `package.json` `version` (userscript header + `SCRIPT_VERSION`)
 - **Docs:** `README.md` (English, canonical) and localized `README.<locale>.md` (`ru`, `zh`, `es`, `pt`, `de`, `fr`, `ja`, `ko`, `pl`), `DEVELOPMENT.md`, `CONTRIBUTING.md`, `CHANGELOG.md` (Keep a Changelog + SemVer), `TODO.md` (task backlog + workflow), `docs/screenshots/`, `docs/platforms/` (Greasy Fork / ScriptCat listing copy)
+- **Website:** https://nemoking1210.github.io/backloggd-plus/ — Eleventy site in `site/` (landing, docs, updates in all 10 languages); docs are generated from the READMEs and the updates page from `CHANGELOG.md`
 - **License:** MIT
 
 Edit source under `src/`, then run `npm run build` to refresh the root install files. Do not hand-edit the built `.user.js` / `.user.min.js` / `.meta.js`.
@@ -44,6 +45,11 @@ backloggd-plus/
 │   ├── copy-dist.mjs        # Copies dist → root after build
 │   ├── verify-artifacts.mjs # CI: dist ↔ root + git freshness
 │   └── lib/artifacts.mjs    # Shared artifact filenames
+├── site/                    # Eleventy website: landing, docs, updates (10 locales)
+│   ├── lib/                 # config, docs/changelog parsers, locale validation
+│   ├── src/                 # Nunjucks templates, locale JSON, CSS/JS, _data
+│   ├── test/                # node --test build + parser tests
+│   └── eleventy.config.js
 ├── docs/
 │   ├── screenshots/         # README / catalog preview images
 │   └── platforms/           # Greasy Fork / ScriptCat listing descriptions
@@ -86,6 +92,8 @@ backloggd-plus/
 **Home page (`/`):** Settings → Home page hides native blocks (widgets, Popular with friends, friends activity, reviews, lists, trending, news, the Coming soon trio, and the guest landing blocks) through `data-blp-home` / `data-blp-home-hidden` root attributes and `:has()` rules in `styles/main.css`. `features/homepage.js` sets the tokens on every scan; hidden blocks are matched by Backloggd ids / "See More" hrefs, so no DOM is rewritten.
 
 Keep rate limits polite: cache TTLs, request dedupe (`inflight`), debounce on DOM rescans. Do not add IGDB/Twitch credentials unless the user asks for API-backed enrichment.
+
+**Website (`site/`):** Eleventy 3 + Nunjucks. One page set per locale (`/{{locale}}/`, `/{{locale}}/docs/`, `/{{locale}}/updates/`) plus a language-detecting root redirect, `404.html`, `sitemap.xml` and `robots.txt`. `lib/docs.js` parses each `README*.md` (marker block stripped, canonical heading ids from `lib/sections.js`, relative links → GitHub blob, screenshots → site assets); `lib/changelog.js` parses `CHANGELOG.md` into the newest six releases. Copy lives in `src/locales/*.json` with a parity test; `src/_data/site.js` exposes base path, origin, version and asset hash. Styles follow Backloggd tokens (`src/assets/styles.css`).
 
 ## Conventions
 
@@ -154,5 +162,6 @@ npm run ci       # tests + build + verify committed artifacts match (same as Git
 ```
 
 - **Violentmonkey / Tampermonkey / ScriptCat:** install from the Vite open URL during `npm run dev`, or from the built root `backloggd-plus.user.js` (readable) / `backloggd-plus.user.min.js` (compact) after `npm run build`.
+- **Website:** `cd site && npm install`, then `npm run dev` (serve), `npm run build` (`site/_site/`), `npm test` (build + parser tests). CI runs the site tests in a separate job; GitHub Pages deploys `site/` via `.github/workflows/pages.yml`. Docs pages are generated from `README*.md` (keep the `<!-- blp:readme -->` markers and the heading order listed in `site/lib/sections.js`); the updates page is generated from `CHANGELOG.md`. Locale JSON files must keep key parity.
 - Do not commit temporary localhost `@updateURL` / `@downloadURL` values.
 - CI (`.github/workflows/ci.yml`) runs `npm ci` → `npm run ci` on pushes/PRs to `main` (`CI=true` enables the git freshness check). If it fails, rebuild and commit the root `.user.js` / `.user.min.js` / `.meta.js`. Locally, `npm run ci` checks `dist` ↔ root; pass `--git` to `verify:artifacts` (or set `CI=true`) to also require a clean working tree vs HEAD. `verify:artifacts` also rejects a readable build with any line ≥ 5000 chars (minification), a readable build over Greasy Fork's 2 MB limit, a min build that is not smaller, mismatched `@name` / `@namespace` / `@version`, and per-file `@updateURL` / `@downloadURL`.

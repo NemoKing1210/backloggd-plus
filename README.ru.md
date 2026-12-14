@@ -5,15 +5,18 @@
 [English](README.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
 [![CI](https://github.com/NemoKing1210/backloggd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/backloggd-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-nemoking1210.github.io-fc6399?style=for-the-badge&labelColor=16181c)](https://nemoking1210.github.io/backloggd-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-7c5cff?style=for-the-badge)](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js)
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 <!-- /blp:readme -->
 
 Юзерскрипт, который расширяет [Backloggd](https://www.backloggd.com) дополнительной информацией об играх, более богатым интерфейсом и улучшениями — не покидая сайт.
+
+Сайт: [nemoking1210.github.io/backloggd-plus](https://nemoking1210.github.io/backloggd-plus/) — лендинг, документация на всех языках и список изменений.
 
 Совместим с [Tampermonkey](https://www.tampermonkey.net/), [Violentmonkey](https://violentmonkey.github.io/), [Greasemonkey](https://www.greasespot.net/), [ScriptCat](https://scriptcat.org/) и другими менеджерами, поддерживающими блок метаданных `// ==UserScript==`.
 
@@ -21,7 +24,7 @@
 
 > **Примечание:** страницы каталогов на Greasy Fork / ScriptCat могут отставать от этого репозитория — не всегда получается выкладывать каждый релиз сразу. Извините. Для самой новой сборки используйте [raw-URL установки с GitHub](#быстрая-установка) (или клонируйте репозиторий и выполните `npm run build`). `@updateURL` / `@downloadURL` скрипта также указывают на ветку `main` в GitHub.
 
-> **Статус:** ранний (`0.9.1`). Обогащение Backloggd + бейджи в списках + кнопки Steam / SteamDB → Backloggd.
+> **Статус:** ранний (`0.10.0`). Обогащение Backloggd + бейджи в списках + кнопки Steam / SteamDB → Backloggd.
 
 ## Скриншоты
 

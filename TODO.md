@@ -54,6 +54,7 @@ Game page · Lists & cards · Settings · Home page · Steam / SteamDB · APIs &
   - [ ] All 10 READMEs + `docs/platforms/*` link the website; DEVELOPMENT/AGENTS describe the site
   - [ ] `CHANGELOG.md` has the `0.10.0` entry, including the one-time cache-clear note
   - [ ] CI tests/builds the site and `pages.yml` deploys it to GitHub Pages
+- **Progress (2026-12-14):** steps 1–5 done and committed (scaffold, shell, bento/gallery/install/family, docs from READMEs, updates from CHANGELOG, 404/sitemap/robots). Step 6 (READMEs, platform docs, `0.10.0`) in progress; steps 7–8 (CI/Pages, verification) remain.
 - **Blocked by:** —
 - **Notes:** Design leaves English release-note text untranslated; only the updates page chrome is localized.
 

@@ -10,6 +10,7 @@ Userscript that extends [Backloggd](https://www.backloggd.com) with extra game i
 
 **Links**
 
+- Website: https://nemoking1210.github.io/backloggd-plus/
 - Greasy Fork: https://greasyfork.org/scripts/587296-backloggd-plus
 - GitHub: https://github.com/NemoKing1210/backloggd-plus
 - Install (newest): https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js

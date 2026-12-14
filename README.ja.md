@@ -5,15 +5,18 @@
 [English](README.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
 [![CI](https://github.com/NemoKing1210/backloggd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/backloggd-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-nemoking1210.github.io-fc6399?style=for-the-badge&labelColor=16181c)](https://nemoking1210.github.io/backloggd-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-7c5cff?style=for-the-badge)](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js)
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 <!-- /blp:readme -->
 
 [Backloggd](https://www.backloggd.com) を拡張するユーザースクリプトです。追加のゲーム情報、よりリッチな UI、QoL の改善を、サイトを離れずに提供します。
+
+ウェブサイト：[nemoking1210.github.io/backloggd-plus](https://nemoking1210.github.io/backloggd-plus/) — ランディングページ、全言語のドキュメント、リリースノート。
 
 [Tampermonkey](https://www.tampermonkey.net/)、[Violentmonkey](https://violentmonkey.github.io/)、[Greasemonkey](https://www.greasespot.net/)、[ScriptCat](https://scriptcat.org/)、および `// ==UserScript==` メタデータブロックに対応するその他のマネージャーと互換性があります。
 
@@ -21,7 +24,7 @@
 
 > **注意:** Greasy Fork / ScriptCat のカタログページはこのリポジトリより遅れることがあります。すべてのリリースをすぐに反映できるわけではありません。申し訳ありません。最新版は [GitHub の raw インストール URL](#クイックインストール) を優先してください（またはリポジトリをクローンして `npm run build` を実行）。スクリプトの `@updateURL` / `@downloadURL` も GitHub の `main` を指しています。
 
-> **ステータス:** 早期（`0.9.1`）。Backloggd の情報拡充 + リストのバッジ + Steam / SteamDB → Backloggd ボタン。
+> **ステータス:** 早期（`0.10.0`）。Backloggd の情報拡充 + リストのバッジ + Steam / SteamDB → Backloggd ボタン。
 
 ## スクリーンショット
 

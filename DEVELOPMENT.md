@@ -39,6 +39,24 @@ npm run ci       # tests + build + verify committed artifacts (same as GitHub Ac
 
 Greasy Fork allows bundling but rejects minified code, so the default artifact keeps whitespace and identifier names. Its only generated long line — vite-plugin-monkey's single inline-CSS string — is split into rule-sized chunks by a small build plugin; the CSS bytes are unchanged. The min pass writes its own `@updateURL` / `@downloadURL` and emits no `.meta.js`, so both full builds keep identical `@name` / `@namespace` / `@version` and installing one replaces the other.
 
+## Project site
+
+The localized website — landing page, documentation and release notes — lives in [`site/`](site/) and is built with [Eleventy](https://www.11ty.dev/). It deploys to GitHub Pages at https://nemoking1210.github.io/backloggd-plus/.
+
+```bash
+cd site
+npm install
+npm run dev      # Eleventy dev server with live reload
+npm run build    # static site → site/_site/
+npm test         # node --test over site/test/**/*.test.js
+```
+
+- **Content sources:** landing copy and UI strings live in `site/src/locales/<code>.json` (10 languages with identical keys — a parity test enforces it). Docs pages are generated from the root `README*.md` files, and the updates page from `CHANGELOG.md`; there is no separate copy to maintain.
+- **Base path:** production builds use `/backloggd-plus/` (the GitHub Pages project path); `npm run dev` serves from `/`. Override with `SITE_BASE_PATH`. Internal links go through Eleventy's `url` filter.
+- **README markers:** `<!-- blp:readme -->` … `<!-- /blp:readme -->` wraps the language switcher and badge wall that the site renders itself. Keep the markers, and keep the `##` / `###` heading order — `site/lib/sections.js` is the canonical list, and the docs generator throws, naming the locale and expected heading, when a README heading changes.
+- **Pages setting:** repository → Settings → Pages → Source: **GitHub Actions**. The `pages.yml` workflow builds `site/` and deploys it.
+- **Release sync:** bump `package.json`, add the `CHANGELOG.md` entry, rebuild the userscript and the site. The updates page reads the changelog directly, so it needs no edit.
+
 ## Local workflow
 
 1. Edit source under [`src/`](src/) (entry: [`src/main.js`](src/main.js)).
@@ -95,6 +113,7 @@ backloggd-plus/
 │   ├── styles/              # CSS
 │   └── utils/               # Shared helpers
 ├── scripts/                 # Build / CI helpers
+├── site/                    # Eleventy site: landing, docs, updates (10 locales)
 ├── docs/screenshots/        # README preview images
 ├── package.json             # Version + npm scripts
 ├── vite.config.js           # Vite + vite-plugin-monkey metadata
@@ -150,7 +169,8 @@ Localized `@name` and `@description` tags are provided for en, ru, zh-CN, es, pt
 2. Run `npm run build` to regenerate root `backloggd-plus.user.js` / `.user.min.js` / `.meta.js`.
 3. Add a Keep a Changelog entry in [`CHANGELOG.md`](CHANGELOG.md).
 4. Update the README version badge / docs if they mention the version or new behavior.
-5. Push to `main` (or create a GitHub Release).
+5. Rebuild the site (`cd site && npm run build`) — it reads the READMEs and changelog, so new docs sections and release notes appear automatically.
+6. Push to `main` (or create a GitHub Release).
 
 Changing `SCRIPT_VERSION` also clears the lookup cache on next run (`blp_cache_script_version`).
 

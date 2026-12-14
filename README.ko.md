@@ -5,15 +5,18 @@
 [English](README.md) · [Русский](README.ru.md) · [中文](README.zh.md) · [Español](README.es.md) · [Português](README.pt.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Polski](README.pl.md)
 
 [![CI](https://github.com/NemoKing1210/backloggd-plus/actions/workflows/ci.yml/badge.svg)](https://github.com/NemoKing1210/backloggd-plus/actions/workflows/ci.yml)
+[![Website](https://img.shields.io/badge/website-nemoking1210.github.io-fc6399?style=for-the-badge&labelColor=16181c)](https://nemoking1210.github.io/backloggd-plus/)
 [![Install userscript](https://img.shields.io/badge/Install-userscript-7c5cff?style=for-the-badge)](https://raw.githubusercontent.com/NemoKing1210/backloggd-plus/main/backloggd-plus.user.js)
 [![Greasy Fork](https://img.shields.io/badge/Greasy_Fork-587296-1a1d24?style=for-the-badge&labelColor=670000)](https://greasyfork.org/ru/scripts/587296-backloggd-plus)
 [![ScriptCat](https://img.shields.io/badge/ScriptCat-7077-1a1d24?style=for-the-badge&labelColor=f59e0b)](https://scriptcat.org/ru/script-show-page/7077)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/LICENSE)
-[![Version](https://img.shields.io/badge/version-0.9.1-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-0.10.0-green?style=for-the-badge)](https://github.com/NemoKing1210/backloggd-plus/blob/main/CHANGELOG.md)
 
 <!-- /blp:readme -->
 
 [Backloggd](https://www.backloggd.com)를 확장하는 사용자 스크립트입니다. 추가 게임 정보, 더 풍부한 UI, 편의성 개선을 사이트를 떠나지 않고 제공합니다.
+
+웹사이트: [nemoking1210.github.io/backloggd-plus](https://nemoking1210.github.io/backloggd-plus/) — 소개 페이지, 모든 언어의 문서, 릴리스 노트.
 
 [Tampermonkey](https://www.tampermonkey.net/), [Violentmonkey](https://violentmonkey.github.io/), [Greasemonkey](https://www.greasespot.net/), [ScriptCat](https://scriptcat.org/) 및 `// ==UserScript==` 메타데이터 블록을 지원하는 다른 관리자와 호환됩니다.
 
@@ -21,7 +24,7 @@
 
 > **참고:** Greasy Fork / ScriptCat의 카탈로그 페이지는 이 저장소보다 늦을 수 있습니다. 모든 릴리스를 바로 반영하지는 못합니다. 죄송합니다. 최신 빌드는 [GitHub raw 설치 URL](#빠른-설치)을 사용하세요(또는 저장소를 클론한 뒤 `npm run build` 실행). 스크립트의 `@updateURL` / `@downloadURL`도 GitHub `main`을 가리킵니다.
 
-> **상태:** 초기 (`0.9.1`). Backloggd 정보 보강 + 목록 배지 + Steam / SteamDB → Backloggd 버튼.
+> **상태:** 초기 (`0.10.0`). Backloggd 정보 보강 + 목록 배지 + Steam / SteamDB → Backloggd 버튼.
 
 ## 스크린샷
 
