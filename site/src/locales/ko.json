@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "한국어",
+    "title": "Backloggd Plus — Backloggd에 Steam 데이터, 점수, 커버 배지를 추가",
+    "description": "Backloggd에 Steam 및 SteamDB 정보, Metacritic·OpenCritic·HLTB 점수, ProtonDB, 스크린샷, 비슷한 게임, 커버 배지를 추가하는 유저스크립트."
+  },
+  "ui": {
+    "docs": "문서",
+    "install": "설치",
+    "github": "GitHub",
+    "language": "언어",
+    "nav": "기본 메뉴",
+    "links": "링크",
+    "skipToContent": "콘텐츠로 건너뛰기",
+    "backHome": "홈으로 돌아가기",
+    "onThisPage": "이 페이지",
+    "copyUrl": "URL 복사",
+    "copied": "복사됨",
+    "version": "버전",
+    "license": "라이선스",
+    "changelog": "변경 기록",
+    "issues": "문제",
+    "menu": "메뉴",
+    "menuClose": "메뉴 닫기"
+  },
+  "updates": {
+    "title": "업데이트",
+    "hint": "릴리스 노트는 영어로 제공됩니다. 최신순.",
+    "changelog": "전체 변경 기록"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "backloggd.com용 유저스크립트",
+      "title": "빠져 있던 모든 정보를 채운 Backloggd.",
+      "lead": "Steam 가격·리뷰·소유 여부, Metacritic·OpenCritic·HLTB 점수, ProtonDB, 스크린샷, 비슷한 게임, 커버 배지를 이미 쓰고 있는 페이지에서.",
+      "install": "유저스크립트 설치",
+      "docs": "문서 읽기",
+      "managers": "Tampermonkey, Violentmonkey, Greasemonkey, ScriptCat에서 동작합니다.",
+      "disclaimer": "Backloggd Plus는 독립 유저스크립트이며 Backloggd와 제휴하지 않습니다.",
+      "chipSteam": "Steam 및 SteamDB",
+      "chipSettings": "설정 패널"
+    },
+    "features": {
+      "title": "하는 일",
+      "lead": "하나의 설정 패널에 담긴 일곱 가지 독립 기능. 필요한 것만 켜세요.",
+      "learnMore": "자세히 보기",
+      "cards": {
+        "steam": {
+          "title": "Steam 및 SteamDB 행",
+          "desc": "모든 게임 페이지에 소유, 위시리스트, 가격, 리뷰, 태그를 표시합니다. SteamDB가 프랜차이즈, 지원 시스템, 기술을 채웁니다.",
+          "anchor": "features"
+        },
+        "scores": {
+          "title": "점수와 상태",
+          "desc": "Metacritic, OpenCritic, HowLongToBeat, ProtonDB, 동시 접속자, GameStatus를 각각 한 줄로. 추가 탭이 필요 없습니다.",
+          "anchor": "features"
+        },
+        "covers": {
+          "title": "답을 주는 커버",
+          "desc": "목록과 검색 커버에 가격, 리뷰, 소유, 위시리스트, 상태 배지를 표시하고 호버 시 미니 프로필을 보여줍니다.",
+          "anchor": "features"
+        },
+        "gallery": {
+          "title": "스크린샷과 비슷한 게임",
+          "desc": "Steam 스크린샷을 전체 화면 라이트박스로 열고, More Like This가 태그 일치율과 함께 다음 게임을 추천합니다.",
+          "anchor": "features"
+        },
+        "settings": {
+          "title": "설정 패널",
+          "desc": "폭을 조절할 수 있는 도킹 패널로 실시간 미리보기, 블록 강조, 모든 탭을 아우르는 즉시 검색을 제공합니다.",
+          "anchor": "features"
+        },
+        "links": {
+          "title": "빠른 링크와 내보내기",
+          "desc": "IGDB, Steam, SteamDB, Metacritic, OpenCritic, HLTB 아이콘 링크와 사용자 URL 템플릿. 기록을 Notion CSV, Markdown, JSON으로 내보냅니다.",
+          "anchor": "features"
+        },
+        "buttons": {
+          "title": "Steam 및 SteamDB 버튼",
+          "desc": "Steam과 SteamDB 페이지에 Backloggd 버튼, 복사 가능한 게임 ID, 잘못된 Steam 링크를 고치는 Fix match를 추가합니다.",
+          "anchor": "features"
+        }
+      }
+    },
+    "shots": {
+      "title": "빠르게 보기",
+      "lead": "실제 Backloggd 페이지에서 유저스크립트로 촬영했습니다.",
+      "hint": "이미지를 클릭하면 원본 크기로 볼 수 있습니다.",
+      "close": "닫기",
+      "settingsPanel": {
+        "tag": "설정",
+        "caption": "모든 기능을 하나의 패널에서",
+        "alt": "탭 목록과 실시간 미리보기가 있는 Backloggd Plus 설정 패널"
+      },
+      "gamePageSteam": {
+        "tag": "게임 페이지",
+        "caption": "페이지 위의 Steam, SteamDB, 점수",
+        "alt": "Backloggd 게임 페이지의 Steam 및 SteamDB 행"
+      },
+      "gamePageStats": {
+        "tag": "추가 정보",
+        "caption": "갤러리, 점수, 비슷한 게임",
+        "alt": "Backloggd 게임 페이지의 스크린샷 갤러리와 비슷한 게임 영역"
+      },
+      "settingsSearch": {
+        "tag": "검색",
+        "caption": "몇 초 만에 설정 찾기",
+        "alt": "설정 검색이 모든 탭을 필터링하고 일치 항목을 강조 표시"
+      },
+      "quickLinks": {
+        "tag": "링크",
+        "caption": "모든 스토어를 한 줄에",
+        "alt": "게임 데이터베이스 아이콘이 있는 빠른 링크 행"
+      }
+    },
+    "install": {
+      "title": "1분 만에 설치",
+      "lead": "유저스크립트 관리자가 필요합니다. 이미 있다면 2단계로 넘어가세요.",
+      "step1Title": "유저스크립트 관리자 설치",
+      "step1Desc": "Tampermonkey, Violentmonkey, Greasemonkey, ScriptCat 중 아무거나 괜찮습니다.",
+      "step2Title": "Backloggd Plus 추가",
+      "step2Desc": "설치를 누르고 관리자에서 확인하세요. 스크립트는 main에서 자동 업데이트됩니다.",
+      "step3Title": "Backloggd 열기",
+      "step3Desc": "아무 Backloggd 페이지를 열고 내비게이션 바의 Plus 버튼을 사용하세요.",
+      "managersTitle": "URL로 설치",
+      "whereColumn": "위치",
+      "rawLabel": "유저스크립트 URL",
+      "autoUpdate": "설치된 스크립트는 main에서 업데이트를 확인합니다.",
+      "tampermonkey": "대시보드 → Utilities → Install from URL",
+      "violentmonkey": "대시보드 → + → Install from URL",
+      "greasemonkey": "확장 프로그램 메뉴 → New User Script → URL 붙여넣기",
+      "scriptcat": "직접 URL로 Install from URL, 또는 ScriptCat 페이지",
+      "manual": "새 스크립트를 만들고 파일을 붙여넣기",
+      "manualManager": "수동",
+      "catalogsTitle": "카탈로그에서도",
+      "catalogNote": "카탈로그는 GitHub 빌드보다 늦을 수 있습니다."
+    },
+    "family": {
+      "title": "더 많은 Plus 스크립트",
+      "lead": "같은 방식 — 하나의 설정 패널, 같은 디자인 — 을 다른 사이트에도.",
+      "install": "설치",
+      "scripts": {
+        "xPlus": {
+          "name": "X Plus",
+          "desc": "X용 번역, 스크린샷, 미디어, Shorts, 외형 설정."
+        },
+        "steamPlus": {
+          "name": "Steam Plus",
+          "desc": "Steam 상점과 커뮤니티용 번역 및 설정 패널."
+        },
+        "youtubePlus": {
+          "name": "YouTube Plus",
+          "desc": "잡동사니를 숨기고 플레이어를 개선합니다."
+        },
+        "githubPlus": {
+          "name": "GitHub Plus",
+          "desc": "설정 패널과 Markdown 이미지 전체 화면 갤러리."
+        },
+        "letterboxdPlus": {
+          "name": "Letterboxd Plus",
+          "desc": "외부 영화 점수와 인터페이스 개선."
+        }
+      }
+    },
+    "footer": {
+      "tagline": "Backloggd를 위한 Steam 데이터, 점수, 스크린샷, 비슷한 게임, 커버 배지.",
+      "disclaimer": "Backloggd와 제휴하지 않습니다."
+    }
+  }
+}

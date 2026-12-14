@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "English",
+    "title": "Backloggd Plus — Steam data, scores and cover badges for Backloggd",
+    "description": "A userscript that adds Steam and SteamDB details, Metacritic, OpenCritic, HLTB, ProtonDB, screenshots, similar games and cover badges to Backloggd."
+  },
+  "ui": {
+    "docs": "Documentation",
+    "install": "Install",
+    "github": "GitHub",
+    "language": "Language",
+    "nav": "Main",
+    "links": "Links",
+    "skipToContent": "Skip to content",
+    "backHome": "Back to home",
+    "onThisPage": "On this page",
+    "copyUrl": "Copy URL",
+    "copied": "Copied",
+    "version": "Version",
+    "license": "License",
+    "changelog": "Changelog",
+    "issues": "Issues",
+    "menu": "Menu",
+    "menuClose": "Close menu"
+  },
+  "updates": {
+    "title": "Updates",
+    "hint": "Release notes are in English. Newest first.",
+    "changelog": "Full changelog"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Userscript for backloggd.com",
+      "title": "Your Backloggd, with all the details filled in.",
+      "lead": "Steam prices, reviews and ownership, Metacritic, OpenCritic and HLTB scores, ProtonDB, screenshots, similar games and cover badges — on the page you already use.",
+      "install": "Install userscript",
+      "docs": "Read the docs",
+      "managers": "Works with Tampermonkey, Violentmonkey, Greasemonkey and ScriptCat.",
+      "disclaimer": "Backloggd Plus is an independent userscript. Not affiliated with Backloggd.",
+      "chipSteam": "Steam & SteamDB",
+      "chipSettings": "Settings rail"
+    },
+    "features": {
+      "title": "What it does",
+      "lead": "Seven independent features behind one settings rail. Turn on what you need.",
+      "learnMore": "Learn more",
+      "cards": {
+        "steam": {
+          "title": "Steam & SteamDB rows",
+          "desc": "Owned, wishlist, price, reviews and tags on every game page. SteamDB fills in franchise, supported systems and technologies.",
+          "anchor": "features"
+        },
+        "scores": {
+          "title": "Scores & status",
+          "desc": "Metacritic, OpenCritic, HowLongToBeat, ProtonDB, live players and GameStatus — one row each, no extra tabs.",
+          "anchor": "features"
+        },
+        "covers": {
+          "title": "Covers that answer questions",
+          "desc": "Price, review, owned, wishlist and status badges on list and search covers, plus a hover mini-profile.",
+          "anchor": "features"
+        },
+        "gallery": {
+          "title": "Screenshots & similar games",
+          "desc": "Steam screenshots open in a full lightbox; More Like This suggests the next game with tag-match percentages.",
+          "anchor": "features"
+        },
+        "settings": {
+          "title": "The settings rail",
+          "desc": "A docked, resizable panel with live preview, page spotlight and instant search across every tab.",
+          "anchor": "features"
+        },
+        "links": {
+          "title": "Quick links & export",
+          "desc": "Favicon links to IGDB, Steam, SteamDB, Metacritic, OpenCritic, HLTB and your own URL templates; export logs as Notion CSV, Markdown or JSON.",
+          "anchor": "features"
+        },
+        "buttons": {
+          "title": "Steam & SteamDB buttons",
+          "desc": "A Backloggd button on Steam and SteamDB pages, a copyable game ID and Fix match for wrong Steam links.",
+          "anchor": "features"
+        }
+      }
+    },
+    "shots": {
+      "title": "A quick look",
+      "lead": "Captured with the userscript on real Backloggd pages.",
+      "hint": "Click any image to see it full size.",
+      "close": "Close",
+      "settingsPanel": {
+        "tag": "Settings",
+        "caption": "One rail for every feature",
+        "alt": "The Backloggd Plus settings rail with its tab list and live preview"
+      },
+      "gamePageSteam": {
+        "tag": "Game page",
+        "caption": "Steam, SteamDB and scores on the page",
+        "alt": "Steam and SteamDB detail rows on a Backloggd game page"
+      },
+      "gamePageStats": {
+        "tag": "Extras",
+        "caption": "Gallery, scores and similar games",
+        "alt": "Screenshot gallery and similar games strip on a Backloggd game page"
+      },
+      "settingsSearch": {
+        "tag": "Search",
+        "caption": "Find a setting in seconds",
+        "alt": "Settings search filtering every tab with highlighted matches"
+      },
+      "quickLinks": {
+        "tag": "Links",
+        "caption": "Every store, one row",
+        "alt": "Quick links row with favicons for game databases"
+      }
+    },
+    "install": {
+      "title": "Install in a minute",
+      "lead": "You need a userscript manager. If you already have one, skip to step 2.",
+      "step1Title": "Install a userscript manager",
+      "step1Desc": "Tampermonkey, Violentmonkey, Greasemonkey or ScriptCat — any of them works.",
+      "step2Title": "Add Backloggd Plus",
+      "step2Desc": "Press Install and confirm in your manager. The script updates itself from main.",
+      "step3Title": "Open Backloggd",
+      "step3Desc": "Open any Backloggd page and use the Plus button in the navbar.",
+      "managersTitle": "Install from URL",
+      "whereColumn": "Where",
+      "rawLabel": "Raw userscript URL",
+      "autoUpdate": "The installed script checks main for updates.",
+      "tampermonkey": "Dashboard → Utilities → Install from URL",
+      "violentmonkey": "Dashboard → + → Install from URL",
+      "greasemonkey": "Add-on menu → New User Script → paste the URL",
+      "scriptcat": "Install from URL with the raw URL, or use the ScriptCat listing",
+      "manual": "Create a new script and paste the raw file",
+      "manualManager": "Manual",
+      "catalogsTitle": "Also on",
+      "catalogNote": "Catalog listings may lag behind the GitHub build."
+    },
+    "family": {
+      "title": "More Plus scripts",
+      "lead": "The same approach — one settings panel, the same look — for other sites.",
+      "install": "Install",
+      "scripts": {
+        "xPlus": {
+          "name": "X Plus",
+          "desc": "Translation, screenshots, media, Shorts and appearance for X."
+        },
+        "steamPlus": {
+          "name": "Steam Plus",
+          "desc": "Translation and a settings panel for the Steam Store and Community."
+        },
+        "youtubePlus": {
+          "name": "YouTube Plus",
+          "desc": "Hides the clutter and improves the player."
+        },
+        "githubPlus": {
+          "name": "GitHub Plus",
+          "desc": "A settings panel and a fullscreen gallery for Markdown images."
+        },
+        "letterboxdPlus": {
+          "name": "Letterboxd Plus",
+          "desc": "External film ratings and interface improvements."
+        }
+      }
+    },
+    "footer": {
+      "tagline": "Steam data, scores, screenshots, similar games and cover badges for Backloggd.",
+      "disclaimer": "Not affiliated with Backloggd."
+    }
+  }
+}

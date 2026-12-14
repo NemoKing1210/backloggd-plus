@@ -1,0 +1,14 @@
+{
+  "name": "backloggd-plus-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/copy-assets.mjs && eleventy --serve",
+    "build": "node scripts/copy-assets.mjs && eleventy",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "^3.0.0",
+    "markdown-it": "^14.1.0"
+  }
+}

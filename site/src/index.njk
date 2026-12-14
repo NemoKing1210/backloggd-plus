@@ -1,0 +1,37 @@
+---
+permalink: /index.html
+eleventyExcludeFromCollections: true
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Backloggd Plus</title>
+    <meta name="robots" content="noindex">
+    <meta http-equiv="refresh" content="0; url=./en/">
+    {% for code in site.locales %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ site.origin }}{{ site.basePath }}{{ code }}/">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ site.origin }}{{ site.basePath }}en/">
+    <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+  </head>
+  <body>
+    <p><a href="./en/">English</a></p>
+    <noscript><a href="./en/">Continue to the English site</a></noscript>
+    <script>
+      (function () {
+        var locales = {{ site.locales | dump | safe }};
+        var aliases = {{ site.aliases | dump | safe }};
+        var languages = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language];
+        var pick = 'en';
+        for (var i = 0; i < languages.length; i++) {
+          var tag = String(languages[i] || '').toLowerCase();
+          var match = aliases[tag] || aliases[tag.split('-')[0]];
+          if (match && locales.indexOf(match) !== -1) { pick = match; break; }
+        }
+        location.replace('./' + pick + '/');
+      })();
+    </script>
+  </body>
+</html>

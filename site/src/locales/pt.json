@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "Português",
+    "title": "Backloggd Plus — dados da Steam, notas e selos de capa para o Backloggd",
+    "description": "Um userscript que adiciona ao Backloggd dados da Steam e do SteamDB, notas do Metacritic, OpenCritic e HLTB, ProtonDB, capturas, jogos semelhantes e selos nas capas."
+  },
+  "ui": {
+    "docs": "Documentação",
+    "install": "Instalar",
+    "github": "GitHub",
+    "language": "Idioma",
+    "nav": "Principal",
+    "links": "Links",
+    "skipToContent": "Pular para o conteúdo",
+    "backHome": "Voltar ao início",
+    "onThisPage": "Nesta página",
+    "copyUrl": "Copiar URL",
+    "copied": "Copiado",
+    "version": "Versão",
+    "license": "Licença",
+    "changelog": "Registro de alterações",
+    "issues": "Problemas",
+    "menu": "Menu",
+    "menuClose": "Fechar menu"
+  },
+  "updates": {
+    "title": "Atualizações",
+    "hint": "As notas de versão estão em inglês. Mais recentes primeiro.",
+    "changelog": "Registro completo"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "Userscript para backloggd.com",
+      "title": "Seu Backloggd, com todos os detalhes que faltavam.",
+      "lead": "Preços, análises e propriedade na Steam, notas do Metacritic, OpenCritic e HLTB, ProtonDB, capturas, jogos semelhantes e selos de capa — na página que você já usa.",
+      "install": "Instalar userscript",
+      "docs": "Ler a documentação",
+      "managers": "Funciona com Tampermonkey, Violentmonkey, Greasemonkey e ScriptCat.",
+      "disclaimer": "Backloggd Plus é um userscript independente. Sem vínculo com o Backloggd.",
+      "chipSteam": "Steam e SteamDB",
+      "chipSettings": "Painel de configurações"
+    },
+    "features": {
+      "title": "O que ele faz",
+      "lead": "Sete recursos independentes em um painel de configurações. Ative o que precisar.",
+      "learnMore": "Saiba mais",
+      "cards": {
+        "steam": {
+          "title": "Linhas da Steam e do SteamDB",
+          "desc": "Propriedade, lista de desejos, preço, análises e tags em cada página de jogo. O SteamDB completa franquia, sistemas suportados e tecnologias.",
+          "anchor": "features"
+        },
+        "scores": {
+          "title": "Notas e status",
+          "desc": "Metacritic, OpenCritic, HowLongToBeat, ProtonDB, jogadores online e GameStatus — uma linha para cada, sem abas extras.",
+          "anchor": "features"
+        },
+        "covers": {
+          "title": "Capas que respondem",
+          "desc": "Selos de preço, análises, propriedade, desejos e status nas capas de listas e buscas, além de um miniperfil ao passar o mouse.",
+          "anchor": "features"
+        },
+        "gallery": {
+          "title": "Capturas e jogos semelhantes",
+          "desc": "As capturas da Steam abrem em um visualizador de tela cheia; o More Like This sugere o próximo jogo com a porcentagem de tags em comum.",
+          "anchor": "features"
+        },
+        "settings": {
+          "title": "O painel de configurações",
+          "desc": "Um painel acoplado e redimensionável com prévia ao vivo, destaque de blocos e busca instantânea em todas as abas.",
+          "anchor": "features"
+        },
+        "links": {
+          "title": "Links rápidos e exportação",
+          "desc": "Links com ícones para IGDB, Steam, SteamDB, Metacritic, OpenCritic, HLTB e seus próprios modelos de URL; exporte registros como Notion CSV, Markdown ou JSON.",
+          "anchor": "features"
+        },
+        "buttons": {
+          "title": "Botões da Steam e do SteamDB",
+          "desc": "Um botão do Backloggd nas páginas da Steam e do SteamDB, ID do jogo copiável e Fix match para links errados da Steam.",
+          "anchor": "features"
+        }
+      }
+    },
+    "shots": {
+      "title": "Uma olhada rápida",
+      "lead": "Capturado com o userscript em páginas reais do Backloggd.",
+      "hint": "Clique em qualquer imagem para vê-la em tamanho real.",
+      "close": "Fechar",
+      "settingsPanel": {
+        "tag": "Configurações",
+        "caption": "Um painel para todos os recursos",
+        "alt": "O painel de configurações do Backloggd Plus com suas abas e a prévia ao vivo"
+      },
+      "gamePageSteam": {
+        "tag": "Página do jogo",
+        "caption": "Steam, SteamDB e notas na página",
+        "alt": "Linhas da Steam e do SteamDB em uma página de jogo do Backloggd"
+      },
+      "gamePageStats": {
+        "tag": "Extras",
+        "caption": "Galeria, notas e jogos semelhantes",
+        "alt": "Galeria de capturas e faixa de jogos semelhantes em uma página de jogo do Backloggd"
+      },
+      "settingsSearch": {
+        "tag": "Busca",
+        "caption": "Encontre uma configuração em segundos",
+        "alt": "A busca de configurações filtra todas as abas e destaca as correspondências"
+      },
+      "quickLinks": {
+        "tag": "Links",
+        "caption": "Todas as lojas, em uma linha",
+        "alt": "Linha de links rápidos com ícones de bancos de dados de jogos"
+      }
+    },
+    "install": {
+      "title": "Instale em um minuto",
+      "lead": "Você precisa de um gerenciador de userscripts. Se já tiver um, pule para o passo 2.",
+      "step1Title": "Instale um gerenciador de userscripts",
+      "step1Desc": "Tampermonkey, Violentmonkey, Greasemonkey ou ScriptCat — qualquer um serve.",
+      "step2Title": "Adicione o Backloggd Plus",
+      "step2Desc": "Clique em Instalar e confirme no gerenciador. O script se atualiza sozinho a partir da main.",
+      "step3Title": "Abra o Backloggd",
+      "step3Desc": "Abra qualquer página do Backloggd e use o botão Plus na barra de navegação.",
+      "managersTitle": "Instalar por URL",
+      "whereColumn": "Onde",
+      "rawLabel": "URL do userscript",
+      "autoUpdate": "O script instalado procura atualizações na main.",
+      "tampermonkey": "Painel → Utilitários → Install from URL",
+      "violentmonkey": "Painel → + → Install from URL",
+      "greasemonkey": "Menu da extensão → New User Script → cole a URL",
+      "scriptcat": "Install from URL com a URL direta, ou a página do ScriptCat",
+      "manual": "Crie um script novo e cole o arquivo",
+      "manualManager": "Manual",
+      "catalogsTitle": "Também em",
+      "catalogNote": "Os catálogos podem ficar atrás da compilação do GitHub."
+    },
+    "family": {
+      "title": "Mais scripts Plus",
+      "lead": "A mesma abordagem — um painel de configurações, o mesmo visual — para outros sites.",
+      "install": "Instalar",
+      "scripts": {
+        "xPlus": {
+          "name": "X Plus",
+          "desc": "Tradução, capturas, mídia, Shorts e aparência para o X."
+        },
+        "steamPlus": {
+          "name": "Steam Plus",
+          "desc": "Tradução e painel de configurações para a loja e a comunidade da Steam."
+        },
+        "youtubePlus": {
+          "name": "YouTube Plus",
+          "desc": "Esconde a poluição e melhora o player."
+        },
+        "githubPlus": {
+          "name": "GitHub Plus",
+          "desc": "Painel de configurações e galeria em tela cheia para imagens em Markdown."
+        },
+        "letterboxdPlus": {
+          "name": "Letterboxd Plus",
+          "desc": "Notas externas de filmes e melhorias de interface."
+        }
+      }
+    },
+    "footer": {
+      "tagline": "Dados da Steam, notas, capturas, jogos semelhantes e selos de capa para o Backloggd.",
+      "disclaimer": "Sem vínculo com o Backloggd."
+    }
+  }
+}

@@ -1,0 +1,170 @@
+{
+  "meta": {
+    "name": "中文",
+    "title": "Backloggd Plus — 为 Backloggd 提供 Steam 数据、评分和封面徽章",
+    "description": "为 Backloggd 添加 Steam 和 SteamDB 详情、Metacritic、OpenCritic、HLTB、ProtonDB 评分、截图、相似游戏和封面徽章的油猴脚本。"
+  },
+  "ui": {
+    "docs": "文档",
+    "install": "安装",
+    "github": "GitHub",
+    "language": "语言",
+    "nav": "主导航",
+    "links": "链接",
+    "skipToContent": "跳到内容",
+    "backHome": "返回首页",
+    "onThisPage": "本页内容",
+    "copyUrl": "复制链接",
+    "copied": "已复制",
+    "version": "版本",
+    "license": "许可证",
+    "changelog": "更新日志",
+    "issues": "问题",
+    "menu": "菜单",
+    "menuClose": "关闭菜单"
+  },
+  "updates": {
+    "title": "更新",
+    "hint": "发行说明为英文，最新在前。",
+    "changelog": "完整更新日志"
+  },
+  "landing": {
+    "hero": {
+      "eyebrow": "适用于 backloggd.com 的油猴脚本",
+      "title": "你的 Backloggd，补齐所有细节。",
+      "lead": "Steam 价格、评价和拥有状态，Metacritic、OpenCritic 和 HLTB 评分，ProtonDB、截图、相似游戏和封面徽章——都在你已经在用的页面上。",
+      "install": "安装脚本",
+      "docs": "阅读文档",
+      "managers": "支持 Tampermonkey、Violentmonkey、Greasemonkey 和 ScriptCat。",
+      "disclaimer": "Backloggd Plus 是独立脚本，与 Backloggd 无关联。",
+      "chipSteam": "Steam 和 SteamDB",
+      "chipSettings": "设置面板"
+    },
+    "features": {
+      "title": "它能做什么",
+      "lead": "一个设置面板里的七项独立功能。按需开启。",
+      "learnMore": "了解更多",
+      "cards": {
+        "steam": {
+          "title": "Steam 和 SteamDB 信息行",
+          "desc": "每个游戏页面都有拥有状态、愿望单、价格、评价和标签。SteamDB 补充系列、支持系统和引擎技术。",
+          "anchor": "features"
+        },
+        "scores": {
+          "title": "评分与状态",
+          "desc": "Metacritic、OpenCritic、HowLongToBeat、ProtonDB、在线玩家和 GameStatus——每项一行，无需切换标签页。",
+          "anchor": "features"
+        },
+        "covers": {
+          "title": "会回答问题的封面",
+          "desc": "列表和搜索封面显示价格、评价、拥有、愿望单和状态徽章，悬停还能查看迷你资料。",
+          "anchor": "features"
+        },
+        "gallery": {
+          "title": "截图和相似游戏",
+          "desc": "Steam 截图可在全屏灯箱中查看；More Like This 按标签匹配度推荐下一款游戏。",
+          "anchor": "features"
+        },
+        "settings": {
+          "title": "设置面板",
+          "desc": "可调整宽度的停靠面板，支持实时预览、区块高亮和跨所有标签页的即时搜索。",
+          "anchor": "features"
+        },
+        "links": {
+          "title": "快捷链接与导出",
+          "desc": "带图标的 IGDB、Steam、SteamDB、Metacritic、OpenCritic、HLTB 链接和自定义 URL 模板；日志可导出为 Notion CSV、Markdown 或 JSON。",
+          "anchor": "features"
+        },
+        "buttons": {
+          "title": "Steam 和 SteamDB 按钮",
+          "desc": "在 Steam 和 SteamDB 页面添加 Backloggd 按钮、可复制的游戏 ID，以及修正错误 Steam 链接的 Fix match。",
+          "anchor": "features"
+        }
+      }
+    },
+    "shots": {
+      "title": "快速一览",
+      "lead": "在真实 Backloggd 页面上用此脚本截取。",
+      "hint": "点击任意图片查看完整大小。",
+      "close": "关闭",
+      "settingsPanel": {
+        "tag": "设置",
+        "caption": "一个面板管全部功能",
+        "alt": "Backloggd Plus 设置面板及其标签列表和实时预览"
+      },
+      "gamePageSteam": {
+        "tag": "游戏页面",
+        "caption": "页面上的 Steam、SteamDB 和评分",
+        "alt": "Backloggd 游戏页面上的 Steam 和 SteamDB 信息行"
+      },
+      "gamePageStats": {
+        "tag": "附加",
+        "caption": "画廊、评分和相似游戏",
+        "alt": "Backloggd 游戏页面上的截图画廊和相似游戏栏"
+      },
+      "settingsSearch": {
+        "tag": "搜索",
+        "caption": "几秒找到设置",
+        "alt": "设置搜索过滤所有标签页并高亮匹配项"
+      },
+      "quickLinks": {
+        "tag": "链接",
+        "caption": "所有商店，一行搞定",
+        "alt": "带游戏数据库图标的快捷链接行"
+      }
+    },
+    "install": {
+      "title": "一分钟安装",
+      "lead": "你需要一个油猴脚本管理器。如果已经安装，请跳到第 2 步。",
+      "step1Title": "安装脚本管理器",
+      "step1Desc": "Tampermonkey、Violentmonkey、Greasemonkey 或 ScriptCat，任选其一。",
+      "step2Title": "添加 Backloggd Plus",
+      "step2Desc": "点击安装并在管理器中确认。脚本会从 main 自动更新。",
+      "step3Title": "打开 Backloggd",
+      "step3Desc": "打开任意 Backloggd 页面，点击导航栏中的 Plus 按钮。",
+      "managersTitle": "通过 URL 安装",
+      "whereColumn": "位置",
+      "rawLabel": "原始脚本 URL",
+      "autoUpdate": "已安装的脚本会从 main 检查更新。",
+      "tampermonkey": "面板 → 实用工具 → Install from URL",
+      "violentmonkey": "面板 → + → Install from URL",
+      "greasemonkey": "扩展菜单 → New User Script → 粘贴 URL",
+      "scriptcat": "用原始 URL 选择 Install from URL，或使用 ScriptCat 页面",
+      "manual": "新建脚本并粘贴原始文件",
+      "manualManager": "手动",
+      "catalogsTitle": "也在目录中",
+      "catalogNote": "目录列表可能落后于 GitHub 构建。"
+    },
+    "family": {
+      "title": "更多 Plus 脚本",
+      "lead": "同样的思路——一个设置面板，同样的外观——用于其他网站。",
+      "install": "安装",
+      "scripts": {
+        "xPlus": {
+          "name": "X Plus",
+          "desc": "为 X 提供翻译、截图、媒体、Shorts 和外观设置。"
+        },
+        "steamPlus": {
+          "name": "Steam Plus",
+          "desc": "为 Steam 商店和社区提供翻译和设置面板。"
+        },
+        "youtubePlus": {
+          "name": "YouTube Plus",
+          "desc": "隐藏杂乱内容并改进播放器。"
+        },
+        "githubPlus": {
+          "name": "GitHub Plus",
+          "desc": "设置面板和 Markdown 图片全屏画廊。"
+        },
+        "letterboxdPlus": {
+          "name": "Letterboxd Plus",
+          "desc": "外部电影评分和界面改进。"
+        }
+      }
+    },
+    "footer": {
+      "tagline": "为 Backloggd 提供 Steam 数据、评分、截图、相似游戏和封面徽章。",
+      "disclaimer": "与 Backloggd 无关联。"
+    }
+  }
+}
