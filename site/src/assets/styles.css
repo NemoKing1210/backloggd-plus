@@ -381,6 +381,11 @@ body.lightbox-open { overflow: hidden; }
 .catalogs__link:hover { border-color: var(--accent); color: #fff; }
 .catalogs__note { flex: 1 0 100%; margin: 2px 0 0; color: var(--muted); font-size: 0.84rem; }
 
+/* 404 */
+.notfound { padding-top: 64px; padding-bottom: 64px; }
+.notfound h1 { margin: 0 0 10px; font-size: clamp(1.8rem, 4vw, 2.4rem); color: #fff; font-weight: 500; }
+.notfound__links { display: flex; gap: 8px; flex-wrap: wrap; }
+
 /* Docs */
 .docs-layout {
   display: grid; gap: 40px;

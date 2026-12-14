@@ -271,6 +271,56 @@ test('every locale renders the newest six changelog releases', () => {
   }
 });
 
+test('the site ships a 404 page, sitemap and robots file', () => {
+  const notFound = read(join(out, '404.html'));
+  for (const code of CODES) {
+    assert.ok(notFound.includes(`/backloggd-plus/${code}/`), `404: ${code} link`);
+  }
+  assert.ok(notFound.includes('name="robots" content="noindex"'), '404: noindex');
+
+  const sitemap = read(join(out, 'sitemap.xml'));
+  assert.equal((sitemap.match(/<url>/g) || []).length, 30, 'sitemap: thirty urls');
+  for (const code of CODES) {
+    for (const path of ['', 'docs/', 'updates/']) {
+      assert.ok(
+        sitemap.includes(
+          `<loc>https://nemoking1210.github.io/backloggd-plus/${code}/${path}</loc>`,
+        ),
+        `sitemap: ${code}/${path}`,
+      );
+    }
+  }
+
+  const robots = read(join(out, 'robots.txt'));
+  assert.ok(robots.includes('User-agent: *'), 'robots: user agent');
+  assert.ok(robots.includes('Allow: /'), 'robots: allow');
+  assert.ok(
+    robots.includes(
+      'Sitemap: https://nemoking1210.github.io/backloggd-plus/sitemap.xml',
+    ),
+    'robots: sitemap',
+  );
+});
+
+test('every page carries the social preview metadata', () => {
+  const image =
+    'property="og:image" content="https://nemoking1210.github.io/backloggd-plus/assets/screenshots/settings-panel.png"';
+  for (const code of CODES) {
+    for (const parts of [['index.html'], ['docs', 'index.html'], ['updates', 'index.html']]) {
+      const html = read(join(out, code, ...parts));
+      assert.ok(html.includes(image), `${code}/${parts.join('/')}: og:image`);
+      assert.ok(
+        html.includes('name="twitter:card" content="summary_large_image"'),
+        `${code}/${parts.join('/')}: twitter card`,
+      );
+      assert.ok(
+        html.includes('property="og:title"'),
+        `${code}/${parts.join('/')}: og:title`,
+      );
+    }
+  }
+});
+
 test('the stylesheet wraps long translations and collapses the nav', () => {
   const css = read(join(out, 'assets', 'styles.css'));
   assert.ok(css.includes('overflow-wrap: break-word'));

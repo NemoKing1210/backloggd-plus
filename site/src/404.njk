@@ -1,0 +1,18 @@
+---
+layout: layouts/base.njk
+permalink: /404.html
+eleventyExcludeFromCollections: true
+locale: en
+pageType: 404
+---
+{% set t = locales['en'] %}
+<div class="container notfound">
+  <h1>Page not found</h1>
+  <p>The page you were looking for does not exist.</p>
+  <p class="notfound__links">
+    {% for code in site.locales %}
+      <a href="{{ ('/' ~ code ~ '/') | url }}">{{ site.names[code] }}</a>{% if not loop.last %} · {% endif %}
+    {% endfor %}
+  </p>
+  <p><a href="{{ ('/en/') | url }}">{{ t.ui.backHome }}</a> · <a href="{{ site.repoUrl }}">{{ t.ui.github }}</a></p>
+</div>
