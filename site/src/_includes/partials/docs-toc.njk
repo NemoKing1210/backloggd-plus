@@ -1,0 +1,27 @@
+{% set doc = docs[locale] %}
+<nav class="docs-toc" data-docs-toc aria-label="{{ locales[locale].ui.onThisPage }}">
+  <div class="docs-toc__head">
+    <p class="docs-toc__title">{{ locales[locale].ui.onThisPage }}</p>
+    <button class="docs-toc__toggle" type="button" data-docs-toc-toggle aria-expanded="true" aria-controls="docs-toc-list">
+      <span class="docs-toc__toggle-label">{{ locales[locale].ui.onThisPage }}</span>
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+  </div>
+  <div class="docs-toc__progress" aria-hidden="true"><span data-docs-progress></span></div>
+  <ul class="docs-toc__list" id="docs-toc-list">
+    {% for section in doc.toc %}
+    <li class="docs-toc__section">
+      <a class="docs-toc__link" href="#{{ section.id }}" data-docs-section="{{ section.id }}">
+        <span></span>{{ section.text }}
+      </a>
+      {% if section.children.length %}
+      <ul class="docs-toc__children">
+        {% for child in section.children %}
+        <li><a class="docs-toc__link" href="#{{ child.id }}" data-docs-section="{{ child.id }}"><span></span>{{ child.text }}</a></li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </li>
+    {% endfor %}
+  </ul>
+</nav>

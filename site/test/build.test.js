@@ -213,6 +213,37 @@ test('the Plus family lists five sibling scripts with install links', () => {
   }
 });
 
+test('every locale renders a docs page from its README', () => {
+  const ids = [
+    'screenshots', 'quick-install', 'install-from-url', 'manual-install',
+    'updates', 'features', 'supported-pages', 'development', 'affiliation', 'license',
+  ];
+  for (const code of CODES) {
+    const html = read(join(out, code, 'docs', 'index.html'));
+    const copy = localeJson(code);
+    const readme = read(
+      join(siteRoot, '..', code === 'en' ? 'README.md' : `README.${code}.md`),
+    );
+    const headings = [...readme.matchAll(/^#{2,3} (.+)$/gm)].map((match) => match[1]);
+
+    assert.ok(html.includes(`<h1>${copy.ui.docs}</h1>`), `${code}: docs title`);
+    assert.ok(!html.includes('blp:readme'), `${code}: markers stripped`);
+    assert.ok(!html.includes('<h1>Backloggd Plus</h1>'), `${code}: repo title dropped`);
+    for (const id of ids) {
+      assert.ok(html.includes(`id="${id}"`), `${code}: heading id ${id}`);
+      assert.ok(html.includes(`data-docs-section="${id}"`), `${code}: toc link ${id}`);
+    }
+    for (const heading of headings) {
+      assert.ok(decodeEntities(html).includes(heading), `${code}: heading "${heading}"`);
+    }
+    assert.ok(
+      html.includes(`href="https://nemoking1210.github.io/backloggd-plus/${code}/docs/"`),
+      `${code}: docs canonical`,
+    );
+    assert.ok(html.includes('docs-toc__progress'), `${code}: reading progress`);
+  }
+});
+
 test('the stylesheet wraps long translations and collapses the nav', () => {
   const css = read(join(out, 'assets', 'styles.css'));
   assert.ok(css.includes('overflow-wrap: break-word'));

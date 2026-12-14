@@ -1,0 +1,21 @@
+---
+layout: layouts/base.njk
+pageType: docs
+pagination:
+  data: site.locales
+  size: 1
+  alias: locale
+permalink: "/{{ locale }}/docs/index.html"
+---
+{% set t = locales[locale] %}
+{% set doc = docs[locale] %}
+<div class="container docs-layout">
+  <aside class="docs-sidebar" aria-label="{{ t.ui.onThisPage }}">
+    <a class="docs-back" href="{{ ('/' ~ locale ~ '/') | url }}">← {{ t.ui.backHome }}</a>
+    {% include "partials/docs-toc.njk" %}
+  </aside>
+  <article class="docs-content">
+    <h1>{{ t.ui.docs }}</h1>
+    {{ doc.html | safe }}
+  </article>
+</div>
