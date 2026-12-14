@@ -1,0 +1,23 @@
+{% set t = locales[locale] %}
+{% set home = ('/' ~ locale ~ '/') | url %}
+{% set docsUrl = ('/' ~ locale ~ '/docs/') | url %}
+{% set updatesUrl = ('/' ~ locale ~ '/updates/') | url %}
+<header class="site-header">
+  <div class="site-header__inner">
+    <a class="wordmark" href="{{ home }}">Backloggd Plus<span class="wordmark__version">v{{ site.version }}</span></a>
+    <button class="site-menu-toggle" type="button" data-site-menu aria-controls="site-nav" aria-expanded="false" aria-label="{{ t.ui.menu }}" data-label-open="{{ t.ui.menu }}" data-label-close="{{ t.ui.menuClose }}">
+      <span class="site-menu-toggle__bars" aria-hidden="true"></span>
+    </button>
+    <nav class="site-nav" id="site-nav" aria-label="{{ t.ui.nav }}">
+      <a href="{{ home }}#features">{{ t.landing.features.title }}</a>
+      <a href="{{ home }}#screenshots">{{ t.landing.shots.title }}</a>
+      <a href="{{ docsUrl }}">{{ t.ui.docs }}</a>
+      <a href="{{ updatesUrl }}">{{ t.updates.title }}</a>
+      <a href="{{ site.repoUrl }}">{{ t.ui.github }}</a>
+    </nav>
+    <div class="site-header__actions">
+      {% include "partials/lang-switcher.njk" %}
+      <a class="button button--primary button--small" href="{{ site.rawInstallUrl }}">{{ t.ui.install }}</a>
+    </div>
+  </div>
+</header>

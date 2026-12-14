@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ locale }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    {% set t = locales[locale] %}
+    {% if pageType == 'docs' %}
+      {% set pageTitle = t.ui.docs ~ ' — Backloggd Plus' %}
+    {% elif pageType == 'updates' %}
+      {% set pageTitle = t.updates.title ~ ' — Backloggd Plus' %}
+    {% elif pageType == '404' %}
+      {% set pageTitle = 'Not found — Backloggd Plus' %}
+    {% else %}
+      {% set pageTitle = t.meta.title %}
+    {% endif %}
+    <title>{{ pageTitle }}</title>
+    <meta name="description" content="{{ description or t.meta.description }}">
+    <link rel="icon" href="{{ '/assets/favicon.svg' | url }}" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ '/assets/styles.css' | url }}?v={{ site.assetVersion }}">
+    {% if pageType != '404' %}
+    {% set section = 'updates/' if pageType == 'updates' else ('docs/' if pageType == 'docs' else '') %}
+    <link rel="canonical" href="{{ site.origin }}{{ site.basePath }}{{ locale }}/{{ section }}">
+    {% for code in site.locales %}
+    <link rel="alternate" hreflang="{{ code }}" href="{{ site.origin }}{{ site.basePath }}{{ code }}/{{ section }}">
+    {% endfor %}
+    <link rel="alternate" hreflang="x-default" href="{{ site.origin }}{{ site.basePath }}en/{{ section }}">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Backloggd Plus">
+    <meta property="og:title" content="{{ pageTitle }}">
+    <meta property="og:description" content="{{ description or t.meta.description }}">
+    <meta property="og:url" content="{{ site.origin }}{{ site.basePath }}{{ locale }}/{{ section }}">
+    <meta property="og:image" content="{{ site.ogImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    {% else %}
+    <meta name="robots" content="noindex">
+    {% endif %}
+    {% block head %}{% endblock %}
+  </head>
+  <body data-page-type="{{ pageType }}">
+    <a class="skip-link" href="#main">{{ t.ui.skipToContent }}</a>
+    {% include "partials/header.njk" %}
+    <main id="main">
+      {{ content | safe }}
+    </main>
+    {% include "partials/footer.njk" %}
+    <script src="{{ '/assets/site.js' | url }}?v={{ site.assetVersion }}" defer></script>
+  </body>
+</html>

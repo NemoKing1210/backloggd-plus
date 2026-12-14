@@ -1,0 +1,35 @@
+---
+layout: layouts/base.njk
+pageType: landing
+pagination:
+  data: site.locales
+  size: 1
+  alias: locale
+permalink: "/{{ locale }}/index.html"
+---
+{% set t = locales[locale] %}
+{% set docsUrl = ('/' ~ locale ~ '/docs/') | url %}
+
+<section class="hero">
+  <div class="container hero__inner">
+    <div class="hero__content">
+      <p class="eyebrow">{{ t.landing.hero.eyebrow }}</p>
+      <h1>{{ t.landing.hero.title }}</h1>
+      <p class="lead">{{ t.landing.hero.lead }}</p>
+      <div class="hero__actions">
+        <a class="button button--primary" href="{{ site.rawInstallUrl }}">{{ t.landing.hero.install }}</a>
+        <a class="button button--ghost" href="{{ docsUrl }}">{{ t.landing.hero.docs }}</a>
+      </div>
+      <p class="hero__meta">{{ t.landing.hero.managers }}</p>
+      <p class="hero__disclaimer">{{ t.landing.hero.disclaimer }}</p>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <div class="hero__glow"></div>
+      <figure class="hero__shot">
+        <img src="{{ '/assets/screenshots/settings-panel.png' | url }}" width="1060" height="1020" alt="" loading="eager">
+      </figure>
+      <span class="hero__chip hero__chip--steam">{{ t.landing.hero.chipSteam }}</span>
+      <span class="hero__chip hero__chip--settings">{{ t.landing.hero.chipSettings }}</span>
+    </div>
+  </div>
+</section>

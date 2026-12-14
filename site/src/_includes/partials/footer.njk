@@ -1,0 +1,19 @@
+{% set t = locales[locale] %}
+<footer class="site-footer">
+  <div class="site-footer__inner">
+    <div>
+      <p class="site-footer__brand">Backloggd Plus</p>
+      <p class="site-footer__tagline">{{ t.landing.footer.tagline }}</p>
+    </div>
+    <nav class="site-footer__links" aria-label="{{ t.ui.links }}">
+      <a href="{{ ('/' ~ locale ~ '/docs/') | url }}">{{ t.ui.docs }}</a>
+      <a href="{{ site.repoUrl }}">{{ t.ui.github }}</a>
+      <a href="{{ site.changelogUrl }}">{{ t.ui.changelog }}</a>
+      <a href="{{ site.issuesUrl }}">{{ t.ui.issues }}</a>
+      <a href="{{ site.licenseUrl }}">{{ t.ui.license }}</a>
+    </nav>
+  </div>
+  <p class="site-footer__meta">
+    {{ t.ui.version }} {{ site.version }} · {{ t.landing.footer.disclaimer }}
+  </p>
+</footer>
