@@ -153,6 +153,66 @@ test('the screenshot gallery is a lightbox with captions over the images', () =>
   }
 });
 
+test('the install section offers the raw build, catalogs and managers', () => {
+  for (const code of CODES) {
+    const html = read(join(out, code, 'index.html'));
+    const copy = localeJson(code);
+    const install = copy.landing.install;
+
+    assert.ok(decodeEntities(html).includes(install.title), `${code}: install title`);
+    assert.ok(decodeEntities(html).includes(install.step1Title), `${code}: step 1`);
+    assert.ok(decodeEntities(html).includes(install.step2Title), `${code}: step 2`);
+    assert.ok(decodeEntities(html).includes(install.step3Title), `${code}: step 3`);
+    assert.equal((html.match(/<li>\s*<h3>/g) || []).length >= 3, true, `${code}: numbered steps`);
+    for (const manager of ['tampermonkey', 'violentmonkey', 'greasemonkey', 'scriptcat']) {
+      assert.ok(decodeEntities(html).includes(install[manager]), `${code}: ${manager} row`);
+    }
+    assert.ok(decodeEntities(html).includes(install.manual), `${code}: manual row`);
+    assert.ok(html.includes('id="raw-url"'), `${code}: raw URL field`);
+    assert.ok(html.includes('readonly'), `${code}: readonly field`);
+    assert.ok(html.includes('data-copy-target="raw-url"'), `${code}: copy button`);
+    assert.ok(decodeEntities(html).includes(copy.ui.copyUrl), `${code}: copy label`);
+    assert.ok(html.includes(copy.ui.copied), `${code}: copied label`);
+    assert.ok(
+      html.includes('https://greasyfork.org/ru/scripts/587296-backloggd-plus'),
+      `${code}: Greasy Fork`,
+    );
+    assert.ok(
+      html.includes('https://scriptcat.org/ru/script-show-page/7077'),
+      `${code}: ScriptCat`,
+    );
+    assert.ok(decodeEntities(html).includes(install.catalogNote), `${code}: catalog note`);
+  }
+});
+
+test('the Plus family lists five sibling scripts with install links', () => {
+  const slugs = ['x-plus', 'steam-plus', 'youtube-plus', 'github-plus', 'letterboxd-plus'];
+  const icons = ['x-plus.svg', 'steam.png', 'youtube.png', 'github.png', 'letterboxd.png'];
+  for (const icon of icons) {
+    assert.ok(
+      existsSync(join(out, 'assets', 'favicons', icon)),
+      `${icon} copied into the build`,
+    );
+  }
+  for (const code of CODES) {
+    const html = read(join(out, code, 'index.html'));
+    const copy = localeJson(code);
+    const scripts = copy.landing.family.scripts;
+    assert.equal(Object.keys(scripts).length, 5, `${code}: five scripts`);
+    for (const [key, script] of Object.entries(scripts)) {
+      assert.ok(decodeEntities(html).includes(script.name), `${code}: ${key} name`);
+      assert.ok(decodeEntities(html).includes(script.desc), `${code}: ${key} desc`);
+    }
+    for (const slug of slugs) {
+      const repo = `https://github.com/NemoKing1210/${slug}`;
+      const install = `https://raw.githubusercontent.com/NemoKing1210/${slug}/main/${slug}.user.js`;
+      assert.ok(html.includes(repo), `${code}: ${slug} repo`);
+      assert.ok(html.includes(install), `${code}: ${slug} install`);
+    }
+    assert.equal((html.match(/class="family__row"/g) || []).length, 5, `${code}: five rows`);
+  }
+});
+
 test('the stylesheet wraps long translations and collapses the nav', () => {
   const css = read(join(out, 'assets', 'styles.css'));
   assert.ok(css.includes('overflow-wrap: break-word'));

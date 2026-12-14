@@ -93,3 +93,92 @@ permalink: "/{{ locale }}/index.html"
     <figcaption class="lightbox__caption" data-lightbox-text></figcaption>
   </figure>
 </div>
+
+<section id="install" class="section">
+  <div class="container">
+    <h2>{{ t.landing.install.title }}</h2>
+    <p class="section__lead">{{ t.landing.install.lead }}</p>
+    <ol class="steps">
+      <li>
+        <h3>{{ t.landing.install.step1Title }}</h3>
+        <p>{{ t.landing.install.step1Desc }}</p>
+        <p class="steps__links">
+          <a href="https://www.tampermonkey.net/">Tampermonkey</a>
+          <a href="https://violentmonkey.github.io/">Violentmonkey</a>
+          <a href="https://www.greasespot.net/">Greasemonkey</a>
+          <a href="https://scriptcat.org/">ScriptCat</a>
+        </p>
+      </li>
+      <li>
+        <h3>{{ t.landing.install.step2Title }}</h3>
+        <p>{{ t.landing.install.step2Desc }}</p>
+        <a class="button button--primary" href="{{ site.rawInstallUrl }}">{{ t.ui.install }}</a>
+      </li>
+      <li>
+        <h3>{{ t.landing.install.step3Title }}</h3>
+        <p>{{ t.landing.install.step3Desc }}</p>
+      </li>
+    </ol>
+
+    <h3 class="install__subtitle">{{ t.landing.install.managersTitle }}</h3>
+    <table class="install-table">
+      <thead>
+        <tr><th scope="col">{{ t.ui.install }}</th><th scope="col">{{ t.landing.install.whereColumn }}</th></tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Tampermonkey</th><td>{{ t.landing.install.tampermonkey }}</td></tr>
+        <tr><th scope="row">Violentmonkey</th><td>{{ t.landing.install.violentmonkey }}</td></tr>
+        <tr><th scope="row">Greasemonkey</th><td>{{ t.landing.install.greasemonkey }}</td></tr>
+        <tr><th scope="row">ScriptCat</th><td>{{ t.landing.install.scriptcat }}</td></tr>
+        <tr><th scope="row">{{ t.landing.install.manualManager }}</th><td>{{ t.landing.install.manual }}</td></tr>
+      </tbody>
+    </table>
+
+    <div class="raw-url">
+      <label for="raw-url">{{ t.landing.install.rawLabel }}</label>
+      <div class="raw-url__row">
+        <input id="raw-url" type="text" readonly value="{{ site.rawInstallUrl }}">
+        <button type="button" data-copy-target="raw-url" data-copied="{{ t.ui.copied }}">{{ t.ui.copyUrl }}</button>
+      </div>
+    </div>
+    <p class="note">{{ t.landing.install.autoUpdate }}</p>
+
+    <div class="catalogs">
+      <p class="catalogs__title">{{ t.landing.install.catalogsTitle }}</p>
+      <a class="catalogs__link" href="{{ site.greasyForkUrl }}">Greasy Fork</a>
+      <a class="catalogs__link" href="{{ site.scriptCatUrl }}">ScriptCat</a>
+      <p class="catalogs__note">{{ t.landing.install.catalogNote }}</p>
+    </div>
+  </div>
+</section>
+
+<section id="more-plus" class="section section--muted">
+  <div class="container">
+    <h2>{{ t.landing.family.title }}</h2>
+    <p class="section__lead">{{ t.landing.family.lead }}</p>
+    <div class="family__panel">
+      {% set scripts = [
+        { key: 'xPlus', slug: 'x-plus', icon: 'x-plus.svg' },
+        { key: 'steamPlus', slug: 'steam-plus', icon: 'steam.png' },
+        { key: 'youtubePlus', slug: 'youtube-plus', icon: 'youtube.png' },
+        { key: 'githubPlus', slug: 'github-plus', icon: 'github.png' },
+        { key: 'letterboxdPlus', slug: 'letterboxd-plus', icon: 'letterboxd.png' }
+      ] %}
+      {% for item in scripts %}
+      {% set script = t.landing.family.scripts[item.key] %}
+      <div class="family__row">
+        <a class="family__body" href="https://github.com/NemoKing1210/{{ item.slug }}">
+          <span class="family__mark" aria-hidden="true">
+            <img class="family__favicon" src="{{ ('/assets/favicons/' ~ item.icon) | url }}" width="24" height="24" alt="" loading="lazy">
+          </span>
+          <div class="family__text">
+            <h3 class="family__name">{{ script.name }}</h3>
+            <p class="family__desc">{{ script.desc }}</p>
+          </div>
+        </a>
+        <a class="family__install" href="https://raw.githubusercontent.com/NemoKing1210/{{ item.slug }}/main/{{ item.slug }}.user.js">{{ t.landing.family.install }}</a>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
