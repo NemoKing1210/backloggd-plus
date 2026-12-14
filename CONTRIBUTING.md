@@ -27,7 +27,20 @@ Thanks for your interest in improving Backloggd Plus.
 
 ### What CI checks
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `npm ci` → `npm run ci`. It fails if `dist/` and the root `.user.js` / `.user.min.js` / `.meta.js` are out of sync. It also checks that the readable build is not minified and stays under Greasy Fork's 2 MB limit, that the minified mirror is smaller, and that both headers share `@name` / `@namespace` / `@version` with per-file update URLs.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs `npm ci` → `npm run ci`. It fails if `dist/` and the root `.user.js` / `.user.min.js` / `.meta.js` are out of sync. It also checks that the readable build is not minified and stays under Greasy Fork's 2 MB limit, that the minified mirror is smaller, and that both headers share `@name` / `@namespace` / `@version` with per-file update URLs. The `site` job runs the website tests and build.
+
+### Dependency PRs
+
+Dependabot PRs update `package.json` / `package-lock.json` only, so the committed bundles no longer match the new build and the artifact check fails — that is expected, not a broken PR. A bot cannot push the rebuild (Dependabot-triggered workflows get a read-only token), so finish it locally before merging:
+
+```bash
+git fetch origin && git checkout <dependabot-branch>
+npm ci && npm run build
+git commit -am "chore: rebuild install artifacts"
+git push
+```
+
+Then CI goes green and the PR can merge.
 
 ## Conventions
 
