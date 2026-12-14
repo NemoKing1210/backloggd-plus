@@ -7,6 +7,7 @@ pagination:
   alias: locale
 permalink: "/{{ locale }}/index.html"
 ---
+{% from "partials/icons.njk" import icon %}
 {% set t = locales[locale] %}
 {% set docsUrl = ('/' ~ locale ~ '/docs/') | url %}
 
@@ -30,6 +31,26 @@ permalink: "/{{ locale }}/index.html"
       </figure>
       <span class="hero__chip hero__chip--steam">{{ t.landing.hero.chipSteam }}</span>
       <span class="hero__chip hero__chip--settings">{{ t.landing.hero.chipSettings }}</span>
+    </div>
+  </div>
+</section>
+
+<section id="features" class="section">
+  <div class="container">
+    <h2>{{ t.landing.features.title }}</h2>
+    <p class="section__lead">{{ t.landing.features.lead }}</p>
+    <div class="features">
+      {% for key, card in t.landing.features.cards %}
+      {% set wide = key == 'steam' %}
+      <article class="feature feature--{{ key }}{% if wide %} feature--wide{% endif %}">
+        <a class="feature__link" href="{{ docsUrl }}#{{ card.anchor }}">
+          <span class="feature__icon">{{ icon(key) }}</span>
+          <h3 class="feature__title">{{ card.title }}</h3>
+          <p class="feature__desc">{{ card.desc }}</p>
+          <span class="feature__more">{{ t.landing.features.learnMore }} <span aria-hidden="true">→</span></span>
+        </a>
+      </article>
+      {% endfor %}
     </div>
   </div>
 </section>

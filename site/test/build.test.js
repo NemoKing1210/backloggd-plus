@@ -79,6 +79,34 @@ test('the header links every language and marks the current one', () => {
   }
 });
 
+test('the feature bento has seven tappable cards and one wide card', () => {
+  for (const code of CODES) {
+    const html = read(join(out, code, 'index.html'));
+    const copy = localeJson(code);
+    const cards = copy.landing.features.cards;
+
+    assert.equal(Object.keys(cards).length, 7, `${code}: seven cards`);
+    for (const [key, card] of Object.entries(cards)) {
+      assert.ok(decodeEntities(html).includes(card.title), `${code}: ${key} title`);
+      assert.ok(decodeEntities(html).includes(card.desc), `${code}: ${key} desc`);
+    }
+    assert.ok(html.includes('feature--wide'), `${code}: wide card`);
+    assert.equal(
+      (html.match(/class="feature__link"/g) || []).length,
+      7,
+      `${code}: seven links`,
+    );
+    assert.ok(
+      html.includes(`href="/backloggd-plus/${code}/docs/#features"`),
+      `${code}: docs anchor`,
+    );
+    assert.ok(
+      decodeEntities(html).includes(copy.landing.features.learnMore),
+      `${code}: learn more`,
+    );
+  }
+});
+
 test('the stylesheet wraps long translations and collapses the nav', () => {
   const css = read(join(out, 'assets', 'styles.css'));
   assert.ok(css.includes('overflow-wrap: break-word'));
