@@ -26,8 +26,8 @@
     "preview": "vite preview"
   },
   "devDependencies": {
-    "terser": "^5.51.2",
-    "vite": "^8.2.2",
-    "vite-plugin-monkey": "^8.1.0"
+    "terser": "^5.51.4",
+    "vite": "^8.4.6",
+    "vite-plugin-monkey": "^9.0.1"
   }
 }
